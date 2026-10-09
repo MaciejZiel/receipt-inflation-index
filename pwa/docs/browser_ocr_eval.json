@@ -1,0 +1,307 @@
+{
+  "per_sample": [
+    {
+      "sample": "synthetic_receipt_1_biedronka_clean",
+      "ocr_ms": 1348,
+      "prep_ms": 196,
+      "wall_ms": 2012,
+      "items_found": "10/10",
+      "predicted": 10,
+      "fully_correct": 9,
+      "store_ok": true,
+      "date_ok": true,
+      "total_ok": true,
+      "ui_product_ok_in_order": 10
+    },
+    {
+      "sample": "synthetic_receipt_2_lidl_photo",
+      "ocr_ms": 2048,
+      "prep_ms": 219,
+      "wall_ms": 2553,
+      "items_found": "7/7",
+      "predicted": 7,
+      "fully_correct": 4,
+      "store_ok": true,
+      "date_ok": true,
+      "total_ok": true,
+      "ui_product_ok_in_order": 7
+    },
+    {
+      "sample": "synthetic_receipt_3_zabka_noisy",
+      "ocr_ms": 904,
+      "prep_ms": 192,
+      "wall_ms": 1491,
+      "items_found": "7/7",
+      "predicted": 7,
+      "fully_correct": 7,
+      "store_ok": true,
+      "date_ok": true,
+      "total_ok": true,
+      "ui_product_ok_in_order": 7
+    }
+  ],
+  "summary": {
+    "receipts": 3,
+    "true_items": 24,
+    "item_recall_pct": 100.0,
+    "item_precision_pct": 100.0,
+    "fully_correct_items_pct": 83.3,
+    "quantity_acc_pct": 100.0,
+    "unit_price_acc_pct": 100.0,
+    "line_total_acc_pct": 100.0,
+    "discount_acc_pct": 100.0,
+    "name_char_similarity_pct": 99.2,
+    "product_mapping_acc_pct": 100.0,
+    "store_acc_pct": 100.0,
+    "date_acc_pct": 100.0,
+    "receipt_total_acc_pct": 100.0
+  },
+  "details": [
+    [
+      {
+        "true": "JOG.NATURALNY 400G",
+        "pred": "JO0G.NATURALNY 400G",
+        "name_sim": 0.947,
+        "qty": true,
+        "unit_price": true,
+        "total": true,
+        "discount": true,
+        "product_ok": true
+      },
+      {
+        "true": "CUKIER BIAŁY 1KG",
+        "pred": "CUKIER BIAŁY 1KG",
+        "name_sim": 1.0,
+        "qty": true,
+        "unit_price": true,
+        "total": true,
+        "discount": true,
+        "product_ok": true
+      },
+      {
+        "true": "RYŻ BIAŁY 1KG",
+        "pred": "RYŻ BIAŁY 1KG",
+        "name_sim": 1.0,
+        "qty": true,
+        "unit_price": true,
+        "total": true,
+        "discount": true,
+        "product_ok": true
+      },
+      {
+        "true": "CHLEB ŻYTNI 500G",
+        "pred": "CHLEB ŻYTNI 500G",
+        "name_sim": 1.0,
+        "qty": true,
+        "unit_price": true,
+        "total": true,
+        "discount": true,
+        "product_ok": true
+      },
+      {
+        "true": "JABŁKA LUZ",
+        "pred": "JABŁKA LUZ",
+        "name_sim": 1.0,
+        "qty": true,
+        "unit_price": true,
+        "total": true,
+        "discount": true,
+        "product_ok": true
+      },
+      {
+        "true": "MAKARON SPAGHETTI 500G",
+        "pred": "MAKARON SPAGHETTI 500G",
+        "name_sim": 1.0,
+        "qty": true,
+        "unit_price": true,
+        "total": true,
+        "discount": true,
+        "product_ok": true
+      },
+      {
+        "true": "BUŁKA KAJZERKA",
+        "pred": "BUŁKA KAJZERKA",
+        "name_sim": 1.0,
+        "qty": true,
+        "unit_price": true,
+        "total": true,
+        "discount": true,
+        "product_ok": true
+      },
+      {
+        "true": "POMIDORY MALINOWE LUZ",
+        "pred": "POMIDORY MALINOWE LUZ",
+        "name_sim": 1.0,
+        "qty": true,
+        "unit_price": true,
+        "total": true,
+        "discount": true,
+        "product_ok": true
+      },
+      {
+        "true": "WODA NIEGAZOWANA 1,5L",
+        "pred": "WODA NIEGAZOWANA 1,5L",
+        "name_sim": 1.0,
+        "qty": true,
+        "unit_price": true,
+        "total": true,
+        "discount": true,
+        "product_ok": true
+      },
+      {
+        "true": "CZEKOLADA MLECZNA 100G",
+        "pred": "CZEKOLADA MLECZNA 100G",
+        "name_sim": 1.0,
+        "qty": true,
+        "unit_price": true,
+        "total": true,
+        "discount": true,
+        "product_ok": true
+      }
+    ],
+    [
+      {
+        "true": "Makaron penne 500g",
+        "pred": "Makaron penne 500g",
+        "name_sim": 1.0,
+        "qty": true,
+        "unit_price": true,
+        "total": true,
+        "discount": true,
+        "product_ok": true
+      },
+      {
+        "true": "Ziemniaki mlode luz",
+        "pred": "Ziemniaki mlode luz",
+        "name_sim": 1.0,
+        "qty": true,
+        "unit_price": true,
+        "total": true,
+        "discount": true,
+        "product_ok": true
+      },
+      {
+        "true": "Filet z piersi kurczaka",
+        "pred": "Filet z piersi kurczak",
+        "name_sim": 0.957,
+        "qty": true,
+        "unit_price": true,
+        "total": true,
+        "discount": true,
+        "product_ok": true
+      },
+      {
+        "true": "Cukier krysztal 1kg",
+        "pred": "Cukier krysztal lkg",
+        "name_sim": 0.947,
+        "qty": true,
+        "unit_price": true,
+        "total": true,
+        "discount": true,
+        "product_ok": true
+      },
+      {
+        "true": "Jablka Gala luz",
+        "pred": "Jablka Gala luz",
+        "name_sim": 1.0,
+        "qty": true,
+        "unit_price": true,
+        "total": true,
+        "discount": true,
+        "product_ok": true
+      },
+      {
+        "true": "Ser edamski plast.150g",
+        "pred": "Ser edamski plast. 150g",
+        "name_sim": 0.957,
+        "qty": true,
+        "unit_price": true,
+        "total": true,
+        "discount": true,
+        "product_ok": true
+      },
+      {
+        "true": "Kawa mielona Bellarom 250g",
+        "pred": "Kawa mielona Bellarom 250g",
+        "name_sim": 1.0,
+        "qty": true,
+        "unit_price": true,
+        "total": true,
+        "discount": true,
+        "product_ok": true
+      }
+    ],
+    [
+      {
+        "true": "TWAROG 250G",
+        "pred": "TWAROG 250G",
+        "name_sim": 1.0,
+        "qty": true,
+        "unit_price": true,
+        "total": true,
+        "discount": true,
+        "product_ok": true
+      },
+      {
+        "true": "BANANY",
+        "pred": "BANANY",
+        "name_sim": 1.0,
+        "qty": true,
+        "unit_price": true,
+        "total": true,
+        "discount": true,
+        "product_ok": true
+      },
+      {
+        "true": "BUŁKA PSZENNA",
+        "pred": "BUŁKA PSZENNA",
+        "name_sim": 1.0,
+        "qty": true,
+        "unit_price": true,
+        "total": true,
+        "discount": true,
+        "product_ok": true
+      },
+      {
+        "true": "SZYNKA PLASTRY 100G",
+        "pred": "SZYNKA PLASTRY 100G",
+        "name_sim": 1.0,
+        "qty": true,
+        "unit_price": true,
+        "total": true,
+        "discount": true,
+        "product_ok": true
+      },
+      {
+        "true": "JACOBS KRONUNG 250G",
+        "pred": "JACOBS KRONUNG 250G",
+        "name_sim": 1.0,
+        "qty": true,
+        "unit_price": true,
+        "total": true,
+        "discount": true,
+        "product_ok": true
+      },
+      {
+        "true": "JAJKA WOLNY WYBIEG 6SZT",
+        "pred": "JAJKA WOLNY WYBIEG 6SZT",
+        "name_sim": 1.0,
+        "qty": true,
+        "unit_price": true,
+        "total": true,
+        "discount": true,
+        "product_ok": true
+      },
+      {
+        "true": "CHLEB PSZENNY 500G",
+        "pred": "CHLEB PSZENNY 500G",
+        "name_sim": 1.0,
+        "qty": true,
+        "unit_price": true,
+        "total": true,
+        "discount": true,
+        "product_ok": true
+      }
+    ]
+  ]
+}

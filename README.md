@@ -45,6 +45,20 @@ Optional Claude vision extractor: `export ANTHROPIC_API_KEY=...`. You can set th
 `RII_ANTHROPIC_MODEL` (default `claude-opus-5-5`) and the effort with `RII_ANTHROPIC_EFFORT`
 (default `medium`). Without a key the option stays hidden and the app works offline.
 
+## Mobile app (on-device PWA)
+
+[`pwa/`](pwa/README.md) is an installable Progressive Web App for Android phones with a Polish UI.
+It runs the whole pipeline on the device: camera photo, canvas preprocessing, OCR with
+tesseract.js and the Polish model in a Web Worker, an editable review, IndexedDB storage, and the
+personal index vs Eurostat HICP. It works offline after the first load and makes no network
+requests. The parser, normalizer and index are TypeScript ports of this package. Parity tests
+built from Python-generated fixtures check that they give the same results.
+
+```bash
+cd pwa && npm ci && npm test && npm run build && npm run preview   # http://localhost:5185
+adb reverse tcp:5185 tcp:5185   # then open http://localhost:5185 in Chrome on the phone and install
+```
+
 ## Pages
 
 1. **Scan receipt**: upload a photo, or pick one of the bundled synthetic samples. Choose an
@@ -203,6 +217,7 @@ data/cpi/                   cached Eurostat CSV + metadata
 data/samples/               3 synthetic receipt PNGs + ground-truth JSON
 scripts/                    fetch_tessdata.sh, fetch_cpi.py, load_demo.py, generate_samples.py, evaluate.py
 tests/                      pytest suite
+pwa/                        on-device PWA (TypeScript port, tesseract.js OCR, IndexedDB) – see pwa/README.md
 docs/screenshots/           UI screenshots; docs/eval_results.json – latest evaluation
 3rdparty_licenses.md        third-party components and licenses
 ```

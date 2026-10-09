@@ -1,0 +1,29 @@
+{
+  "name": "receipt-inflation-index-pwa",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "description": "On-device PWA: scan Polish receipts, track prices and compute a personal food inflation index",
+  "license": "MIT",
+  "scripts": {
+    "setup": "node scripts/setup-ocr-assets.mjs",
+    "gen": "node scripts/generate-data.mjs",
+    "dev": "npm run setup && npm run gen && vite",
+    "build": "npm run setup && npm run gen && tsc --noEmit && vite build",
+    "preview": "vite preview --port 5185 --strictPort",
+    "test": "npm run gen && vitest run",
+    "typecheck": "tsc --noEmit",
+    "fixtures": "cd .. && PYTHONHASHSEED=0 uv run python pwa/scripts/make_parity_fixtures.py",
+    "icons": "cd .. && uv run python pwa/scripts/make_icons.py"
+  },
+  "dependencies": {
+    "tesseract.js": "7.0.0"
+  },
+  "devDependencies": {
+    "fake-indexeddb": "6.2.5",
+    "typescript": "5.9.3",
+    "vite": "7.3.6",
+    "vitest": "4.1.11",
+    "yaml": "2.9.1"
+  }
+}

@@ -1,0 +1,5514 @@
+{
+ "clean_name": [
+  {
+   "raw": "MLEKO UHT 3,2% 1L",
+   "expected": "mleko uht"
+  },
+  {
+   "raw": "Mleko Pilos 3,2% 1l",
+   "expected": "mleko pilos"
+  },
+  {
+   "raw": "ŁACIATE 3,2% 1L",
+   "expected": "laciate"
+  },
+  {
+   "raw": "MASŁO EXTRA 200G",
+   "expected": "maslo extra"
+  },
+  {
+   "raw": "Maslo Pilos 82% 200g",
+   "expected": "maslo pilos"
+  },
+  {
+   "raw": "MASŁO POLSKIE 200G",
+   "expected": "maslo polskie"
+  },
+  {
+   "raw": "JAJA L 10SZT",
+   "expected": "jaja l"
+  },
+  {
+   "raw": "Jaja ściółkowe M 10szt",
+   "expected": "jaja sciolkowe m"
+  },
+  {
+   "raw": "JAJKA WOLNY WYBIEG 6SZT",
+   "expected": "jajka wolny wybieg"
+  },
+  {
+   "raw": "SER GOUDA PLASTRY 150G",
+   "expected": "ser gouda plastry"
+  },
+  {
+   "raw": "Ser edamski plast.150g",
+   "expected": "ser edamski plast"
+  },
+  {
+   "raw": "SER GOUDA 150G",
+   "expected": "ser gouda"
+  },
+  {
+   "raw": "TWARÓG PÓŁTŁUSTY 250G",
+   "expected": "twarog poltlusty"
+  },
+  {
+   "raw": "Twarog polttl. 250g",
+   "expected": "twarog polttl"
+  },
+  {
+   "raw": "TWAROG 250G",
+   "expected": "twarog"
+  },
+  {
+   "raw": "JOG.NATURALNY 400G",
+   "expected": "jog naturalny"
+  },
+  {
+   "raw": "Jogurt nat. Pilos 400g",
+   "expected": "jogurt nat pilos"
+  },
+  {
+   "raw": "JOGURT NATURALNY 400G",
+   "expected": "jogurt naturalny"
+  },
+  {
+   "raw": "CHLEB ŻYTNI 500G",
+   "expected": "chleb zytni"
+  },
+  {
+   "raw": "Chleb wiejski 500g",
+   "expected": "chleb wiejski"
+  },
+  {
+   "raw": "CHLEB PSZENNY 500G",
+   "expected": "chleb pszenny"
+  },
+  {
+   "raw": "BUŁKA KAJZERKA",
+   "expected": "bulka kajzerka"
+  },
+  {
+   "raw": "Kajzerka 50g",
+   "expected": "kajzerka"
+  },
+  {
+   "raw": "BUŁKA PSZENNA",
+   "expected": "bulka pszenna"
+  },
+  {
+   "raw": "MAKARON SPAGHETTI 500G",
+   "expected": "makaron spaghetti"
+  },
+  {
+   "raw": "Makaron penne 500g",
+   "expected": "makaron penne"
+  },
+  {
+   "raw": "SPAGHETTI 500G",
+   "expected": "spaghetti"
+  },
+  {
+   "raw": "RYŻ BIAŁY 1KG",
+   "expected": "ryz bialy"
+  },
+  {
+   "raw": "Ryz basmati 1kg",
+   "expected": "ryz basmati"
+  },
+  {
+   "raw": "RYŻ 1KG",
+   "expected": "ryz"
+  },
+  {
+   "raw": "FILET Z KURCZAKA LUZ",
+   "expected": "filet z kurczaka"
+  },
+  {
+   "raw": "Filet z piersi kurczaka",
+   "expected": "filet z piersi kurczaka"
+  },
+  {
+   "raw": "FILET Z KURCZAKA",
+   "expected": "filet z kurczaka"
+  },
+  {
+   "raw": "SZYNKA WĘDZONA 100G",
+   "expected": "szynka wedzona"
+  },
+  {
+   "raw": "Szynka konserw. 100g",
+   "expected": "szynka konserw"
+  },
+  {
+   "raw": "SZYNKA PLASTRY 100G",
+   "expected": "szynka plastry"
+  },
+  {
+   "raw": "OLEJ RZEPAKOWY 1L",
+   "expected": "olej rzepakowy"
+  },
+  {
+   "raw": "Olej rzepak. 1l",
+   "expected": "olej rzepak"
+  },
+  {
+   "raw": "KUJAWSKI OLEJ 1L",
+   "expected": "kujawski olej"
+  },
+  {
+   "raw": "JABŁKA LUZ",
+   "expected": "jablka"
+  },
+  {
+   "raw": "Jablka Gala luz",
+   "expected": "jablka gala"
+  },
+  {
+   "raw": "JABŁKA",
+   "expected": "jablka"
+  },
+  {
+   "raw": "BANANY LUZ",
+   "expected": "banany"
+  },
+  {
+   "raw": "Banany luz",
+   "expected": "banany"
+  },
+  {
+   "raw": "BANANY",
+   "expected": "banany"
+  },
+  {
+   "raw": "POMIDORY MALINOWE LUZ",
+   "expected": "pomidory malinowe"
+  },
+  {
+   "raw": "Pomidory luz",
+   "expected": "pomidory"
+  },
+  {
+   "raw": "POMIDORY",
+   "expected": "pomidory"
+  },
+  {
+   "raw": "ZIEMNIAKI LUZ",
+   "expected": "ziemniaki"
+  },
+  {
+   "raw": "Ziemniaki mlode luz",
+   "expected": "ziemniaki mlode"
+  },
+  {
+   "raw": "ZIEMNIAKI",
+   "expected": "ziemniaki"
+  },
+  {
+   "raw": "CEBULA ŻÓŁTA LUZ",
+   "expected": "cebula zolta"
+  },
+  {
+   "raw": "Cebula luz",
+   "expected": "cebula"
+  },
+  {
+   "raw": "CEBULA",
+   "expected": "cebula"
+  },
+  {
+   "raw": "CUKIER BIAŁY 1KG",
+   "expected": "cukier bialy"
+  },
+  {
+   "raw": "Cukier krysztal 1kg",
+   "expected": "cukier krysztal"
+  },
+  {
+   "raw": "CUKIER 1KG",
+   "expected": "cukier"
+  },
+  {
+   "raw": "CZEKOLADA MLECZNA 100G",
+   "expected": "czekolada mleczna"
+  },
+  {
+   "raw": "Czekolada gorzka 100g",
+   "expected": "czekolada gorzka"
+  },
+  {
+   "raw": "MILKA ALPINE MILK 100G",
+   "expected": "milka alpine milk"
+  },
+  {
+   "raw": "KAWA MIELONA 250G",
+   "expected": "kawa mielona"
+  },
+  {
+   "raw": "Kawa mielona Bellarom 250g",
+   "expected": "kawa mielona bellarom"
+  },
+  {
+   "raw": "JACOBS KRONUNG 250G",
+   "expected": "jacobs kronung"
+  },
+  {
+   "raw": "SOK POMARAŃCZOWY 1L",
+   "expected": "sok pomaranczowy"
+  },
+  {
+   "raw": "Sok jablkowy 1l",
+   "expected": "sok jablkowy"
+  },
+  {
+   "raw": "TYMBARK SOK JABŁKOWY 1L",
+   "expected": "tymbark sok jablkowy"
+  },
+  {
+   "raw": "WODA NIEGAZOWANA 1,5L",
+   "expected": "woda niegazowana"
+  },
+  {
+   "raw": "Woda mineralna 1,5l",
+   "expected": "woda mineralna"
+  },
+  {
+   "raw": "ŻYWIEC ZDRÓJ 1,5L",
+   "expected": "zywiec zdroj"
+  },
+  {
+   "raw": "MLEKO SWIEZE 2% 1L",
+   "expected": "mleko swieze"
+  },
+  {
+   "raw": "Mleko zagęszcz. 3,2% 1l",
+   "expected": "mleko zageszcz"
+  },
+  {
+   "raw": "MASLO OSELKA 300G",
+   "expected": "maslo oselka"
+  },
+  {
+   "raw": "JAJA Z WOLN.WYB. L 10",
+   "expected": "jaja z woln wyb l"
+  },
+  {
+   "raw": "SER TYLZYCKI PLAST 150G",
+   "expected": "ser tylzycki plast"
+  },
+  {
+   "raw": "TWAR.CHUDY 200G",
+   "expected": "twar chudy"
+  },
+  {
+   "raw": "JOGURT GRECKI 400G",
+   "expected": "jogurt grecki"
+  },
+  {
+   "raw": "SMIET. 18% 400ML",
+   "expected": "smiet"
+  },
+  {
+   "raw": "CHLEB RAZOWY KROJ. 400G",
+   "expected": "chleb razowy kroj"
+  },
+  {
+   "raw": "BULKA GRAHAM",
+   "expected": "bulka graham"
+  },
+  {
+   "raw": "MAK. SWIDERKI 400G",
+   "expected": "mak swiderki"
+  },
+  {
+   "raw": "RYZ PARAB. 4X100G",
+   "expected": "ryz parab x"
+  },
+  {
+   "raw": "MAKA TORTOWA 1KG",
+   "expected": "maka tortowa"
+  },
+  {
+   "raw": "PLATKI OWS. GORSKIE 500G",
+   "expected": "platki ows gorskie"
+  },
+  {
+   "raw": "PIERS Z KURCZ. LUZ",
+   "expected": "piers z kurcz"
+  },
+  {
+   "raw": "SCHAB B/K LUZ",
+   "expected": "schab k"
+  },
+  {
+   "raw": "KIELB. SLASKA LUZ",
+   "expected": "kielb slaska"
+  },
+  {
+   "raw": "LOSOS WEDZ. PLASTRY 100G",
+   "expected": "losos wedz plastry"
+  },
+  {
+   "raw": "OLEJ SLONECZ. 1L",
+   "expected": "olej slonecz"
+  },
+  {
+   "raw": "JABLKA CHAMPION LUZ",
+   "expected": "jablka champion"
+  },
+  {
+   "raw": "BANAN EKO",
+   "expected": "banan"
+  },
+  {
+   "raw": "POMIDOR GALAZKA",
+   "expected": "pomidor galazka"
+  },
+  {
+   "raw": "ZIEMN. JADALNE 2KG",
+   "expected": "ziemn jadalne"
+  },
+  {
+   "raw": "CEBULA CZERW. LUZ",
+   "expected": "cebula czerw"
+  },
+  {
+   "raw": "MARCHEW MYTA 1KG",
+   "expected": "marchew myta"
+  },
+  {
+   "raw": "OGOREK SZKLARN.",
+   "expected": "ogorek szklarn"
+  },
+  {
+   "raw": "CUKIER TRZCIN. 500G",
+   "expected": "cukier trzcin"
+  },
+  {
+   "raw": "CZEK. GORZKA 70% 100G",
+   "expected": "czek gorzka"
+  },
+  {
+   "raw": "KAWA ZIARN. 500G",
+   "expected": "kawa ziarn"
+  },
+  {
+   "raw": "HERB. CZARNA 25T",
+   "expected": "herb czarna t"
+  },
+  {
+   "raw": "SOK MULTIWIT. 1L",
+   "expected": "sok multiwit"
+  },
+  {
+   "raw": "WODA GAZ. 1,5L",
+   "expected": "woda gaz"
+  },
+  {
+   "raw": "TORBA PAPIEROWA",
+   "expected": "torba papierowa"
+  },
+  {
+   "raw": "PLYN DO PLUK. 1L",
+   "expected": "plyn do pluk"
+  },
+  {
+   "raw": "PAPIER TOAL. 8 ROLEK",
+   "expected": "papier toal rolek"
+  },
+  {
+   "raw": "Łaciate 1L",
+   "expected": "laciate"
+  },
+  {
+   "raw": "Jog. natur. 400g",
+   "expected": "jog natur"
+  },
+  {
+   "raw": "MLEK0 UHT 1L",
+   "expected": "mlek uht"
+  },
+  {
+   "raw": "CZEKOLDA MLECZNA 100G",
+   "expected": "czekolda mleczna"
+  },
+  {
+   "raw": "TORBA FOLIOWA",
+   "expected": "torba foliowa"
+  },
+  {
+   "raw": "BATERIE AA 4SZT",
+   "expected": "baterie aa"
+  },
+  {
+   "raw": "PŁYN DO NACZYŃ 1L",
+   "expected": "plyn do naczyn"
+  },
+  {
+   "raw": "",
+   "expected": ""
+  },
+  {
+   "raw": "123",
+   "expected": ""
+  },
+  {
+   "raw": "LUZ",
+   "expected": ""
+  },
+  {
+   "raw": "SOK JABŁKOWY 1L",
+   "expected": "sok jablkowy"
+  },
+  {
+   "raw": "MEKO UHT 3,2% 1L",
+   "expected": "meko uht"
+  },
+  {
+   "raw": "MEKO UHT 3,2% 1",
+   "expected": "meko uht"
+  },
+  {
+   "raw": "MLEKO URT 3,2% 1L",
+   "expected": "mleko urt"
+  },
+  {
+   "raw": "Mleko Pilos 3,2% l",
+   "expected": "mleko pilos l"
+  },
+  {
+   "raw": "Hleko Pilos 3,2% 1l",
+   "expected": "hleko pilos"
+  },
+  {
+   "raw": "Mleko Pilos 3,2 1l",
+   "expected": "mleko pilos"
+  },
+  {
+   "raw": "ŁACIZTE 3,2% 1L",
+   "expected": "lacizte"
+  },
+  {
+   "raw": "ŁACIATE 3,f2% 1L",
+   "expected": "laciate f"
+  },
+  {
+   "raw": "ŁACIATE 3J2%M1L",
+   "expected": "laciate j m"
+  },
+  {
+   "raw": "MgsASŁO EXTRA 200G",
+   "expected": "mgsaslo extra"
+  },
+  {
+   "raw": "MASŁO EXTRA200G",
+   "expected": "maslo extra"
+  },
+  {
+   "raw": "MASŁ0 uEXTRA 200G",
+   "expected": "masl uextra"
+  },
+  {
+   "raw": "Maslo Pilo 82% 200g",
+   "expected": "maslo pilo"
+  },
+  {
+   "raw": "Maslo Pilos 82B 200g",
+   "expected": "maslo pilos"
+  },
+  {
+   "raw": "Maslo Pils 82% 200g",
+   "expected": "maslo pils"
+  },
+  {
+   "raw": "ASŁO POLSKIE 200G",
+   "expected": "aslo polskie"
+  },
+  {
+   "raw": "MASŁO POLSKIE x200G",
+   "expected": "maslo polskie x"
+  },
+  {
+   "raw": "MASŁO POLSwKIE 200G",
+   "expected": "maslo polswkie"
+  },
+  {
+   "raw": "JAyJA L 10SZT",
+   "expected": "jayja l"
+  },
+  {
+   "raw": "JAJADL10SZT",
+   "expected": "jajadl"
+  },
+  {
+   "raw": "JAJA Ll 10SZT",
+   "expected": "jaja ll"
+  },
+  {
+   "raw": "Jaja ściółknowe M 10szt",
+   "expected": "jaja sciolknowe m"
+  },
+  {
+   "raw": "Jaja ściółkowe M 1szt",
+   "expected": "jaja sciolkowe m"
+  },
+  {
+   "raw": "fJaja ściółkowe M 10szt",
+   "expected": "fjaja sciolkowe m"
+  },
+  {
+   "raw": "JAJKA WOLNY WYBIEG 6SZH",
+   "expected": "jajka wolny wybieg szh"
+  },
+  {
+   "raw": "JAJKA WOVNY WYBIEG 6SZT",
+   "expected": "jajka wovny wybieg"
+  },
+  {
+   "raw": "JAJKA WONY WYBIEG 6SZT",
+   "expected": "jajka wony wybieg"
+  },
+  {
+   "raw": "SR GOUDY PLASTRY 150G",
+   "expected": "sr goudy plastry"
+  },
+  {
+   "raw": "SER GgzOUDA PLASTRY 150G",
+   "expected": "ser ggzouda plastry"
+  },
+  {
+   "raw": "SEfR GOUDA PLASTRY 150G",
+   "expected": "sefr gouda plastry"
+  },
+  {
+   "raw": "SerEedamski Xlast.150g",
+   "expected": "sereedamski xlast"
+  },
+  {
+   "raw": "Ser edamsi plast.150g",
+   "expected": "ser edamsi plast"
+  },
+  {
+   "raw": "Se eTamski plast.150g",
+   "expected": "se etamski plast"
+  },
+  {
+   "raw": "SER GOUDA i150G",
+   "expected": "ser gouda i"
+  },
+  {
+   "raw": "ER GOUDA 150G",
+   "expected": "er gouda"
+  },
+  {
+   "raw": "SERHGOUDA 15G",
+   "expected": "serhgouda"
+  },
+  {
+   "raw": "TWAÓG PÓŁTŁyUSTY 250G",
+   "expected": "twaog poltlyusty"
+  },
+  {
+   "raw": "TWARÓ, PÓŁTŁgUSTY 250G",
+   "expected": "twaro poltlgusty"
+  },
+  {
+   "raw": "TWARÓG PÓŁTŁUST 250G",
+   "expected": "twarog poltlust"
+  },
+  {
+   "raw": "Twarog dpolttl. 250g",
+   "expected": "twarog dpolttl"
+  },
+  {
+   "raw": "Twarog pQlttl. 250wg",
+   "expected": "twarog pqlttl wg"
+  },
+  {
+   "raw": "Twarog polttl.250g",
+   "expected": "twarog polttl"
+  },
+  {
+   "raw": "TWAROG 25G",
+   "expected": "twarog"
+  },
+  {
+   "raw": "TAROG 250G",
+   "expected": "tarog"
+  },
+  {
+   "raw": "TWARG 25G",
+   "expected": "twarg"
+  },
+  {
+   "raw": "OG.NATURALNY 400G",
+   "expected": "og naturalny"
+  },
+  {
+   "raw": "JOG.NAVURALIY 400G",
+   "expected": "jog navuraliy"
+  },
+  {
+   "raw": "JG.NETURALNY 400G",
+   "expected": "jg neturalny"
+  },
+  {
+   "raw": "Jogurt nat. Pils 4G0g",
+   "expected": "jogurt nat pils g"
+  },
+  {
+   "raw": "Jogurt na. Pilos 400g",
+   "expected": "jogurt na pilos"
+  },
+  {
+   "raw": "Jogurt nat. Plos 400g",
+   "expected": "jogurt nat plos"
+  },
+  {
+   "raw": "JOGURT NATURALNY 000G",
+   "expected": "jogurt naturalny"
+  },
+  {
+   "raw": "JOGUYT NATURLNY 400G",
+   "expected": "joguyt naturlny"
+  },
+  {
+   "raw": "JXGURT NATURALNY 400G",
+   "expected": "jxgurt naturalny"
+  },
+  {
+   "raw": "CHLEB ŻYTNIV500G",
+   "expected": "chleb zytniv"
+  },
+  {
+   "raw": "HLEB ŻYTNI 500G",
+   "expected": "hleb zytni"
+  },
+  {
+   "raw": "CHLFoB ŻYTNI 500G",
+   "expected": "chlfob zytni"
+  },
+  {
+   "raw": "Chle Iiejski 500g",
+   "expected": "chle iiejski"
+  },
+  {
+   "raw": "Chleb wDejski 500g",
+   "expected": "chleb wdejski"
+  },
+  {
+   "raw": "Gheb wiejski 500g",
+   "expected": "gheb wiejski"
+  },
+  {
+   "raw": "CHLEB PSZENNY500G",
+   "expected": "chleb pszenny"
+  },
+  {
+   "raw": "CpHLEB PSZEmNNY 500G",
+   "expected": "cphleb pszemnny"
+  },
+  {
+   "raw": "gCfHLEB PSZENNY 500G",
+   "expected": "gcfhleb pszenny"
+  },
+  {
+   "raw": "BUŁAv KAJZERKA",
+   "expected": "bulav kajzerka"
+  },
+  {
+   "raw": "BbUŁKA KyAJZERKA",
+   "expected": "bbulka kyajzerka"
+  },
+  {
+   "raw": "UŁKA KAJZERKA",
+   "expected": "ulka kajzerka"
+  },
+  {
+   "raw": "Kxajzerka 5w0g",
+   "expected": "kxajzerka w"
+  },
+  {
+   "raw": "Kazerk 50g",
+   "expected": "kazerk"
+  },
+  {
+   "raw": "Kajznera 50g",
+   "expected": "kajznera"
+  },
+  {
+   "raw": "qBUKA PSZENNA",
+   "expected": "qbuka pszenna"
+  },
+  {
+   "raw": "BUTKA PSZENNA",
+   "expected": "butka pszenna"
+  },
+  {
+   "raw": "BUŁKA PSZsPNNA",
+   "expected": "bulka pszspnna"
+  },
+  {
+   "raw": "MAKAoRON SPAGHEXTI 500G",
+   "expected": "makaoron spaghexti"
+  },
+  {
+   "raw": "MAKARON SPAHETTI 500G",
+   "expected": "makaron spahetti"
+  },
+  {
+   "raw": "MAARON SPAGHETT 500G",
+   "expected": "maaron spaghett"
+  },
+  {
+   "raw": "Makaron peVIe 500g",
+   "expected": "makaron pevie"
+  },
+  {
+   "raw": "Makaron penene 500g",
+   "expected": "makaron penene"
+  },
+  {
+   "raw": "Makaron penne 5rl00g",
+   "expected": "makaron penne rl"
+  },
+  {
+   "raw": "HPAGHETTI Z00G",
+   "expected": "hpaghetti z"
+  },
+  {
+   "raw": "SPAGHETTI 5l00G",
+   "expected": "spaghetti l"
+  },
+  {
+   "raw": "SPAGIETTI 500G",
+   "expected": "spagietti"
+  },
+  {
+   "raw": "RYŻ BIAŁY 1zKG",
+   "expected": "ryz bialy zkg"
+  },
+  {
+   "raw": "RYŻ BIŁYA1KG",
+   "expected": "ryz bilya"
+  },
+  {
+   "raw": "RYŻ BIAŁYc 1KG",
+   "expected": "ryz bialyc"
+  },
+  {
+   "raw": "RyzDbasmati Tkg",
+   "expected": "ryzdbasmati tkg"
+  },
+  {
+   "raw": "Ryz basmPti 1kg",
+   "expected": "ryz basmpti"
+  },
+  {
+   "raw": "Ryz basmati 1k",
+   "expected": "ryz basmati k"
+  },
+  {
+   "raw": "RYŻ LG",
+   "expected": "ryz lg"
+  },
+  {
+   "raw": "RŻ 1KG",
+   "expected": "rz"
+  },
+  {
+   "raw": "RYŻ1K",
+   "expected": "ryz k"
+  },
+  {
+   "raw": "FILET Z KURCZAKV LUZ",
+   "expected": "filet z kurczakv"
+  },
+  {
+   "raw": "FILET Z KU,CZAKA LUgZ",
+   "expected": "filet z ku czaka lugz"
+  },
+  {
+   "raw": "FILT Z KURCZAKA LUZ",
+   "expected": "filt z kurczaka"
+  },
+  {
+   "raw": "Filet z piersid kurczaka",
+   "expected": "filet z piersid kurczaka"
+  },
+  {
+   "raw": "Filet z epiversi kurczaka",
+   "expected": "filet z epiversi kurczaka"
+  },
+  {
+   "raw": "Filet bz piersmi kurczaka",
+   "expected": "filet bz piersmi kurczaka"
+  },
+  {
+   "raw": "FILkET Z KURCZAKA",
+   "expected": "filket z kurczaka"
+  },
+  {
+   "raw": "FILET w KURCZAKA",
+   "expected": "filet w kurczaka"
+  },
+  {
+   "raw": "FILET Z yKURCZAKA",
+   "expected": "filet z ykurczaka"
+  },
+  {
+   "raw": "SZYNKA WĘDZOHA 100G",
+   "expected": "szynka wedzoha"
+  },
+  {
+   "raw": "SZYNKA WĘDZnON 100G",
+   "expected": "szynka wedznon"
+  },
+  {
+   "raw": "SZYNKA WĘDZONA o100G",
+   "expected": "szynka wedzona o"
+  },
+  {
+   "raw": "Szynka konserw. 100W",
+   "expected": "szynka konserw w"
+  },
+  {
+   "raw": "Szynka konserw. 10o0g",
+   "expected": "szynka konserw o"
+  },
+  {
+   "raw": "Szynlka konserw. 100g",
+   "expected": "szynlka konserw"
+  },
+  {
+   "raw": "SZLNKA PcLASTRY 100G",
+   "expected": "szlnka pclastry"
+  },
+  {
+   "raw": "SZYNKA LASTRY 100C",
+   "expected": "szynka lastry"
+  },
+  {
+   "raw": "SZYNKA PLASTRY Z00V",
+   "expected": "szynka plastry z v"
+  },
+  {
+   "raw": "OLEJ RZEPAKOW 1L",
+   "expected": "olej rzepakow"
+  },
+  {
+   "raw": "OLEJ RZEPAKOSY 1",
+   "expected": "olej rzepakosy"
+  },
+  {
+   "raw": "OLEJ RZEPAKOWY 1",
+   "expected": "olej rzepakowy"
+  },
+  {
+   "raw": "Olej rz,ak. 1l",
+   "expected": "olej rz ak"
+  },
+  {
+   "raw": "Olejz rzepak. 1l",
+   "expected": "olejz rzepak"
+  },
+  {
+   "raw": "Olej rzepa. 1l",
+   "expected": "olej rzepa"
+  },
+  {
+   "raw": "KUAWSKI OLEJ 1L",
+   "expected": "kuawski olej"
+  },
+  {
+   "raw": "KUJAWSKI OLEJ 1M",
+   "expected": "kujawski olej m"
+  },
+  {
+   "raw": "KUJAWSK OLEJ GL",
+   "expected": "kujawsk olej gl"
+  },
+  {
+   "raw": "JwABPKA LUZ",
+   "expected": "jwabpka"
+  },
+  {
+   "raw": "JABŁKA LQZ",
+   "expected": "jablka lqz"
+  },
+  {
+   "raw": "MABŁKA LUZ",
+   "expected": "mablka"
+  },
+  {
+   "raw": "JablkaGala luz",
+   "expected": "jablkagala"
+  },
+  {
+   "raw": "JYblka Gala luaz",
+   "expected": "jyblka gala luaz"
+  },
+  {
+   "raw": "Jalka Gfala luz",
+   "expected": "jalka gfala"
+  },
+  {
+   "raw": "cJBŁKA",
+   "expected": "cjblka"
+  },
+  {
+   "raw": "vJABŁAA",
+   "expected": "vjablaa"
+  },
+  {
+   "raw": "JqABŁKxA",
+   "expected": "jqablkxa"
+  },
+  {
+   "raw": "BAUAZY LUZ",
+   "expected": "bauazy"
+  },
+  {
+   "raw": "BANANY LpUZ",
+   "expected": "banany lpuz"
+  },
+  {
+   "raw": "BANANY LxUZ",
+   "expected": "banany lxuz"
+  },
+  {
+   "raw": "Banany lhuz",
+   "expected": "banany lhuz"
+  },
+  {
+   "raw": "Bann luz",
+   "expected": "bann"
+  },
+  {
+   "raw": "anny luz",
+   "expected": "anny"
+  },
+  {
+   "raw": "BAMAHY",
+   "expected": "bamahy"
+  },
+  {
+   "raw": "BLNANY",
+   "expected": "blnany"
+  },
+  {
+   "raw": "B,NANfY",
+   "expected": "nanfy"
+  },
+  {
+   "raw": "POMID.Y MALINOWE LUZ",
+   "expected": "pomid y malinowe"
+  },
+  {
+   "raw": "POMIiDORY MALINOWE LFZ",
+   "expected": "pomiidory malinowe lfz"
+  },
+  {
+   "raw": "omidory lz",
+   "expected": "omidory lz"
+  },
+  {
+   "raw": "Pomido.y lu.",
+   "expected": "pomido y lu"
+  },
+  {
+   "raw": "PoUidoFy luz",
+   "expected": "pouidofy"
+  },
+  {
+   "raw": "PlLMIDORY",
+   "expected": "pllmidory"
+  },
+  {
+   "raw": "PMIDOY",
+   "expected": "pmidoy"
+  },
+  {
+   "raw": "POuMIDORY",
+   "expected": "poumidory"
+  },
+  {
+   "raw": "ZIEMNIAKG LUZ",
+   "expected": "ziemniakg"
+  },
+  {
+   "raw": "ZIEMNIrAKI LTZ",
+   "expected": "ziemniraki ltz"
+  },
+  {
+   "raw": "ZEMNIAKI LUZ",
+   "expected": "zemniaki"
+  },
+  {
+   "raw": "Ziemniaki Rlode luz",
+   "expected": "ziemniaki rlode"
+  },
+  {
+   "raw": "vZiemniaki mlodeRluz",
+   "expected": "vziemniaki mloderluz"
+  },
+  {
+   "raw": "kZiemniaki mlodce luz",
+   "expected": "kziemniaki mlodce"
+  },
+  {
+   "raw": "yZOEMNIAKI",
+   "expected": "yzoemniaki"
+  },
+  {
+   "raw": "ZYEMNIAKL",
+   "expected": "zyemniakl"
+  },
+  {
+   "raw": "ZIE0NIAEI",
+   "expected": "zie niaei"
+  },
+  {
+   "raw": "CESULA ŻÓŁTR LUZ",
+   "expected": "cesula zoltr"
+  },
+  {
+   "raw": "CEBULA ŻÓŁTAOLUZ",
+   "expected": "cebula zoltaoluz"
+  },
+  {
+   "raw": "CEBULA tŻÓŁTA LZ",
+   "expected": "cebula tzolta lz"
+  },
+  {
+   "raw": "Yebula luz",
+   "expected": "yebula"
+  },
+  {
+   "raw": "CbulY luz",
+   "expected": "cbuly"
+  },
+  {
+   "raw": "Cebula luoz",
+   "expected": "cebula luoz"
+  },
+  {
+   "raw": "CBULY",
+   "expected": "cbuly"
+  },
+  {
+   "raw": "EEBULA",
+   "expected": "eebula"
+  },
+  {
+   "raw": "yCEBULA",
+   "expected": "ycebula"
+  },
+  {
+   "raw": "CUKIMR BIAŁY 1KG",
+   "expected": "cukimr bialy"
+  },
+  {
+   "raw": "CUKIER BIAŁ 1KG",
+   "expected": "cukier bial"
+  },
+  {
+   "raw": "CUIER BIAŁY 1KG",
+   "expected": "cuier bialy"
+  },
+  {
+   "raw": "Cukier kryszstal 1kg",
+   "expected": "cukier kryszstal"
+  },
+  {
+   "raw": "Cukier kryszta 1kg",
+   "expected": "cukier kryszta"
+  },
+  {
+   "raw": "Cukier krysz,al1kg",
+   "expected": "cukier krysz al"
+  },
+  {
+   "raw": "CUKIER 1KhG",
+   "expected": "cukier khg"
+  },
+  {
+   "raw": "CUKIER 1G",
+   "expected": "cukier"
+  },
+  {
+   "raw": "CUKIERb KKG",
+   "expected": "cukierb kkg"
+  },
+  {
+   "raw": "CZEKOLADA MLECZNA 10NG",
+   "expected": "czekolada mleczna ng"
+  },
+  {
+   "raw": "CZEKOLADA MLECZA 100G",
+   "expected": "czekolada mlecza"
+  },
+  {
+   "raw": "CZEKOLADA MLECZN 100G",
+   "expected": "czekolada mleczn"
+  },
+  {
+   "raw": "Czekolada orzka 100g",
+   "expected": "czekolada orzka"
+  },
+  {
+   "raw": "Czekolada gorza 100g",
+   "expected": "czekolada gorza"
+  },
+  {
+   "raw": "Czekolada gorka 1J0g",
+   "expected": "czekolada gorka j"
+  },
+  {
+   "raw": "MILKA ALPIE MILK 100G",
+   "expected": "milka alpie milk"
+  },
+  {
+   "raw": "MILKE ALPINE MILK 100G",
+   "expected": "milke alpine milk"
+  },
+  {
+   "raw": "MILKA ALPINE MIKK 100",
+   "expected": "milka alpine mikk"
+  },
+  {
+   "raw": "KbAWA MIELONA 250G",
+   "expected": "kbawa mielona"
+  },
+  {
+   "raw": "KAWA MIEONA 250mG",
+   "expected": "kawa mieona mg"
+  },
+  {
+   "raw": "KAWA tMIELONA 250G",
+   "expected": "kawa tmielona"
+  },
+  {
+   "raw": "Kwamielona Bellarom 250g",
+   "expected": "kwamielona bellarom"
+  },
+  {
+   "raw": "Kawaj mielNna Bellarom 250g",
+   "expected": "kawaj mielnna bellarom"
+  },
+  {
+   "raw": "Kawa ielona Bellarom 25b0g",
+   "expected": "kawa ielona bellarom"
+  },
+  {
+   "raw": "ACOBS KRONUNG 250G",
+   "expected": "acobs kronung"
+  },
+  {
+   "raw": "JACOBSKKRONUNG 250G",
+   "expected": "jacobskkronung"
+  },
+  {
+   "raw": "ACBS KRONUNG 250G",
+   "expected": "acbs kronung"
+  },
+  {
+   "raw": "S0K POMRAŃCZOWY 1L",
+   "expected": "s k pomranczowy"
+  },
+  {
+   "raw": "SOK POMARAŃCOWY 1L",
+   "expected": "sok pomarancowy"
+  },
+  {
+   "raw": "SOK POMARŃCZOWY 1L",
+   "expected": "sok pomarnczowy"
+  },
+  {
+   "raw": "Sok jablkowy 1K",
+   "expected": "sok jablkowy k"
+  },
+  {
+   "raw": "Sok jablkokwy 1l",
+   "expected": "sok jablkokwy"
+  },
+  {
+   "raw": "Sok jablkAy 1l",
+   "expected": "sok jablkay"
+  },
+  {
+   "raw": "TYMrBARK SOK JABŁKOWY 1L",
+   "expected": "tymrbark sok jablkowy"
+  },
+  {
+   "raw": "TYMARK SOK JYBŁKOWY 1L",
+   "expected": "tymark sok jyblkowy"
+  },
+  {
+   "raw": "TYMBARKSSOK JABŁKOWYo 1L",
+   "expected": "tymbarkssok jablkowyo"
+  },
+  {
+   "raw": "WODAFNIEGAZOWANA 1,5L",
+   "expected": "wodafniegazowana"
+  },
+  {
+   "raw": "WODA NIEGAZOWANdA 1,0L",
+   "expected": "woda niegazowanda"
+  },
+  {
+   "raw": "WODA NIEGAZOWANA 1,.L",
+   "expected": "woda niegazowana"
+  },
+  {
+   "raw": "Woda mineralnaW1,5l",
+   "expected": "woda mineralnaw"
+  },
+  {
+   "raw": "Woda mGneralna 1f,5l",
+   "expected": "woda mgneralna f"
+  },
+  {
+   "raw": "Woda minerlna e1,5l",
+   "expected": "woda minerlna e"
+  },
+  {
+   "raw": "ŻYWIECb ZDRÓJ 1,L",
+   "expected": "zywiecb zdroj"
+  },
+  {
+   "raw": "ŻYWIEC ZDRÓJT1,5L",
+   "expected": "zywiec zdrojt"
+  },
+  {
+   "raw": "ŻYWIEC ZDRÓiJ 1L5L",
+   "expected": "zywiec zdroij l"
+  },
+  {
+   "raw": "MLEKO kSWIEZE 2% 1L",
+   "expected": "mleko kswieze"
+  },
+  {
+   "raw": "MLEKO SoWrIEZE 2% 1L",
+   "expected": "mleko sowrieze"
+  },
+  {
+   "raw": "MLNKO SWIEZE 2% 1L",
+   "expected": "mlnko swieze"
+  },
+  {
+   "raw": "Mleko zagęscz. 3,2%n 1l",
+   "expected": "mleko zagescz n"
+  },
+  {
+   "raw": "MVeko zagęszcz. 3,2% 1l",
+   "expected": "mveko zageszcz"
+  },
+  {
+   "raw": "Mleko 0agęszcz. 3,2% 1kl",
+   "expected": "mleko ageszcz kl"
+  },
+  {
+   "raw": "MASLO OELKA 300G",
+   "expected": "maslo oelka"
+  },
+  {
+   "raw": "MASLO OSELGA 300G",
+   "expected": "maslo oselga"
+  },
+  {
+   "raw": "MRSLO OSELKA 30G",
+   "expected": "mrslo oselka"
+  },
+  {
+   "raw": "JJA Z WOLN.WYB. L ,0",
+   "expected": "jja z woln wyb l"
+  },
+  {
+   "raw": "JAJA H WOLN.WYB.  10",
+   "expected": "jaja h woln wyb"
+  },
+  {
+   "raw": "JAJA Z WAOLN.WYB. L 10",
+   "expected": "jaja z waoln wyb l"
+  },
+  {
+   "raw": "SJR TYLZYCKI PLAST 15G",
+   "expected": "sjr tylzycki plast"
+  },
+  {
+   "raw": "SER TYLZYCKI MLAST 50G",
+   "expected": "ser tylzycki mlast"
+  },
+  {
+   "raw": "SERFTYLZYCKI PLAST 150G",
+   "expected": "serftylzycki plast"
+  },
+  {
+   "raw": "THbAR.CHUDY 200G",
+   "expected": "thbar chudy"
+  },
+  {
+   "raw": "TWR.CHUDY 200G",
+   "expected": "twr chudy"
+  },
+  {
+   "raw": "TWAR.CHUDY 20G",
+   "expected": "twar chudy"
+  },
+  {
+   "raw": "JGURT GRECKI 400G",
+   "expected": "jgurt grecki"
+  },
+  {
+   "raw": "JOGURT GREKI 400G",
+   "expected": "jogurt greki"
+  },
+  {
+   "raw": "JOGURyT GRECKY 400G",
+   "expected": "joguryt grecky"
+  },
+  {
+   "raw": "SMIET. 18% 4g00ML",
+   "expected": "smiet g"
+  },
+  {
+   "raw": "SMET. 18% e400ML",
+   "expected": "smet e"
+  },
+  {
+   "raw": "SMIET. 1i8% 400ML",
+   "expected": "smiet i"
+  },
+  {
+   "raw": "CHLEB RAZOY KROJ. 400G",
+   "expected": "chleb razoy kroj"
+  },
+  {
+   "raw": "CHLEB RAZOWY ROJ. 400G",
+   "expected": "chleb razowy roj"
+  },
+  {
+   "raw": "CHLEB AZOWY KROJ. 400G",
+   "expected": "chleb azowy kroj"
+  },
+  {
+   "raw": "BULKA RAHAM",
+   "expected": "bulka raham"
+  },
+  {
+   "raw": "BULKA rGRAHAM",
+   "expected": "bulka rgraham"
+  },
+  {
+   "raw": "BUSA GRAHAM",
+   "expected": "busa graham"
+  },
+  {
+   "raw": "MAK. SWIDERKI 400",
+   "expected": "mak swiderki"
+  },
+  {
+   "raw": "MAK. SWIDEKI 40l0G",
+   "expected": "mak swideki l"
+  },
+  {
+   "raw": "MAK. SWIDEchRKI 400G",
+   "expected": "mak swidechrki"
+  },
+  {
+   "raw": "RYZ PARAB. 4X1SPG",
+   "expected": "ryz parab x spg"
+  },
+  {
+   "raw": "YZ PARAB. x4X100G",
+   "expected": "yz parab x x"
+  },
+  {
+   "raw": "RYZ PARAB. 4G100G",
+   "expected": "ryz parab g"
+  },
+  {
+   "raw": "MAKA TOUTOWAZ1KG",
+   "expected": "maka toutowaz"
+  },
+  {
+   "raw": "MAKA TORTOWA1KG",
+   "expected": "maka tortowa"
+  },
+  {
+   "raw": "MCKA TORTOWA 1KG",
+   "expected": "mcka tortowa"
+  },
+  {
+   "raw": "PLATKI OWS. GbORSKIE 500G",
+   "expected": "platki ows gborskie"
+  },
+  {
+   "raw": "PLATKI OWS. GORSgnKIE 500G",
+   "expected": "platki ows gorsgnkie"
+  },
+  {
+   "raw": "PLATKI OWS. GORSKIE 5Q0G",
+   "expected": "platki ows gorskie q"
+  },
+  {
+   "raw": "PIERS Z KURCZ. b,UZ",
+   "expected": "piers z kurcz uz"
+  },
+  {
+   "raw": "PmIERS Z KURCZ. LUZ",
+   "expected": "pmiers z kurcz"
+  },
+  {
+   "raw": "PIBRS Z KURMZ. LUZ",
+   "expected": "pibrs z kurmz"
+  },
+  {
+   "raw": "SCHAB B/K UZ",
+   "expected": "schab k uz"
+  },
+  {
+   "raw": "SCB B/K LUZ",
+   "expected": "scb k"
+  },
+  {
+   "raw": "CAB B/K LUZ",
+   "expected": "cab k"
+  },
+  {
+   "raw": "KIELB. SLASKA LUY",
+   "expected": "kielb slaska luy"
+  },
+  {
+   "raw": "KIELB. S,ASKA UZ",
+   "expected": "kielb s aska uz"
+  },
+  {
+   "raw": "KIELB. SLOSKA LUZ",
+   "expected": "kielb sloska"
+  },
+  {
+   "raw": "LOSOS WEDZ.RPLASTRY 100G",
+   "expected": "losos wedz rplastry"
+  },
+  {
+   "raw": "LOSOS W.DZ. WLASTRY 100G",
+   "expected": "losos w dz wlastry"
+  },
+  {
+   "raw": "LOSOS WEDZ.PLASTRY 1c00G",
+   "expected": "losos wedz plastry"
+  },
+  {
+   "raw": "OLEJ SLONCZ. 1L",
+   "expected": "olej sloncz"
+  },
+  {
+   "raw": "OLJ GLONECZ. 1L",
+   "expected": "olj glonecz"
+  },
+  {
+   "raw": "OLEJ SLONECZ.V1J",
+   "expected": "olej slonecz v j"
+  },
+  {
+   "raw": "JABLKA CCAMPION LUqZ",
+   "expected": "jablka ccampion luqz"
+  },
+  {
+   "raw": "JABLKA CHAMPZON LUZ",
+   "expected": "jablka champzon"
+  },
+  {
+   "raw": "JABKA CxHAMPION LUZ",
+   "expected": "jabka cxhampion"
+  },
+  {
+   "raw": "BFNAN EO",
+   "expected": "bfnan eo"
+  },
+  {
+   "raw": "BANN EKO",
+   "expected": "bann"
+  },
+  {
+   "raw": "BKNAN EKO",
+   "expected": "bknan"
+  },
+  {
+   "raw": "POMIDOR GzALAZKA",
+   "expected": "pomidor gzalazka"
+  },
+  {
+   "raw": "POaMIDOR GhALAZKA",
+   "expected": "poamidor ghalazka"
+  },
+  {
+   "raw": "OIDOR GALAZKA",
+   "expected": "oidor galazka"
+  },
+  {
+   "raw": "ZIEMN. oJADALNE 2KG",
+   "expected": "ziemn ojadalne"
+  },
+  {
+   "raw": "ZIEMN. JADALNEB2KG",
+   "expected": "ziemn jadalneb"
+  },
+  {
+   "raw": "ZIEMN. JDALNE 2DG",
+   "expected": "ziemn jdalne dg"
+  },
+  {
+   "raw": "CEBULtA CZERgW. LUZ",
+   "expected": "cebulta czergw"
+  },
+  {
+   "raw": "CEBULA CZEhR,. LUZ",
+   "expected": "cebula czehr"
+  },
+  {
+   "raw": "MaEBULA CZERW. LUZ",
+   "expected": "maebula czerw"
+  },
+  {
+   "raw": "MARCEW MYTA 1KG",
+   "expected": "marcew myta"
+  },
+  {
+   "raw": "MARCHEW MYTA e1KG",
+   "expected": "marchew myta e"
+  },
+  {
+   "raw": "cMARCHEW MYTA 1KG",
+   "expected": "cmarchew myta"
+  },
+  {
+   "raw": "ZGOREK SZKLARN.",
+   "expected": "zgorek szklarn"
+  },
+  {
+   "raw": "OGORElK SZKLARN.",
+   "expected": "ogorelk szklarn"
+  },
+  {
+   "raw": "OGOREK SKLARN.",
+   "expected": "ogorek sklarn"
+  },
+  {
+   "raw": "CUKeIER TRZCIN. 500G",
+   "expected": "cukeier trzcin"
+  },
+  {
+   "raw": "CUKIER TRZCIN.o 500G",
+   "expected": "cukier trzcin o"
+  },
+  {
+   "raw": "CUKIERFTRZIN. 500G",
+   "expected": "cukierftrzin"
+  },
+  {
+   "raw": "CZEK. GORZK 70% 100G",
+   "expected": "czek gorzk"
+  },
+  {
+   "raw": "ZEK. GORZKA 70% 100G",
+   "expected": "zek gorzka"
+  },
+  {
+   "raw": "CZEKQ GORZKA 70% 100G",
+   "expected": "czekq gorzka"
+  },
+  {
+   "raw": "NAWA ZIAqRN. 500G",
+   "expected": "nawa ziaqrn"
+  },
+  {
+   "raw": "KAWA ZIARsN. 500G",
+   "expected": "kawa ziarsn"
+  },
+  {
+   "raw": "KAWA GIARN. 500G",
+   "expected": "kawa giarn"
+  },
+  {
+   "raw": "HERB. CtZARA 25T",
+   "expected": "herb ctzara t"
+  },
+  {
+   "raw": ",ERB. CZARNA 25T",
+   "expected": "erb czarna t"
+  },
+  {
+   "raw": "HERB. CZARA 2T",
+   "expected": "herb czara t"
+  },
+  {
+   "raw": "SOK MULTInWITE 1L",
+   "expected": "sok multinwite"
+  },
+  {
+   "raw": "SOuK MULTIWIT. 1bL",
+   "expected": "souk multiwit bl"
+  },
+  {
+   "raw": "SOK MULTIWIT 1L",
+   "expected": "sok multiwit"
+  },
+  {
+   "raw": "WODA GAZ.v 1,5L",
+   "expected": "woda gaz v"
+  },
+  {
+   "raw": "WODAw GAZ. 1,5X",
+   "expected": "wodaw gaz"
+  },
+  {
+   "raw": "WODA GZ. 1,5L",
+   "expected": "woda gz"
+  },
+  {
+   "raw": "TORBA PvAPIEROWA",
+   "expected": "torba pvapierowa"
+  },
+  {
+   "raw": "TORBzA PAPIEROWA",
+   "expected": "torbza papierowa"
+  },
+  {
+   "raw": "TRBAEPAPIEROWA",
+   "expected": "trbaepapierowa"
+  },
+  {
+   "raw": "PLYN DO PLUK. 1",
+   "expected": "plyn do pluk"
+  },
+  {
+   "raw": "PLYN DgO PLUK. 1L",
+   "expected": "plyn dgo pluk"
+  },
+  {
+   "raw": "P0YN DO PLUK. 1L",
+   "expected": "p yn do pluk"
+  },
+  {
+   "raw": "PAPIER TOAL. 8 ROLK",
+   "expected": "papier toal rolk"
+  },
+  {
+   "raw": "PAPIER TOAL. 8 RmOLEK",
+   "expected": "papier toal rmolek"
+  },
+  {
+   "raw": "PAPIER TOAL. 8 R0LEK",
+   "expected": "papier toal r lek"
+  },
+  {
+   "raw": "MLEKOx UHT 3,2% 1L",
+   "expected": "mlekox uht"
+  },
+  {
+   "raw": "MLEKO UHa 3,2% 1L",
+   "expected": "mleko uha"
+  },
+  {
+   "raw": "MLEKO UHTd 3,2% 1L",
+   "expected": "mleko uhtd"
+  },
+  {
+   "raw": "Łaicyiate 1L",
+   "expected": "laicyiate"
+  },
+  {
+   "raw": "ŁaciPte 1lL",
+   "expected": "lacipte ll"
+  },
+  {
+   "raw": "Łaciate n1L",
+   "expected": "laciate n"
+  },
+  {
+   "raw": "Jbog. Katur. 400g",
+   "expected": "jbog katur"
+  },
+  {
+   "raw": "Jog. naturI 4z00g",
+   "expected": "jog naturi z"
+  },
+  {
+   "raw": "Jog.natur.400g",
+   "expected": "jog natur"
+  },
+  {
+   "raw": "MLEK0r UHT L",
+   "expected": "mlek r uht l"
+  },
+  {
+   "raw": "MLEzK0 HT 1L",
+   "expected": "mlezk ht"
+  },
+  {
+   "raw": "MLEK0 UHTm 1L",
+   "expected": "mlek uhtm"
+  },
+  {
+   "raw": "CZEKOLDA LECZNA 100G",
+   "expected": "czekolda leczna"
+  },
+  {
+   "raw": "CZEKOLDA MLECZNA 100",
+   "expected": "czekolda mleczna"
+  },
+  {
+   "raw": "CZEKOLDA MLECZNA 10G",
+   "expected": "czekolda mleczna"
+  },
+  {
+   "raw": "TRBAFOLIOWA",
+   "expected": "trbafoliowa"
+  },
+  {
+   "raw": "TORB FOLIOWA",
+   "expected": "torb foliowa"
+  },
+  {
+   "raw": "TORBA FOTIOWA",
+   "expected": "torba fotiowa"
+  },
+  {
+   "raw": "BAERIE AA 4SZT",
+   "expected": "baerie aa"
+  },
+  {
+   "raw": "BATEHIE AA 4SZT",
+   "expected": "batehie aa"
+  },
+  {
+   "raw": "BATRIE AA 4SZT",
+   "expected": "batrie aa"
+  },
+  {
+   "raw": "PŁYN DO N.CZYŃ 1L",
+   "expected": "plyn do n czyn"
+  },
+  {
+   "raw": "PŁYN DO NACZkYŃJ1L",
+   "expected": "plyn do naczkynj"
+  },
+  {
+   "raw": "PŁwYN DO ACZYŃ 1L",
+   "expected": "plwyn do aczyn"
+  },
+  {
+   "raw": "G23",
+   "expected": "g"
+  },
+  {
+   "raw": "c123",
+   "expected": ""
+  },
+  {
+   "raw": "12R",
+   "expected": "r"
+  },
+  {
+   "raw": "NUZ",
+   "expected": "nuz"
+  },
+  {
+   "raw": ",UK",
+   "expected": "uk"
+  },
+  {
+   "raw": "LZ",
+   "expected": "lz"
+  },
+  {
+   "raw": "SOKJABŁKOWY 1L",
+   "expected": "sokjablkowy"
+  },
+  {
+   "raw": "SOK hJABŁOWY 1L",
+   "expected": "sok hjablowy"
+  },
+  {
+   "raw": "SqOK QABŁKOWY 1L",
+   "expected": "sqok qablkowy"
+  }
+ ],
+ "match": [
+  {
+   "raw": "MLEKO UHT 3,2% 1L",
+   "expected": {
+    "product_id": "mleko_1l",
+    "method": "rule",
+    "score": 100.0
+   }
+  },
+  {
+   "raw": "Mleko Pilos 3,2% 1l",
+   "expected": {
+    "product_id": "mleko_1l",
+    "method": "rule",
+    "score": 100.0
+   }
+  },
+  {
+   "raw": "ŁACIATE 3,2% 1L",
+   "expected": {
+    "product_id": "mleko_1l",
+    "method": "rule",
+    "score": 100.0
+   }
+  },
+  {
+   "raw": "MASŁO EXTRA 200G",
+   "expected": {
+    "product_id": "maslo",
+    "method": "rule",
+    "score": 100.0
+   }
+  },
+  {
+   "raw": "Maslo Pilos 82% 200g",
+   "expected": {
+    "product_id": "maslo",
+    "method": "rule",
+    "score": 100.0
+   }
+  },
+  {
+   "raw": "MASŁO POLSKIE 200G",
+   "expected": {
+    "product_id": "maslo",
+    "method": "rule",
+    "score": 100.0
+   }
+  },
+  {
+   "raw": "JAJA L 10SZT",
+   "expected": {
+    "product_id": "jaja",
+    "method": "rule",
+    "score": 100.0
+   }
+  },
+  {
+   "raw": "Jaja ściółkowe M 10szt",
+   "expected": {
+    "product_id": "jaja",
+    "method": "rule",
+    "score": 100.0
+   }
+  },
+  {
+   "raw": "JAJKA WOLNY WYBIEG 6SZT",
+   "expected": {
+    "product_id": "jaja",
+    "method": "rule",
+    "score": 100.0
+   }
+  },
+  {
+   "raw": "SER GOUDA PLASTRY 150G",
+   "expected": {
+    "product_id": "ser_zolty",
+    "method": "rule",
+    "score": 100.0
+   }
+  },
+  {
+   "raw": "Ser edamski plast.150g",
+   "expected": {
+    "product_id": "ser_zolty",
+    "method": "rule",
+    "score": 100.0
+   }
+  },
+  {
+   "raw": "SER GOUDA 150G",
+   "expected": {
+    "product_id": "ser_zolty",
+    "method": "rule",
+    "score": 100.0
+   }
+  },
+  {
+   "raw": "TWARÓG PÓŁTŁUSTY 250G",
+   "expected": {
+    "product_id": "twarog",
+    "method": "rule",
+    "score": 100.0
+   }
+  },
+  {
+   "raw": "Twarog polttl. 250g",
+   "expected": {
+    "product_id": "twarog",
+    "method": "rule",
+    "score": 100.0
+   }
+  },
+  {
+   "raw": "TWAROG 250G",
+   "expected": {
+    "product_id": "twarog",
+    "method": "rule",
+    "score": 100.0
+   }
+  },
+  {
+   "raw": "JOG.NATURALNY 400G",
+   "expected": {
+    "product_id": "jogurt_naturalny",
+    "method": "rule",
+    "score": 95.0
+   }
+  },
+  {
+   "raw": "Jogurt nat. Pilos 400g",
+   "expected": {
+    "product_id": "jogurt_naturalny",
+    "method": "rule",
+    "score": 100.0
+   }
+  },
+  {
+   "raw": "JOGURT NATURALNY 400G",
+   "expected": {
+    "product_id": "jogurt_naturalny",
+    "method": "rule",
+    "score": 100.0
+   }
+  },
+  {
+   "raw": "CHLEB ŻYTNI 500G",
+   "expected": {
+    "product_id": "chleb",
+    "method": "rule",
+    "score": 100.0
+   }
+  },
+  {
+   "raw": "Chleb wiejski 500g",
+   "expected": {
+    "product_id": "chleb",
+    "method": "rule",
+    "score": 100.0
+   }
+  },
+  {
+   "raw": "CHLEB PSZENNY 500G",
+   "expected": {
+    "product_id": "chleb",
+    "method": "rule",
+    "score": 100.0
+   }
+  },
+  {
+   "raw": "BUŁKA KAJZERKA",
+   "expected": {
+    "product_id": "bulka",
+    "method": "rule",
+    "score": 100.0
+   }
+  },
+  {
+   "raw": "Kajzerka 50g",
+   "expected": {
+    "product_id": "bulka",
+    "method": "rule",
+    "score": 100.0
+   }
+  },
+  {
+   "raw": "BUŁKA PSZENNA",
+   "expected": {
+    "product_id": "bulka",
+    "method": "rule",
+    "score": 100.0
+   }
+  },
+  {
+   "raw": "MAKARON SPAGHETTI 500G",
+   "expected": {
+    "product_id": "makaron",
+    "method": "rule",
+    "score": 100.0
+   }
+  },
+  {
+   "raw": "Makaron penne 500g",
+   "expected": {
+    "product_id": "makaron",
+    "method": "rule",
+    "score": 100.0
+   }
+  },
+  {
+   "raw": "SPAGHETTI 500G",
+   "expected": {
+    "product_id": "makaron",
+    "method": "rule",
+    "score": 100.0
+   }
+  },
+  {
+   "raw": "RYŻ BIAŁY 1KG",
+   "expected": {
+    "product_id": "ryz",
+    "method": "rule",
+    "score": 100.0
+   }
+  },
+  {
+   "raw": "Ryz basmati 1kg",
+   "expected": {
+    "product_id": "ryz",
+    "method": "rule",
+    "score": 100.0
+   }
+  },
+  {
+   "raw": "RYŻ 1KG",
+   "expected": {
+    "product_id": "ryz",
+    "method": "rule",
+    "score": 100.0
+   }
+  },
+  {
+   "raw": "FILET Z KURCZAKA LUZ",
+   "expected": {
+    "product_id": "kurczak_filet",
+    "method": "rule",
+    "score": 100.0
+   }
+  },
+  {
+   "raw": "Filet z piersi kurczaka",
+   "expected": {
+    "product_id": "kurczak_filet",
+    "method": "rule",
+    "score": 100.0
+   }
+  },
+  {
+   "raw": "FILET Z KURCZAKA",
+   "expected": {
+    "product_id": "kurczak_filet",
+    "method": "rule",
+    "score": 100.0
+   }
+  },
+  {
+   "raw": "SZYNKA WĘDZONA 100G",
+   "expected": {
+    "product_id": "szynka",
+    "method": "rule",
+    "score": 100.0
+   }
+  },
+  {
+   "raw": "Szynka konserw. 100g",
+   "expected": {
+    "product_id": "szynka",
+    "method": "rule",
+    "score": 100.0
+   }
+  },
+  {
+   "raw": "SZYNKA PLASTRY 100G",
+   "expected": {
+    "product_id": "szynka",
+    "method": "rule",
+    "score": 100.0
+   }
+  },
+  {
+   "raw": "OLEJ RZEPAKOWY 1L",
+   "expected": {
+    "product_id": "olej",
+    "method": "rule",
+    "score": 100.0
+   }
+  },
+  {
+   "raw": "Olej rzepak. 1l",
+   "expected": {
+    "product_id": "olej",
+    "method": "rule",
+    "score": 100.0
+   }
+  },
+  {
+   "raw": "KUJAWSKI OLEJ 1L",
+   "expected": {
+    "product_id": "olej",
+    "method": "rule",
+    "score": 100.0
+   }
+  },
+  {
+   "raw": "JABŁKA LUZ",
+   "expected": {
+    "product_id": "jablka",
+    "method": "rule",
+    "score": 100.0
+   }
+  },
+  {
+   "raw": "Jablka Gala luz",
+   "expected": {
+    "product_id": "jablka",
+    "method": "rule",
+    "score": 100.0
+   }
+  },
+  {
+   "raw": "JABŁKA",
+   "expected": {
+    "product_id": "jablka",
+    "method": "rule",
+    "score": 100.0
+   }
+  },
+  {
+   "raw": "BANANY LUZ",
+   "expected": {
+    "product_id": "banany",
+    "method": "rule",
+    "score": 100.0
+   }
+  },
+  {
+   "raw": "Banany luz",
+   "expected": {
+    "product_id": "banany",
+    "method": "rule",
+    "score": 100.0
+   }
+  },
+  {
+   "raw": "BANANY",
+   "expected": {
+    "product_id": "banany",
+    "method": "rule",
+    "score": 100.0
+   }
+  },
+  {
+   "raw": "POMIDORY MALINOWE LUZ",
+   "expected": {
+    "product_id": "pomidory",
+    "method": "rule",
+    "score": 100.0
+   }
+  },
+  {
+   "raw": "Pomidory luz",
+   "expected": {
+    "product_id": "pomidory",
+    "method": "rule",
+    "score": 100.0
+   }
+  },
+  {
+   "raw": "POMIDORY",
+   "expected": {
+    "product_id": "pomidory",
+    "method": "rule",
+    "score": 100.0
+   }
+  },
+  {
+   "raw": "ZIEMNIAKI LUZ",
+   "expected": {
+    "product_id": "ziemniaki",
+    "method": "rule",
+    "score": 100.0
+   }
+  },
+  {
+   "raw": "Ziemniaki mlode luz",
+   "expected": {
+    "product_id": "ziemniaki",
+    "method": "rule",
+    "score": 100.0
+   }
+  },
+  {
+   "raw": "ZIEMNIAKI",
+   "expected": {
+    "product_id": "ziemniaki",
+    "method": "rule",
+    "score": 100.0
+   }
+  },
+  {
+   "raw": "CEBULA ŻÓŁTA LUZ",
+   "expected": {
+    "product_id": "cebula",
+    "method": "rule",
+    "score": 100.0
+   }
+  },
+  {
+   "raw": "Cebula luz",
+   "expected": {
+    "product_id": "cebula",
+    "method": "rule",
+    "score": 100.0
+   }
+  },
+  {
+   "raw": "CEBULA",
+   "expected": {
+    "product_id": "cebula",
+    "method": "rule",
+    "score": 100.0
+   }
+  },
+  {
+   "raw": "CUKIER BIAŁY 1KG",
+   "expected": {
+    "product_id": "cukier",
+    "method": "rule",
+    "score": 100.0
+   }
+  },
+  {
+   "raw": "Cukier krysztal 1kg",
+   "expected": {
+    "product_id": "cukier",
+    "method": "rule",
+    "score": 100.0
+   }
+  },
+  {
+   "raw": "CUKIER 1KG",
+   "expected": {
+    "product_id": "cukier",
+    "method": "rule",
+    "score": 100.0
+   }
+  },
+  {
+   "raw": "CZEKOLADA MLECZNA 100G",
+   "expected": {
+    "product_id": "czekolada",
+    "method": "rule",
+    "score": 100.0
+   }
+  },
+  {
+   "raw": "Czekolada gorzka 100g",
+   "expected": {
+    "product_id": "czekolada",
+    "method": "rule",
+    "score": 100.0
+   }
+  },
+  {
+   "raw": "MILKA ALPINE MILK 100G",
+   "expected": {
+    "product_id": "czekolada",
+    "method": "rule",
+    "score": 100.0
+   }
+  },
+  {
+   "raw": "KAWA MIELONA 250G",
+   "expected": {
+    "product_id": "kawa",
+    "method": "rule",
+    "score": 100.0
+   }
+  },
+  {
+   "raw": "Kawa mielona Bellarom 250g",
+   "expected": {
+    "product_id": "kawa",
+    "method": "rule",
+    "score": 100.0
+   }
+  },
+  {
+   "raw": "JACOBS KRONUNG 250G",
+   "expected": {
+    "product_id": "kawa",
+    "method": "rule",
+    "score": 100.0
+   }
+  },
+  {
+   "raw": "SOK POMARAŃCZOWY 1L",
+   "expected": {
+    "product_id": "sok",
+    "method": "rule",
+    "score": 100.0
+   }
+  },
+  {
+   "raw": "Sok jablkowy 1l",
+   "expected": {
+    "product_id": "sok",
+    "method": "rule",
+    "score": 100.0
+   }
+  },
+  {
+   "raw": "TYMBARK SOK JABŁKOWY 1L",
+   "expected": {
+    "product_id": "sok",
+    "method": "rule",
+    "score": 100.0
+   }
+  },
+  {
+   "raw": "WODA NIEGAZOWANA 1,5L",
+   "expected": {
+    "product_id": "woda",
+    "method": "rule",
+    "score": 100.0
+   }
+  },
+  {
+   "raw": "Woda mineralna 1,5l",
+   "expected": {
+    "product_id": "woda",
+    "method": "rule",
+    "score": 100.0
+   }
+  },
+  {
+   "raw": "ŻYWIEC ZDRÓJ 1,5L",
+   "expected": {
+    "product_id": "woda",
+    "method": "rule",
+    "score": 100.0
+   }
+  },
+  {
+   "raw": "MLEKO SWIEZE 2% 1L",
+   "expected": {
+    "product_id": "mleko_1l",
+    "method": "rule",
+    "score": 100.0
+   }
+  },
+  {
+   "raw": "Mleko zagęszcz. 3,2% 1l",
+   "expected": {
+    "product_id": "mleko_1l",
+    "method": "rule",
+    "score": 100.0
+   }
+  },
+  {
+   "raw": "MASLO OSELKA 300G",
+   "expected": {
+    "product_id": "maslo",
+    "method": "rule",
+    "score": 100.0
+   }
+  },
+  {
+   "raw": "JAJA Z WOLN.WYB. L 10",
+   "expected": {
+    "product_id": "jaja",
+    "method": "rule",
+    "score": 100.0
+   }
+  },
+  {
+   "raw": "SER TYLZYCKI PLAST 150G",
+   "expected": {
+    "product_id": "ser_zolty",
+    "method": "rule",
+    "score": 95.0
+   }
+  },
+  {
+   "raw": "TWAR.CHUDY 200G",
+   "expected": {
+    "product_id": "twarog",
+    "method": "rule",
+    "score": 95.0
+   }
+  },
+  {
+   "raw": "JOGURT GRECKI 400G",
+   "expected": {
+    "product_id": "jogurt_naturalny",
+    "method": "rule",
+    "score": 100.0
+   }
+  },
+  {
+   "raw": "SMIET. 18% 400ML",
+   "expected": {
+    "product_id": "smietana",
+    "method": "rule",
+    "score": 95.0
+   }
+  },
+  {
+   "raw": "CHLEB RAZOWY KROJ. 400G",
+   "expected": {
+    "product_id": "chleb",
+    "method": "rule",
+    "score": 100.0
+   }
+  },
+  {
+   "raw": "BULKA GRAHAM",
+   "expected": {
+    "product_id": "bulka",
+    "method": "rule",
+    "score": 100.0
+   }
+  },
+  {
+   "raw": "MAK. SWIDERKI 400G",
+   "expected": {
+    "product_id": "makaron",
+    "method": "rule",
+    "score": 100.0
+   }
+  },
+  {
+   "raw": "RYZ PARAB. 4X100G",
+   "expected": {
+    "product_id": "ryz",
+    "method": "rule",
+    "score": 100.0
+   }
+  },
+  {
+   "raw": "MAKA TORTOWA 1KG",
+   "expected": {
+    "product_id": "maka",
+    "method": "rule",
+    "score": 100.0
+   }
+  },
+  {
+   "raw": "PLATKI OWS. GORSKIE 500G",
+   "expected": {
+    "product_id": "platki_owsiane",
+    "method": "rule",
+    "score": 100.0
+   }
+  },
+  {
+   "raw": "PIERS Z KURCZ. LUZ",
+   "expected": {
+    "product_id": "kurczak_filet",
+    "method": "fuzzy",
+    "score": 89.65517241379311
+   }
+  },
+  {
+   "raw": "SCHAB B/K LUZ",
+   "expected": {
+    "product_id": "schab",
+    "method": "rule",
+    "score": 100.0
+   }
+  },
+  {
+   "raw": "KIELB. SLASKA LUZ",
+   "expected": {
+    "product_id": "kielbasa",
+    "method": "rule",
+    "score": 95.0
+   }
+  },
+  {
+   "raw": "LOSOS WEDZ. PLASTRY 100G",
+   "expected": {
+    "product_id": "losos",
+    "method": "rule",
+    "score": 100.0
+   }
+  },
+  {
+   "raw": "OLEJ SLONECZ. 1L",
+   "expected": {
+    "product_id": "olej",
+    "method": "rule",
+    "score": 100.0
+   }
+  },
+  {
+   "raw": "JABLKA CHAMPION LUZ",
+   "expected": {
+    "product_id": "jablka",
+    "method": "rule",
+    "score": 100.0
+   }
+  },
+  {
+   "raw": "BANAN EKO",
+   "expected": {
+    "product_id": "banany",
+    "method": "rule",
+    "score": 100.0
+   }
+  },
+  {
+   "raw": "POMIDOR GALAZKA",
+   "expected": {
+    "product_id": "pomidory",
+    "method": "rule",
+    "score": 100.0
+   }
+  },
+  {
+   "raw": "ZIEMN. JADALNE 2KG",
+   "expected": {
+    "product_id": "ziemniaki",
+    "method": "rule",
+    "score": 95.0
+   }
+  },
+  {
+   "raw": "CEBULA CZERW. LUZ",
+   "expected": {
+    "product_id": "cebula",
+    "method": "rule",
+    "score": 100.0
+   }
+  },
+  {
+   "raw": "MARCHEW MYTA 1KG",
+   "expected": {
+    "product_id": "marchew",
+    "method": "rule",
+    "score": 100.0
+   }
+  },
+  {
+   "raw": "OGOREK SZKLARN.",
+   "expected": {
+    "product_id": "ogorki",
+    "method": "rule",
+    "score": 100.0
+   }
+  },
+  {
+   "raw": "CUKIER TRZCIN. 500G",
+   "expected": {
+    "product_id": "cukier",
+    "method": "rule",
+    "score": 100.0
+   }
+  },
+  {
+   "raw": "CZEK. GORZKA 70% 100G",
+   "expected": {
+    "product_id": "czekolada",
+    "method": "rule",
+    "score": 95.0
+   }
+  },
+  {
+   "raw": "KAWA ZIARN. 500G",
+   "expected": {
+    "product_id": "kawa",
+    "method": "rule",
+    "score": 100.0
+   }
+  },
+  {
+   "raw": "HERB. CZARNA 25T",
+   "expected": {
+    "product_id": "herbata",
+    "method": "rule",
+    "score": 95.0
+   }
+  },
+  {
+   "raw": "SOK MULTIWIT. 1L",
+   "expected": {
+    "product_id": "sok",
+    "method": "rule",
+    "score": 100.0
+   }
+  },
+  {
+   "raw": "WODA GAZ. 1,5L",
+   "expected": {
+    "product_id": "woda",
+    "method": "rule",
+    "score": 100.0
+   }
+  },
+  {
+   "raw": "TORBA PAPIEROWA",
+   "expected": {
+    "product_id": null,
+    "method": "none",
+    "score": 0.0
+   }
+  },
+  {
+   "raw": "PLYN DO PLUK. 1L",
+   "expected": {
+    "product_id": null,
+    "method": "none",
+    "score": 0.0
+   }
+  },
+  {
+   "raw": "PAPIER TOAL. 8 ROLEK",
+   "expected": {
+    "product_id": null,
+    "method": "none",
+    "score": 0.0
+   }
+  },
+  {
+   "raw": "Łaciate 1L",
+   "expected": {
+    "product_id": "mleko_1l",
+    "method": "rule",
+    "score": 100.0
+   }
+  },
+  {
+   "raw": "Jog. natur. 400g",
+   "expected": {
+    "product_id": "jogurt_naturalny",
+    "method": "rule",
+    "score": 100.0
+   }
+  },
+  {
+   "raw": "MLEK0 UHT 1L",
+   "expected": {
+    "product_id": "mleko_1l",
+    "method": "rule",
+    "score": 95.0
+   }
+  },
+  {
+   "raw": "CZEKOLDA MLECZNA 100G",
+   "expected": {
+    "product_id": "czekolada",
+    "method": "fuzzy",
+    "score": 96.96969696969697
+   }
+  },
+  {
+   "raw": "TORBA FOLIOWA",
+   "expected": {
+    "product_id": null,
+    "method": "none",
+    "score": 0.0
+   }
+  },
+  {
+   "raw": "BATERIE AA 4SZT",
+   "expected": {
+    "product_id": null,
+    "method": "none",
+    "score": 0.0
+   }
+  },
+  {
+   "raw": "PŁYN DO NACZYŃ 1L",
+   "expected": {
+    "product_id": null,
+    "method": "none",
+    "score": 0.0
+   }
+  },
+  {
+   "raw": "",
+   "expected": {
+    "product_id": null,
+    "method": "none",
+    "score": 0.0
+   }
+  },
+  {
+   "raw": "123",
+   "expected": {
+    "product_id": null,
+    "method": "none",
+    "score": 0.0
+   }
+  },
+  {
+   "raw": "LUZ",
+   "expected": {
+    "product_id": null,
+    "method": "none",
+    "score": 0.0
+   }
+  },
+  {
+   "raw": "SOK JABŁKOWY 1L",
+   "expected": {
+    "product_id": "sok",
+    "method": "rule",
+    "score": 100.0
+   }
+  },
+  {
+   "raw": "MEKO UHT 3,2% 1L",
+   "expected": {
+    "product_id": "mleko_1l",
+    "method": "fuzzy",
+    "score": 94.11764705882352
+   }
+  },
+  {
+   "raw": "MEKO UHT 3,2% 1",
+   "expected": {
+    "product_id": "mleko_1l",
+    "method": "fuzzy",
+    "score": 94.11764705882352
+   }
+  },
+  {
+   "raw": "MLEKO URT 3,2% 1L",
+   "expected": {
+    "product_id": "mleko_1l",
+    "method": "rule",
+    "score": 100.0
+   }
+  },
+  {
+   "raw": "Mleko Pilos 3,2% l",
+   "expected": {
+    "product_id": "mleko_1l",
+    "method": "rule",
+    "score": 100.0
+   }
+  },
+  {
+   "raw": "Hleko Pilos 3,2% 1l",
+   "expected": {
+    "product_id": null,
+    "method": "none",
+    "score": 0.0
+   }
+  },
+  {
+   "raw": "Mleko Pilos 3,2 1l",
+   "expected": {
+    "product_id": "mleko_1l",
+    "method": "rule",
+    "score": 100.0
+   }
+  },
+  {
+   "raw": "ŁACIZTE 3,2% 1L",
+   "expected": {
+    "product_id": "mleko_1l",
+    "method": "fuzzy",
+    "score": 85.71428571428572
+   }
+  },
+  {
+   "raw": "ŁACIATE 3,f2% 1L",
+   "expected": {
+    "product_id": "mleko_1l",
+    "method": "rule",
+    "score": 100.0
+   }
+  },
+  {
+   "raw": "ŁACIATE 3J2%M1L",
+   "expected": {
+    "product_id": "mleko_1l",
+    "method": "rule",
+    "score": 100.0
+   }
+  },
+  {
+   "raw": "MgsASŁO EXTRA 200G",
+   "expected": {
+    "product_id": "maslo",
+    "method": "fuzzy",
+    "score": 87.08333333333333
+   }
+  },
+  {
+   "raw": "MASŁO EXTRA200G",
+   "expected": {
+    "product_id": "maslo",
+    "method": "rule",
+    "score": 100.0
+   }
+  },
+  {
+   "raw": "MASŁ0 uEXTRA 200G",
+   "expected": {
+    "product_id": "maslo",
+    "method": "rule",
+    "score": 95.0
+   }
+  },
+  {
+   "raw": "Maslo Pilo 82% 200g",
+   "expected": {
+    "product_id": "maslo",
+    "method": "rule",
+    "score": 100.0
+   }
+  },
+  {
+   "raw": "Maslo Pilos 82B 200g",
+   "expected": {
+    "product_id": "maslo",
+    "method": "rule",
+    "score": 100.0
+   }
+  },
+  {
+   "raw": "Maslo Pils 82% 200g",
+   "expected": {
+    "product_id": "maslo",
+    "method": "rule",
+    "score": 100.0
+   }
+  },
+  {
+   "raw": "ASŁO POLSKIE 200G",
+   "expected": {
+    "product_id": "maslo",
+    "method": "fuzzy",
+    "score": 91.19999999999999
+   }
+  },
+  {
+   "raw": "MASŁO POLSKIE x200G",
+   "expected": {
+    "product_id": "maslo",
+    "method": "rule",
+    "score": 100.0
+   }
+  },
+  {
+   "raw": "MASŁO POLSwKIE 200G",
+   "expected": {
+    "product_id": "maslo",
+    "method": "rule",
+    "score": 100.0
+   }
+  },
+  {
+   "raw": "JAyJA L 10SZT",
+   "expected": {
+    "product_id": "jaja",
+    "method": "fuzzy",
+    "score": 92.3076923076923
+   }
+  },
+  {
+   "raw": "JAJADL10SZT",
+   "expected": {
+    "product_id": "jaja",
+    "method": "fuzzy",
+    "score": 90.0
+   }
+  },
+  {
+   "raw": "JAJA Ll 10SZT",
+   "expected": {
+    "product_id": "jaja",
+    "method": "rule",
+    "score": 100.0
+   }
+  },
+  {
+   "raw": "Jaja ściółknowe M 10szt",
+   "expected": {
+    "product_id": "jaja",
+    "method": "rule",
+    "score": 100.0
+   }
+  },
+  {
+   "raw": "Jaja ściółkowe M 1szt",
+   "expected": {
+    "product_id": "jaja",
+    "method": "rule",
+    "score": 100.0
+   }
+  },
+  {
+   "raw": "fJaja ściółkowe M 10szt",
+   "expected": {
+    "product_id": "jaja",
+    "method": "fuzzy",
+    "score": 90.0
+   }
+  },
+  {
+   "raw": "JAJKA WOLNY WYBIEG 6SZH",
+   "expected": {
+    "product_id": "jaja",
+    "method": "rule",
+    "score": 100.0
+   }
+  },
+  {
+   "raw": "JAJKA WOVNY WYBIEG 6SZT",
+   "expected": {
+    "product_id": "jaja",
+    "method": "rule",
+    "score": 100.0
+   }
+  },
+  {
+   "raw": "JAJKA WONY WYBIEG 6SZT",
+   "expected": {
+    "product_id": "jaja",
+    "method": "rule",
+    "score": 100.0
+   }
+  },
+  {
+   "raw": "SR GOUDY PLASTRY 150G",
+   "expected": {
+    "product_id": null,
+    "method": "none",
+    "score": 0.0
+   }
+  },
+  {
+   "raw": "SER GgzOUDA PLASTRY 150G",
+   "expected": {
+    "product_id": "ser_zolty",
+    "method": "rule",
+    "score": 100.0
+   }
+  },
+  {
+   "raw": "SEfR GOUDA PLASTRY 150G",
+   "expected": {
+    "product_id": "ser_zolty",
+    "method": "rule",
+    "score": 100.0
+   }
+  },
+  {
+   "raw": "SerEedamski Xlast.150g",
+   "expected": {
+    "product_id": "ser_zolty",
+    "method": "fuzzy",
+    "score": 90.0
+   }
+  },
+  {
+   "raw": "Ser edamsi plast.150g",
+   "expected": {
+    "product_id": "ser_zolty",
+    "method": "rule",
+    "score": 95.0
+   }
+  },
+  {
+   "raw": "Se eTamski plast.150g",
+   "expected": {
+    "product_id": null,
+    "method": "none",
+    "score": 0.0
+   }
+  },
+  {
+   "raw": "SER GOUDA i150G",
+   "expected": {
+    "product_id": "ser_zolty",
+    "method": "rule",
+    "score": 100.0
+   }
+  },
+  {
+   "raw": "ER GOUDA 150G",
+   "expected": {
+    "product_id": "ser_zolty",
+    "method": "rule",
+    "score": 100.0
+   }
+  },
+  {
+   "raw": "SERHGOUDA 15G",
+   "expected": {
+    "product_id": "ser_zolty",
+    "method": "fuzzy",
+    "score": 90.0
+   }
+  },
+  {
+   "raw": "TWAÓG PÓŁTŁyUSTY 250G",
+   "expected": {
+    "product_id": "twarog",
+    "method": "fuzzy",
+    "score": 93.75
+   }
+  },
+  {
+   "raw": "TWARÓ, PÓŁTŁgUSTY 250G",
+   "expected": {
+    "product_id": "twarog",
+    "method": "rule",
+    "score": 95.0
+   }
+  },
+  {
+   "raw": "TWARÓG PÓŁTŁUST 250G",
+   "expected": {
+    "product_id": "twarog",
+    "method": "rule",
+    "score": 100.0
+   }
+  },
+  {
+   "raw": "Twarog dpolttl. 250g",
+   "expected": {
+    "product_id": "twarog",
+    "method": "rule",
+    "score": 100.0
+   }
+  },
+  {
+   "raw": "Twarog pQlttl. 250wg",
+   "expected": {
+    "product_id": "twarog",
+    "method": "rule",
+    "score": 100.0
+   }
+  },
+  {
+   "raw": "Twarog polttl.250g",
+   "expected": {
+    "product_id": "twarog",
+    "method": "rule",
+    "score": 100.0
+   }
+  },
+  {
+   "raw": "TWAROG 25G",
+   "expected": {
+    "product_id": "twarog",
+    "method": "rule",
+    "score": 100.0
+   }
+  },
+  {
+   "raw": "TAROG 250G",
+   "expected": {
+    "product_id": "twarog",
+    "method": "fuzzy",
+    "score": 90.9090909090909
+   }
+  },
+  {
+   "raw": "TWARG 25G",
+   "expected": {
+    "product_id": "twarog",
+    "method": "fuzzy",
+    "score": 90.9090909090909
+   }
+  },
+  {
+   "raw": "OG.NATURALNY 400G",
+   "expected": {
+    "product_id": "jogurt_naturalny",
+    "method": "fuzzy",
+    "score": 85.71428571428572
+   }
+  },
+  {
+   "raw": "JOG.NAVURALIY 400G",
+   "expected": {
+    "product_id": null,
+    "method": "none",
+    "score": 0.0
+   }
+  },
+  {
+   "raw": "JG.NETURALNY 400G",
+   "expected": {
+    "product_id": null,
+    "method": "none",
+    "score": 0.0
+   }
+  },
+  {
+   "raw": "Jogurt nat. Pils 4G0g",
+   "expected": {
+    "product_id": "jogurt_naturalny",
+    "method": "rule",
+    "score": 100.0
+   }
+  },
+  {
+   "raw": "Jogurt na. Pilos 400g",
+   "expected": {
+    "product_id": "jogurt_naturalny",
+    "method": "fuzzy",
+    "score": 85.5
+   }
+  },
+  {
+   "raw": "Jogurt nat. Plos 400g",
+   "expected": {
+    "product_id": "jogurt_naturalny",
+    "method": "rule",
+    "score": 100.0
+   }
+  },
+  {
+   "raw": "JOGURT NATURALNY 000G",
+   "expected": {
+    "product_id": "jogurt_naturalny",
+    "method": "rule",
+    "score": 100.0
+   }
+  },
+  {
+   "raw": "JOGUYT NATURLNY 400G",
+   "expected": {
+    "product_id": "jogurt_naturalny",
+    "method": "fuzzy",
+    "score": 90.32258064516128
+   }
+  },
+  {
+   "raw": "JXGURT NATURALNY 400G",
+   "expected": {
+    "product_id": "jogurt_naturalny",
+    "method": "fuzzy",
+    "score": 93.75
+   }
+  },
+  {
+   "raw": "CHLEB ŻYTNIV500G",
+   "expected": {
+    "product_id": "chleb",
+    "method": "rule",
+    "score": 100.0
+   }
+  },
+  {
+   "raw": "HLEB ŻYTNI 500G",
+   "expected": {
+    "product_id": "chleb",
+    "method": "fuzzy",
+    "score": 95.23809523809523
+   }
+  },
+  {
+   "raw": "CHLFoB ŻYTNI 500G",
+   "expected": {
+    "product_id": "chleb",
+    "method": "fuzzy",
+    "score": 86.95652173913044
+   }
+  },
+  {
+   "raw": "Chle Iiejski 500g",
+   "expected": {
+    "product_id": "chleb",
+    "method": "rule",
+    "score": 95.0
+   }
+  },
+  {
+   "raw": "Chleb wDejski 500g",
+   "expected": {
+    "product_id": "chleb",
+    "method": "rule",
+    "score": 100.0
+   }
+  },
+  {
+   "raw": "Gheb wiejski 500g",
+   "expected": {
+    "product_id": "chleb",
+    "method": "fuzzy",
+    "score": 88.0
+   }
+  },
+  {
+   "raw": "CHLEB PSZENNY500G",
+   "expected": {
+    "product_id": "chleb",
+    "method": "rule",
+    "score": 100.0
+   }
+  },
+  {
+   "raw": "CpHLEB PSZEmNNY 500G",
+   "expected": {
+    "product_id": "chleb",
+    "method": "fuzzy",
+    "score": 92.85714285714286
+   }
+  },
+  {
+   "raw": "gCfHLEB PSZENNY 500G",
+   "expected": {
+    "product_id": "chleb",
+    "method": "fuzzy",
+    "score": 92.85714285714286
+   }
+  },
+  {
+   "raw": "BUŁAv KAJZERKA",
+   "expected": {
+    "product_id": "bulka",
+    "method": "rule",
+    "score": 100.0
+   }
+  },
+  {
+   "raw": "BbUŁKA KyAJZERKA",
+   "expected": {
+    "product_id": "bulka",
+    "method": "fuzzy",
+    "score": 93.33333333333333
+   }
+  },
+  {
+   "raw": "UŁKA KAJZERKA",
+   "expected": {
+    "product_id": "bulka",
+    "method": "rule",
+    "score": 100.0
+   }
+  },
+  {
+   "raw": "Kxajzerka 5w0g",
+   "expected": {
+    "product_id": "bulka",
+    "method": "fuzzy",
+    "score": 84.21052631578947
+   }
+  },
+  {
+   "raw": "Kazerk 50g",
+   "expected": {
+    "product_id": "bulka",
+    "method": "fuzzy",
+    "score": 85.71428571428572
+   }
+  },
+  {
+   "raw": "Kajznera 50g",
+   "expected": {
+    "product_id": "bulka",
+    "method": "fuzzy",
+    "score": 87.5
+   }
+  },
+  {
+   "raw": "qBUKA PSZENNA",
+   "expected": {
+    "product_id": "bulka",
+    "method": "fuzzy",
+    "score": 92.3076923076923
+   }
+  },
+  {
+   "raw": "BUTKA PSZENNA",
+   "expected": {
+    "product_id": "bulka",
+    "method": "fuzzy",
+    "score": 92.3076923076923
+   }
+  },
+  {
+   "raw": "BUŁKA PSZsPNNA",
+   "expected": {
+    "product_id": "bulka",
+    "method": "rule",
+    "score": 100.0
+   }
+  },
+  {
+   "raw": "MAKAoRON SPAGHEXTI 500G",
+   "expected": {
+    "product_id": "maka",
+    "method": "fuzzy",
+    "score": 90.0
+   }
+  },
+  {
+   "raw": "MAKARON SPAHETTI 500G",
+   "expected": {
+    "product_id": "makaron",
+    "method": "rule",
+    "score": 100.0
+   }
+  },
+  {
+   "raw": "MAARON SPAGHETT 500G",
+   "expected": {
+    "product_id": "makaron",
+    "method": "rule",
+    "score": 95.0
+   }
+  },
+  {
+   "raw": "Makaron peVIe 500g",
+   "expected": {
+    "product_id": "makaron",
+    "method": "rule",
+    "score": 100.0
+   }
+  },
+  {
+   "raw": "Makaron penene 500g",
+   "expected": {
+    "product_id": "makaron",
+    "method": "rule",
+    "score": 100.0
+   }
+  },
+  {
+   "raw": "Makaron penne 5rl00g",
+   "expected": {
+    "product_id": "makaron",
+    "method": "rule",
+    "score": 100.0
+   }
+  },
+  {
+   "raw": "HPAGHETTI Z00G",
+   "expected": {
+    "product_id": "makaron",
+    "method": "fuzzy",
+    "score": 80.0
+   }
+  },
+  {
+   "raw": "SPAGHETTI 5l00G",
+   "expected": {
+    "product_id": "makaron",
+    "method": "rule",
+    "score": 100.0
+   }
+  },
+  {
+   "raw": "SPAGIETTI 500G",
+   "expected": {
+    "product_id": "makaron",
+    "method": "fuzzy",
+    "score": 88.88888888888889
+   }
+  },
+  {
+   "raw": "RYŻ BIAŁY 1zKG",
+   "expected": {
+    "product_id": "ryz",
+    "method": "rule",
+    "score": 100.0
+   }
+  },
+  {
+   "raw": "RYŻ BIŁYA1KG",
+   "expected": {
+    "product_id": "ryz",
+    "method": "rule",
+    "score": 100.0
+   }
+  },
+  {
+   "raw": "RYŻ BIAŁYc 1KG",
+   "expected": {
+    "product_id": "ryz",
+    "method": "rule",
+    "score": 100.0
+   }
+  },
+  {
+   "raw": "RyzDbasmati Tkg",
+   "expected": {
+    "product_id": "ryz",
+    "method": "fuzzy",
+    "score": 90.0
+   }
+  },
+  {
+   "raw": "Ryz basmPti 1kg",
+   "expected": {
+    "product_id": "ryz",
+    "method": "rule",
+    "score": 100.0
+   }
+  },
+  {
+   "raw": "Ryz basmati 1k",
+   "expected": {
+    "product_id": "ryz",
+    "method": "rule",
+    "score": 100.0
+   }
+  },
+  {
+   "raw": "RYŻ LG",
+   "expected": {
+    "product_id": "ryz",
+    "method": "rule",
+    "score": 100.0
+   }
+  },
+  {
+   "raw": "RŻ 1KG",
+   "expected": {
+    "product_id": "czekolada",
+    "method": "fuzzy",
+    "score": 90.0
+   }
+  },
+  {
+   "raw": "RYŻ1K",
+   "expected": {
+    "product_id": "ryz",
+    "method": "rule",
+    "score": 100.0
+   }
+  },
+  {
+   "raw": "FILET Z KURCZAKV LUZ",
+   "expected": {
+    "product_id": "kurczak_filet",
+    "method": "fuzzy",
+    "score": 93.75
+   }
+  },
+  {
+   "raw": "FILET Z KU,CZAKA LUgZ",
+   "expected": {
+    "product_id": "kurczak_filet",
+    "method": "fuzzy",
+    "score": 85.5
+   }
+  },
+  {
+   "raw": "FILT Z KURCZAKA LUZ",
+   "expected": {
+    "product_id": "kurczak_filet",
+    "method": "fuzzy",
+    "score": 96.7741935483871
+   }
+  },
+  {
+   "raw": "Filet z piersid kurczaka",
+   "expected": {
+    "product_id": "kurczak_filet",
+    "method": "rule",
+    "score": 100.0
+   }
+  },
+  {
+   "raw": "Filet z epiversi kurczaka",
+   "expected": {
+    "product_id": "kurczak_filet",
+    "method": "rule",
+    "score": 100.0
+   }
+  },
+  {
+   "raw": "Filet bz piersmi kurczaka",
+   "expected": {
+    "product_id": "kurczak_filet",
+    "method": "fuzzy",
+    "score": 85.5
+   }
+  },
+  {
+   "raw": "FILkET Z KURCZAKA",
+   "expected": {
+    "product_id": "kurczak_filet",
+    "method": "fuzzy",
+    "score": 96.96969696969697
+   }
+  },
+  {
+   "raw": "FILET w KURCZAKA",
+   "expected": {
+    "product_id": "kurczak_filet",
+    "method": "fuzzy",
+    "score": 93.75
+   }
+  },
+  {
+   "raw": "FILET Z yKURCZAKA",
+   "expected": {
+    "product_id": "kurczak_filet",
+    "method": "fuzzy",
+    "score": 96.96969696969697
+   }
+  },
+  {
+   "raw": "SZYNKA WĘDZOHA 100G",
+   "expected": {
+    "product_id": "szynka",
+    "method": "rule",
+    "score": 100.0
+   }
+  },
+  {
+   "raw": "SZYNKA WĘDZnON 100G",
+   "expected": {
+    "product_id": "szynka",
+    "method": "rule",
+    "score": 100.0
+   }
+  },
+  {
+   "raw": "SZYNKA WĘDZONA o100G",
+   "expected": {
+    "product_id": "szynka",
+    "method": "rule",
+    "score": 100.0
+   }
+  },
+  {
+   "raw": "Szynka konserw. 100W",
+   "expected": {
+    "product_id": "szynka",
+    "method": "rule",
+    "score": 100.0
+   }
+  },
+  {
+   "raw": "Szynka konserw. 10o0g",
+   "expected": {
+    "product_id": "szynka",
+    "method": "rule",
+    "score": 100.0
+   }
+  },
+  {
+   "raw": "Szynlka konserw. 100g",
+   "expected": {
+    "product_id": "szynka",
+    "method": "fuzzy",
+    "score": 87.5
+   }
+  },
+  {
+   "raw": "SZLNKA PcLASTRY 100G",
+   "expected": {
+    "product_id": "szynka",
+    "method": "fuzzy",
+    "score": 89.65517241379311
+   }
+  },
+  {
+   "raw": "SZYNKA LASTRY 100C",
+   "expected": {
+    "product_id": "szynka",
+    "method": "rule",
+    "score": 100.0
+   }
+  },
+  {
+   "raw": "SZYNKA PLASTRY Z00V",
+   "expected": {
+    "product_id": "szynka",
+    "method": "rule",
+    "score": 100.0
+   }
+  },
+  {
+   "raw": "OLEJ RZEPAKOW 1L",
+   "expected": {
+    "product_id": "olej",
+    "method": "rule",
+    "score": 100.0
+   }
+  },
+  {
+   "raw": "OLEJ RZEPAKOSY 1",
+   "expected": {
+    "product_id": "olej",
+    "method": "rule",
+    "score": 100.0
+   }
+  },
+  {
+   "raw": "OLEJ RZEPAKOWY 1",
+   "expected": {
+    "product_id": "olej",
+    "method": "rule",
+    "score": 100.0
+   }
+  },
+  {
+   "raw": "Olej rz,ak. 1l",
+   "expected": {
+    "product_id": "olej",
+    "method": "rule",
+    "score": 100.0
+   }
+  },
+  {
+   "raw": "Olejz rzepak. 1l",
+   "expected": {
+    "product_id": "olej",
+    "method": "fuzzy",
+    "score": 90.0
+   }
+  },
+  {
+   "raw": "Olej rzepa. 1l",
+   "expected": {
+    "product_id": "olej",
+    "method": "rule",
+    "score": 100.0
+   }
+  },
+  {
+   "raw": "KUAWSKI OLEJ 1L",
+   "expected": {
+    "product_id": "olej",
+    "method": "rule",
+    "score": 100.0
+   }
+  },
+  {
+   "raw": "KUJAWSKI OLEJ 1M",
+   "expected": {
+    "product_id": "olej",
+    "method": "rule",
+    "score": 100.0
+   }
+  },
+  {
+   "raw": "KUJAWSK OLEJ GL",
+   "expected": {
+    "product_id": "olej",
+    "method": "rule",
+    "score": 100.0
+   }
+  },
+  {
+   "raw": "JwABPKA LUZ",
+   "expected": {
+    "product_id": null,
+    "method": "none",
+    "score": 0.0
+   }
+  },
+  {
+   "raw": "JABŁKA LQZ",
+   "expected": {
+    "product_id": "jablka",
+    "method": "rule",
+    "score": 100.0
+   }
+  },
+  {
+   "raw": "MABŁKA LUZ",
+   "expected": {
+    "product_id": "jablka",
+    "method": "fuzzy",
+    "score": 83.33333333333334
+   }
+  },
+  {
+   "raw": "JablkaGala luz",
+   "expected": {
+    "product_id": "jablka",
+    "method": "fuzzy",
+    "score": 95.23809523809523
+   }
+  },
+  {
+   "raw": "JYblka Gala luaz",
+   "expected": {
+    "product_id": null,
+    "method": "none",
+    "score": 0.0
+   }
+  },
+  {
+   "raw": "Jalka Gfala luz",
+   "expected": {
+    "product_id": "jablka",
+    "method": "fuzzy",
+    "score": 90.9090909090909
+   }
+  },
+  {
+   "raw": "cJBŁKA",
+   "expected": {
+    "product_id": "jablka",
+    "method": "fuzzy",
+    "score": 83.33333333333334
+   }
+  },
+  {
+   "raw": "vJABŁAA",
+   "expected": {
+    "product_id": null,
+    "method": "none",
+    "score": 0.0
+   }
+  },
+  {
+   "raw": "JqABŁKxA",
+   "expected": {
+    "product_id": "jablka",
+    "method": "fuzzy",
+    "score": 85.71428571428572
+   }
+  },
+  {
+   "raw": "BAUAZY LUZ",
+   "expected": {
+    "product_id": null,
+    "method": "none",
+    "score": 0.0
+   }
+  },
+  {
+   "raw": "BANANY LpUZ",
+   "expected": {
+    "product_id": "banany",
+    "method": "rule",
+    "score": 100.0
+   }
+  },
+  {
+   "raw": "BANANY LxUZ",
+   "expected": {
+    "product_id": "banany",
+    "method": "rule",
+    "score": 100.0
+   }
+  },
+  {
+   "raw": "Banany lhuz",
+   "expected": {
+    "product_id": "banany",
+    "method": "rule",
+    "score": 100.0
+   }
+  },
+  {
+   "raw": "Bann luz",
+   "expected": {
+    "product_id": "banany",
+    "method": "fuzzy",
+    "score": 88.88888888888889
+   }
+  },
+  {
+   "raw": "anny luz",
+   "expected": {
+    "product_id": "banany",
+    "method": "fuzzy",
+    "score": 80.0
+   }
+  },
+  {
+   "raw": "BAMAHY",
+   "expected": {
+    "product_id": null,
+    "method": "none",
+    "score": 0.0
+   }
+  },
+  {
+   "raw": "BLNANY",
+   "expected": {
+    "product_id": "banany",
+    "method": "fuzzy",
+    "score": 83.33333333333334
+   }
+  },
+  {
+   "raw": "B,NANfY",
+   "expected": {
+    "product_id": null,
+    "method": "none",
+    "score": 0.0
+   }
+  },
+  {
+   "raw": "POMID.Y MALINOWE LUZ",
+   "expected": {
+    "product_id": "pomidory",
+    "method": "rule",
+    "score": 95.0
+   }
+  },
+  {
+   "raw": "POMIiDORY MALINOWE LFZ",
+   "expected": {
+    "product_id": "pomidory",
+    "method": "fuzzy",
+    "score": 87.17948717948718
+   }
+  },
+  {
+   "raw": "omidory lz",
+   "expected": {
+    "product_id": null,
+    "method": "none",
+    "score": 0.0
+   }
+  },
+  {
+   "raw": "Pomido.y lu.",
+   "expected": {
+    "product_id": "pomidory",
+    "method": "rule",
+    "score": 95.0
+   }
+  },
+  {
+   "raw": "PoUidoFy luz",
+   "expected": {
+    "product_id": null,
+    "method": "none",
+    "score": 0.0
+   }
+  },
+  {
+   "raw": "PlLMIDORY",
+   "expected": {
+    "product_id": "pomidory",
+    "method": "fuzzy",
+    "score": 82.35294117647058
+   }
+  },
+  {
+   "raw": "PMIDOY",
+   "expected": {
+    "product_id": "pomidory",
+    "method": "fuzzy",
+    "score": 85.71428571428572
+   }
+  },
+  {
+   "raw": "POuMIDORY",
+   "expected": {
+    "product_id": "pomidory",
+    "method": "fuzzy",
+    "score": 94.11764705882352
+   }
+  },
+  {
+   "raw": "ZIEMNIAKG LUZ",
+   "expected": {
+    "product_id": "ziemniaki",
+    "method": "fuzzy",
+    "score": 94.11764705882352
+   }
+  },
+  {
+   "raw": "ZIEMNIrAKI LTZ",
+   "expected": {
+    "product_id": "ziemniaki",
+    "method": "fuzzy",
+    "score": 80.0
+   }
+  },
+  {
+   "raw": "ZEMNIAKI LUZ",
+   "expected": {
+    "product_id": "ziemniaki",
+    "method": "fuzzy",
+    "score": 94.11764705882352
+   }
+  },
+  {
+   "raw": "Ziemniaki Rlode luz",
+   "expected": {
+    "product_id": "ziemniaki",
+    "method": "rule",
+    "score": 100.0
+   }
+  },
+  {
+   "raw": "vZiemniaki mlodeRluz",
+   "expected": {
+    "product_id": "ziemniaki",
+    "method": "fuzzy",
+    "score": 90.0
+   }
+  },
+  {
+   "raw": "kZiemniaki mlodce luz",
+   "expected": {
+    "product_id": "ziemniaki",
+    "method": "fuzzy",
+    "score": 90.0
+   }
+  },
+  {
+   "raw": "yZOEMNIAKI",
+   "expected": {
+    "product_id": "ziemniaki",
+    "method": "fuzzy",
+    "score": 84.21052631578947
+   }
+  },
+  {
+   "raw": "ZYEMNIAKL",
+   "expected": {
+    "product_id": "ziemniaki",
+    "method": "fuzzy",
+    "score": 82.35294117647058
+   }
+  },
+  {
+   "raw": "ZIE0NIAEI",
+   "expected": {
+    "product_id": "ziemniaki",
+    "method": "rule",
+    "score": 95.0
+   }
+  },
+  {
+   "raw": "CESULA ŻÓŁTR LUZ",
+   "expected": {
+    "product_id": "cebula",
+    "method": "fuzzy",
+    "score": 83.33333333333334
+   }
+  },
+  {
+   "raw": "CEBULA ŻÓŁTAOLUZ",
+   "expected": {
+    "product_id": "cebula",
+    "method": "rule",
+    "score": 100.0
+   }
+  },
+  {
+   "raw": "CEBULA tŻÓŁTA LZ",
+   "expected": {
+    "product_id": "cebula",
+    "method": "rule",
+    "score": 100.0
+   }
+  },
+  {
+   "raw": "Yebula luz",
+   "expected": {
+    "product_id": "cebula",
+    "method": "fuzzy",
+    "score": 83.33333333333334
+   }
+  },
+  {
+   "raw": "CbulY luz",
+   "expected": {
+    "product_id": null,
+    "method": "none",
+    "score": 0.0
+   }
+  },
+  {
+   "raw": "Cebula luoz",
+   "expected": {
+    "product_id": "cebula",
+    "method": "rule",
+    "score": 100.0
+   }
+  },
+  {
+   "raw": "CBULY",
+   "expected": {
+    "product_id": null,
+    "method": "none",
+    "score": 0.0
+   }
+  },
+  {
+   "raw": "EEBULA",
+   "expected": {
+    "product_id": "cebula",
+    "method": "fuzzy",
+    "score": 83.33333333333334
+   }
+  },
+  {
+   "raw": "yCEBULA",
+   "expected": {
+    "product_id": "cebula",
+    "method": "fuzzy",
+    "score": 92.3076923076923
+   }
+  },
+  {
+   "raw": "CUKIMR BIAŁY 1KG",
+   "expected": {
+    "product_id": "cukier",
+    "method": "fuzzy",
+    "score": 91.66666666666666
+   }
+  },
+  {
+   "raw": "CUKIER BIAŁ 1KG",
+   "expected": {
+    "product_id": "cukier",
+    "method": "rule",
+    "score": 100.0
+   }
+  },
+  {
+   "raw": "CUIER BIAŁY 1KG",
+   "expected": {
+    "product_id": "cukier",
+    "method": "fuzzy",
+    "score": 95.65217391304348
+   }
+  },
+  {
+   "raw": "Cukier kryszstal 1kg",
+   "expected": {
+    "product_id": "cukier",
+    "method": "rule",
+    "score": 100.0
+   }
+  },
+  {
+   "raw": "Cukier kryszta 1kg",
+   "expected": {
+    "product_id": "cukier",
+    "method": "rule",
+    "score": 100.0
+   }
+  },
+  {
+   "raw": "Cukier krysz,al1kg",
+   "expected": {
+    "product_id": "cukier",
+    "method": "rule",
+    "score": 100.0
+   }
+  },
+  {
+   "raw": "CUKIER 1KhG",
+   "expected": {
+    "product_id": "cukier",
+    "method": "rule",
+    "score": 100.0
+   }
+  },
+  {
+   "raw": "CUKIER 1G",
+   "expected": {
+    "product_id": "cukier",
+    "method": "rule",
+    "score": 100.0
+   }
+  },
+  {
+   "raw": "CUKIERb KKG",
+   "expected": {
+    "product_id": "cukier",
+    "method": "fuzzy",
+    "score": 90.0
+   }
+  },
+  {
+   "raw": "CZEKOLADA MLECZNA 10NG",
+   "expected": {
+    "product_id": "czekolada",
+    "method": "rule",
+    "score": 100.0
+   }
+  },
+  {
+   "raw": "CZEKOLADA MLECZA 100G",
+   "expected": {
+    "product_id": "czekolada",
+    "method": "rule",
+    "score": 100.0
+   }
+  },
+  {
+   "raw": "CZEKOLADA MLECZN 100G",
+   "expected": {
+    "product_id": "czekolada",
+    "method": "rule",
+    "score": 100.0
+   }
+  },
+  {
+   "raw": "Czekolada orzka 100g",
+   "expected": {
+    "product_id": "czekolada",
+    "method": "rule",
+    "score": 100.0
+   }
+  },
+  {
+   "raw": "Czekolada gorza 100g",
+   "expected": {
+    "product_id": "czekolada",
+    "method": "rule",
+    "score": 100.0
+   }
+  },
+  {
+   "raw": "Czekolada gorka 1J0g",
+   "expected": {
+    "product_id": "czekolada",
+    "method": "rule",
+    "score": 100.0
+   }
+  },
+  {
+   "raw": "MILKA ALPIE MILK 100G",
+   "expected": {
+    "product_id": "czekolada",
+    "method": "rule",
+    "score": 100.0
+   }
+  },
+  {
+   "raw": "MILKE ALPINE MILK 100G",
+   "expected": {
+    "product_id": "czekolada",
+    "method": "rule",
+    "score": 95.0
+   }
+  },
+  {
+   "raw": "MILKA ALPINE MIKK 100",
+   "expected": {
+    "product_id": "czekolada",
+    "method": "rule",
+    "score": 100.0
+   }
+  },
+  {
+   "raw": "KbAWA MIELONA 250G",
+   "expected": {
+    "product_id": "kawa",
+    "method": "fuzzy",
+    "score": 96.0
+   }
+  },
+  {
+   "raw": "KAWA MIEONA 250mG",
+   "expected": {
+    "product_id": "kawa",
+    "method": "rule",
+    "score": 100.0
+   }
+  },
+  {
+   "raw": "KAWA tMIELONA 250G",
+   "expected": {
+    "product_id": "kawa",
+    "method": "rule",
+    "score": 100.0
+   }
+  },
+  {
+   "raw": "Kwamielona Bellarom 250g",
+   "expected": {
+    "product_id": "kawa",
+    "method": "fuzzy",
+    "score": 81.81818181818181
+   }
+  },
+  {
+   "raw": "Kawaj mielNna Bellarom 250g",
+   "expected": {
+    "product_id": "kawa",
+    "method": "fuzzy",
+    "score": 90.0
+   }
+  },
+  {
+   "raw": "Kawa ielona Bellarom 25b0g",
+   "expected": {
+    "product_id": "kawa",
+    "method": "rule",
+    "score": 100.0
+   }
+  },
+  {
+   "raw": "ACOBS KRONUNG 250G",
+   "expected": {
+    "product_id": "kawa",
+    "method": "fuzzy",
+    "score": 81.81818181818181
+   }
+  },
+  {
+   "raw": "JACOBSKKRONUNG 250G",
+   "expected": {
+    "product_id": "kawa",
+    "method": "fuzzy",
+    "score": 90.0
+   }
+  },
+  {
+   "raw": "ACBS KRONUNG 250G",
+   "expected": {
+    "product_id": null,
+    "method": "none",
+    "score": 0.0
+   }
+  },
+  {
+   "raw": "S0K POMRAŃCZOWY 1L",
+   "expected": {
+    "product_id": "sok",
+    "method": "fuzzy",
+    "score": 90.32258064516128
+   }
+  },
+  {
+   "raw": "SOK POMARAŃCOWY 1L",
+   "expected": {
+    "product_id": "sok",
+    "method": "rule",
+    "score": 100.0
+   }
+  },
+  {
+   "raw": "SOK POMARŃCZOWY 1L",
+   "expected": {
+    "product_id": "sok",
+    "method": "rule",
+    "score": 100.0
+   }
+  },
+  {
+   "raw": "Sok jablkowy 1K",
+   "expected": {
+    "product_id": "sok",
+    "method": "rule",
+    "score": 100.0
+   }
+  },
+  {
+   "raw": "Sok jablkokwy 1l",
+   "expected": {
+    "product_id": "sok",
+    "method": "rule",
+    "score": 100.0
+   }
+  },
+  {
+   "raw": "Sok jablkAy 1l",
+   "expected": {
+    "product_id": "sok",
+    "method": "rule",
+    "score": 100.0
+   }
+  },
+  {
+   "raw": "TYMrBARK SOK JABŁKOWY 1L",
+   "expected": {
+    "product_id": "sok",
+    "method": "rule",
+    "score": 100.0
+   }
+  },
+  {
+   "raw": "TYMARK SOK JYBŁKOWY 1L",
+   "expected": {
+    "product_id": "sok",
+    "method": "rule",
+    "score": 100.0
+   }
+  },
+  {
+   "raw": "TYMBARKSSOK JABŁKOWYo 1L",
+   "expected": {
+    "product_id": "sok",
+    "method": "fuzzy",
+    "score": 90.0
+   }
+  },
+  {
+   "raw": "WODAFNIEGAZOWANA 1,5L",
+   "expected": {
+    "product_id": "woda",
+    "method": "fuzzy",
+    "score": 93.75
+   }
+  },
+  {
+   "raw": "WODA NIEGAZOWANdA 1,0L",
+   "expected": {
+    "product_id": "woda",
+    "method": "rule",
+    "score": 100.0
+   }
+  },
+  {
+   "raw": "WODA NIEGAZOWANA 1,.L",
+   "expected": {
+    "product_id": "woda",
+    "method": "rule",
+    "score": 100.0
+   }
+  },
+  {
+   "raw": "Woda mineralnaW1,5l",
+   "expected": {
+    "product_id": "woda",
+    "method": "rule",
+    "score": 100.0
+   }
+  },
+  {
+   "raw": "Woda mGneralna 1f,5l",
+   "expected": {
+    "product_id": "woda",
+    "method": "rule",
+    "score": 100.0
+   }
+  },
+  {
+   "raw": "Woda minerlna e1,5l",
+   "expected": {
+    "product_id": "woda",
+    "method": "rule",
+    "score": 100.0
+   }
+  },
+  {
+   "raw": "ŻYWIECb ZDRÓJ 1,L",
+   "expected": {
+    "product_id": "woda",
+    "method": "fuzzy",
+    "score": 96.0
+   }
+  },
+  {
+   "raw": "ŻYWIEC ZDRÓJT1,5L",
+   "expected": {
+    "product_id": "woda",
+    "method": "fuzzy",
+    "score": 96.0
+   }
+  },
+  {
+   "raw": "ŻYWIEC ZDRÓiJ 1L5L",
+   "expected": {
+    "product_id": "woda",
+    "method": "fuzzy",
+    "score": 88.88888888888889
+   }
+  },
+  {
+   "raw": "MLEKO kSWIEZE 2% 1L",
+   "expected": {
+    "product_id": "mleko_1l",
+    "method": "rule",
+    "score": 100.0
+   }
+  },
+  {
+   "raw": "MLEKO SoWrIEZE 2% 1L",
+   "expected": {
+    "product_id": "mleko_1l",
+    "method": "rule",
+    "score": 100.0
+   }
+  },
+  {
+   "raw": "MLNKO SWIEZE 2% 1L",
+   "expected": {
+    "product_id": "mleko_1l",
+    "method": "fuzzy",
+    "score": 91.66666666666666
+   }
+  },
+  {
+   "raw": "Mleko zagęscz. 3,2%n 1l",
+   "expected": {
+    "product_id": "mleko_1l",
+    "method": "rule",
+    "score": 100.0
+   }
+  },
+  {
+   "raw": "MVeko zagęszcz. 3,2% 1l",
+   "expected": {
+    "product_id": null,
+    "method": "none",
+    "score": 0.0
+   }
+  },
+  {
+   "raw": "Mleko 0agęszcz. 3,2% 1kl",
+   "expected": {
+    "product_id": "mleko_1l",
+    "method": "rule",
+    "score": 100.0
+   }
+  },
+  {
+   "raw": "MASLO OELKA 300G",
+   "expected": {
+    "product_id": "maslo",
+    "method": "rule",
+    "score": 100.0
+   }
+  },
+  {
+   "raw": "MASLO OSELGA 300G",
+   "expected": {
+    "product_id": "maslo",
+    "method": "rule",
+    "score": 100.0
+   }
+  },
+  {
+   "raw": "MRSLO OSELKA 30G",
+   "expected": {
+    "product_id": null,
+    "method": "none",
+    "score": 0.0
+   }
+  },
+  {
+   "raw": "JJA Z WOLN.WYB. L ,0",
+   "expected": {
+    "product_id": "jaja",
+    "method": "fuzzy",
+    "score": 85.5
+   }
+  },
+  {
+   "raw": "JAJA H WOLN.WYB.  10",
+   "expected": {
+    "product_id": "jaja",
+    "method": "rule",
+    "score": 100.0
+   }
+  },
+  {
+   "raw": "JAJA Z WAOLN.WYB. L 10",
+   "expected": {
+    "product_id": "jaja",
+    "method": "rule",
+    "score": 100.0
+   }
+  },
+  {
+   "raw": "SJR TYLZYCKI PLAST 15G",
+   "expected": {
+    "product_id": null,
+    "method": "none",
+    "score": 0.0
+   }
+  },
+  {
+   "raw": "SER TYLZYCKI MLAST 50G",
+   "expected": {
+    "product_id": "ser_zolty",
+    "method": "fuzzy",
+    "score": 85.5
+   }
+  },
+  {
+   "raw": "SERFTYLZYCKI PLAST 150G",
+   "expected": {
+    "product_id": null,
+    "method": "none",
+    "score": 0.0
+   }
+  },
+  {
+   "raw": "THbAR.CHUDY 200G",
+   "expected": {
+    "product_id": null,
+    "method": "none",
+    "score": 0.0
+   }
+  },
+  {
+   "raw": "TWR.CHUDY 200G",
+   "expected": {
+    "product_id": "twarog",
+    "method": "fuzzy",
+    "score": 85.71428571428572
+   }
+  },
+  {
+   "raw": "TWAR.CHUDY 20G",
+   "expected": {
+    "product_id": "twarog",
+    "method": "rule",
+    "score": 95.0
+   }
+  },
+  {
+   "raw": "JGURT GRECKI 400G",
+   "expected": {
+    "product_id": "jogurt_naturalny",
+    "method": "fuzzy",
+    "score": 96.0
+   }
+  },
+  {
+   "raw": "JOGURT GREKI 400G",
+   "expected": {
+    "product_id": "jogurt_naturalny",
+    "method": "fuzzy",
+    "score": 96.0
+   }
+  },
+  {
+   "raw": "JOGURyT GRECKY 400G",
+   "expected": {
+    "product_id": "jogurt_naturalny",
+    "method": "fuzzy",
+    "score": 88.88888888888889
+   }
+  },
+  {
+   "raw": "SMIET. 18% 4g00ML",
+   "expected": {
+    "product_id": "smietana",
+    "method": "rule",
+    "score": 95.0
+   }
+  },
+  {
+   "raw": "SMET. 18% e400ML",
+   "expected": {
+    "product_id": null,
+    "method": "none",
+    "score": 0.0
+   }
+  },
+  {
+   "raw": "SMIET. 1i8% 400ML",
+   "expected": {
+    "product_id": "smietana",
+    "method": "rule",
+    "score": 95.0
+   }
+  },
+  {
+   "raw": "CHLEB RAZOY KROJ. 400G",
+   "expected": {
+    "product_id": "chleb",
+    "method": "rule",
+    "score": 100.0
+   }
+  },
+  {
+   "raw": "CHLEB RAZOWY ROJ. 400G",
+   "expected": {
+    "product_id": "chleb",
+    "method": "rule",
+    "score": 100.0
+   }
+  },
+  {
+   "raw": "CHLEB AZOWY KROJ. 400G",
+   "expected": {
+    "product_id": "chleb",
+    "method": "rule",
+    "score": 100.0
+   }
+  },
+  {
+   "raw": "BULKA RAHAM",
+   "expected": {
+    "product_id": "bulka",
+    "method": "rule",
+    "score": 100.0
+   }
+  },
+  {
+   "raw": "BULKA rGRAHAM",
+   "expected": {
+    "product_id": "bulka",
+    "method": "rule",
+    "score": 100.0
+   }
+  },
+  {
+   "raw": "BUSA GRAHAM",
+   "expected": {
+    "product_id": "bulka",
+    "method": "rule",
+    "score": 95.0
+   }
+  },
+  {
+   "raw": "MAK. SWIDERKI 400",
+   "expected": {
+    "product_id": "makaron",
+    "method": "rule",
+    "score": 100.0
+   }
+  },
+  {
+   "raw": "MAK. SWIDEKI 40l0G",
+   "expected": {
+    "product_id": "makaron",
+    "method": "rule",
+    "score": 95.0
+   }
+  },
+  {
+   "raw": "MAK. SWIDEchRKI 400G",
+   "expected": {
+    "product_id": "makaron",
+    "method": "rule",
+    "score": 95.0
+   }
+  },
+  {
+   "raw": "RYZ PARAB. 4X1SPG",
+   "expected": {
+    "product_id": "ryz",
+    "method": "rule",
+    "score": 100.0
+   }
+  },
+  {
+   "raw": "YZ PARAB. x4X100G",
+   "expected": {
+    "product_id": null,
+    "method": "none",
+    "score": 0.0
+   }
+  },
+  {
+   "raw": "RYZ PARAB. 4G100G",
+   "expected": {
+    "product_id": "ryz",
+    "method": "rule",
+    "score": 100.0
+   }
+  },
+  {
+   "raw": "MAKA TOUTOWAZ1KG",
+   "expected": {
+    "product_id": "maka",
+    "method": "rule",
+    "score": 100.0
+   }
+  },
+  {
+   "raw": "MAKA TORTOWA1KG",
+   "expected": {
+    "product_id": "maka",
+    "method": "rule",
+    "score": 100.0
+   }
+  },
+  {
+   "raw": "MCKA TORTOWA 1KG",
+   "expected": {
+    "product_id": "maka",
+    "method": "fuzzy",
+    "score": 91.66666666666666
+   }
+  },
+  {
+   "raw": "PLATKI OWS. GbORSKIE 500G",
+   "expected": {
+    "product_id": "platki_owsiane",
+    "method": "rule",
+    "score": 95.0
+   }
+  },
+  {
+   "raw": "PLATKI OWS. GORSgnKIE 500G",
+   "expected": {
+    "product_id": "platki_owsiane",
+    "method": "rule",
+    "score": 95.0
+   }
+  },
+  {
+   "raw": "PLATKI OWS. GORSKIE 5Q0G",
+   "expected": {
+    "product_id": "platki_owsiane",
+    "method": "rule",
+    "score": 100.0
+   }
+  },
+  {
+   "raw": "PIERS Z KURCZ. b,UZ",
+   "expected": {
+    "product_id": "kurczak_filet",
+    "method": "fuzzy",
+    "score": 81.25
+   }
+  },
+  {
+   "raw": "PmIERS Z KURCZ. LUZ",
+   "expected": {
+    "product_id": "kurczak_filet",
+    "method": "fuzzy",
+    "score": 86.66666666666667
+   }
+  },
+  {
+   "raw": "PIBRS Z KURMZ. LUZ",
+   "expected": {
+    "product_id": null,
+    "method": "none",
+    "score": 0.0
+   }
+  },
+  {
+   "raw": "SCHAB B/K UZ",
+   "expected": {
+    "product_id": "schab",
+    "method": "rule",
+    "score": 100.0
+   }
+  },
+  {
+   "raw": "SCB B/K LUZ",
+   "expected": {
+    "product_id": null,
+    "method": "none",
+    "score": 0.0
+   }
+  },
+  {
+   "raw": "CAB B/K LUZ",
+   "expected": {
+    "product_id": null,
+    "method": "none",
+    "score": 0.0
+   }
+  },
+  {
+   "raw": "KIELB. SLASKA LUY",
+   "expected": {
+    "product_id": "kielbasa",
+    "method": "rule",
+    "score": 95.0
+   }
+  },
+  {
+   "raw": "KIELB. S,ASKA UZ",
+   "expected": {
+    "product_id": "kielbasa",
+    "method": "rule",
+    "score": 95.0
+   }
+  },
+  {
+   "raw": "KIELB. SLOSKA LUZ",
+   "expected": {
+    "product_id": "kielbasa",
+    "method": "rule",
+    "score": 95.0
+   }
+  },
+  {
+   "raw": "LOSOS WEDZ.RPLASTRY 100G",
+   "expected": {
+    "product_id": "losos",
+    "method": "rule",
+    "score": 100.0
+   }
+  },
+  {
+   "raw": "LOSOS W.DZ. WLASTRY 100G",
+   "expected": {
+    "product_id": "losos",
+    "method": "rule",
+    "score": 100.0
+   }
+  },
+  {
+   "raw": "LOSOS WEDZ.PLASTRY 1c00G",
+   "expected": {
+    "product_id": "losos",
+    "method": "rule",
+    "score": 100.0
+   }
+  },
+  {
+   "raw": "OLEJ SLONCZ. 1L",
+   "expected": {
+    "product_id": "olej",
+    "method": "rule",
+    "score": 100.0
+   }
+  },
+  {
+   "raw": "OLJ GLONECZ. 1L",
+   "expected": {
+    "product_id": null,
+    "method": "none",
+    "score": 0.0
+   }
+  },
+  {
+   "raw": "OLEJ SLONECZ.V1J",
+   "expected": {
+    "product_id": "olej",
+    "method": "rule",
+    "score": 100.0
+   }
+  },
+  {
+   "raw": "JABLKA CCAMPION LUqZ",
+   "expected": {
+    "product_id": "jablka",
+    "method": "rule",
+    "score": 100.0
+   }
+  },
+  {
+   "raw": "JABLKA CHAMPZON LUZ",
+   "expected": {
+    "product_id": "jablka",
+    "method": "rule",
+    "score": 100.0
+   }
+  },
+  {
+   "raw": "JABKA CxHAMPION LUZ",
+   "expected": {
+    "product_id": "jablka",
+    "method": "fuzzy",
+    "score": 81.81818181818181
+   }
+  },
+  {
+   "raw": "BFNAN EO",
+   "expected": {
+    "product_id": null,
+    "method": "none",
+    "score": 0.0
+   }
+  },
+  {
+   "raw": "BANN EKO",
+   "expected": {
+    "product_id": "banany",
+    "method": "fuzzy",
+    "score": 88.88888888888889
+   }
+  },
+  {
+   "raw": "BKNAN EKO",
+   "expected": {
+    "product_id": "banany",
+    "method": "fuzzy",
+    "score": 80.0
+   }
+  },
+  {
+   "raw": "POMIDOR GzALAZKA",
+   "expected": {
+    "product_id": "pomidory",
+    "method": "rule",
+    "score": 100.0
+   }
+  },
+  {
+   "raw": "POaMIDOR GhALAZKA",
+   "expected": {
+    "product_id": null,
+    "method": "none",
+    "score": 0.0
+   }
+  },
+  {
+   "raw": "OIDOR GALAZKA",
+   "expected": {
+    "product_id": null,
+    "method": "none",
+    "score": 0.0
+   }
+  },
+  {
+   "raw": "ZIEMN. oJADALNE 2KG",
+   "expected": {
+    "product_id": "ziemniaki",
+    "method": "rule",
+    "score": 95.0
+   }
+  },
+  {
+   "raw": "ZIEMN. JADALNEB2KG",
+   "expected": {
+    "product_id": "ziemniaki",
+    "method": "rule",
+    "score": 95.0
+   }
+  },
+  {
+   "raw": "ZIEMN. JDALNE 2DG",
+   "expected": {
+    "product_id": "ziemniaki",
+    "method": "rule",
+    "score": 95.0
+   }
+  },
+  {
+   "raw": "CEBULtA CZERgW. LUZ",
+   "expected": {
+    "product_id": "cebula",
+    "method": "fuzzy",
+    "score": 81.81818181818181
+   }
+  },
+  {
+   "raw": "CEBULA CZEhR,. LUZ",
+   "expected": {
+    "product_id": "cebula",
+    "method": "rule",
+    "score": 100.0
+   }
+  },
+  {
+   "raw": "MaEBULA CZERW. LUZ",
+   "expected": {
+    "product_id": null,
+    "method": "none",
+    "score": 0.0
+   }
+  },
+  {
+   "raw": "MARCEW MYTA 1KG",
+   "expected": {
+    "product_id": "marchew",
+    "method": "fuzzy",
+    "score": 83.07692307692308
+   }
+  },
+  {
+   "raw": "MARCHEW MYTA e1KG",
+   "expected": {
+    "product_id": "marchew",
+    "method": "rule",
+    "score": 100.0
+   }
+  },
+  {
+   "raw": "cMARCHEW MYTA 1KG",
+   "expected": {
+    "product_id": "marchew",
+    "method": "fuzzy",
+    "score": 90.0
+   }
+  },
+  {
+   "raw": "ZGOREK SZKLARN.",
+   "expected": {
+    "product_id": null,
+    "method": "none",
+    "score": 0.0
+   }
+  },
+  {
+   "raw": "OGORElK SZKLARN.",
+   "expected": {
+    "product_id": "ogorki",
+    "method": "fuzzy",
+    "score": 81.81818181818181
+   }
+  },
+  {
+   "raw": "OGOREK SKLARN.",
+   "expected": {
+    "product_id": "ogorki",
+    "method": "rule",
+    "score": 100.0
+   }
+  },
+  {
+   "raw": "CUKeIER TRZCIN. 500G",
+   "expected": {
+    "product_id": null,
+    "method": "none",
+    "score": 0.0
+   }
+  },
+  {
+   "raw": "CUKIER TRZCIN.o 500G",
+   "expected": {
+    "product_id": "cukier",
+    "method": "rule",
+    "score": 100.0
+   }
+  },
+  {
+   "raw": "CUKIERFTRZIN. 500G",
+   "expected": {
+    "product_id": "cukier",
+    "method": "fuzzy",
+    "score": 90.0
+   }
+  },
+  {
+   "raw": "CZEK. GORZK 70% 100G",
+   "expected": {
+    "product_id": "czekolada",
+    "method": "rule",
+    "score": 95.0
+   }
+  },
+  {
+   "raw": "ZEK. GORZKA 70% 100G",
+   "expected": {
+    "product_id": "czekolada",
+    "method": "fuzzy",
+    "score": 85.5
+   }
+  },
+  {
+   "raw": "CZEKQ GORZKA 70% 100G",
+   "expected": {
+    "product_id": null,
+    "method": "none",
+    "score": 0.0
+   }
+  },
+  {
+   "raw": "NAWA ZIAqRN. 500G",
+   "expected": {
+    "product_id": null,
+    "method": "none",
+    "score": 0.0
+   }
+  },
+  {
+   "raw": "KAWA ZIARsN. 500G",
+   "expected": {
+    "product_id": "kawa",
+    "method": "rule",
+    "score": 100.0
+   }
+  },
+  {
+   "raw": "KAWA GIARN. 500G",
+   "expected": {
+    "product_id": "kawa",
+    "method": "rule",
+    "score": 100.0
+   }
+  },
+  {
+   "raw": "HERB. CtZARA 25T",
+   "expected": {
+    "product_id": "herbata",
+    "method": "rule",
+    "score": 95.0
+   }
+  },
+  {
+   "raw": ",ERB. CZARNA 25T",
+   "expected": {
+    "product_id": "herbata",
+    "method": "fuzzy",
+    "score": 80.38461538461537
+   }
+  },
+  {
+   "raw": "HERB. CZARA 2T",
+   "expected": {
+    "product_id": "herbata",
+    "method": "rule",
+    "score": 95.0
+   }
+  },
+  {
+   "raw": "SOK MULTInWITE 1L",
+   "expected": {
+    "product_id": "sok",
+    "method": "rule",
+    "score": 100.0
+   }
+  },
+  {
+   "raw": "SOuK MULTIWIT. 1bL",
+   "expected": {
+    "product_id": null,
+    "method": "none",
+    "score": 0.0
+   }
+  },
+  {
+   "raw": "SOK MULTIWIT 1L",
+   "expected": {
+    "product_id": "sok",
+    "method": "rule",
+    "score": 100.0
+   }
+  },
+  {
+   "raw": "WODA GAZ.v 1,5L",
+   "expected": {
+    "product_id": "woda",
+    "method": "rule",
+    "score": 100.0
+   }
+  },
+  {
+   "raw": "WODAw GAZ. 1,5X",
+   "expected": {
+    "product_id": "woda",
+    "method": "fuzzy",
+    "score": 90.0
+   }
+  },
+  {
+   "raw": "WODA GZ. 1,5L",
+   "expected": {
+    "product_id": "woda",
+    "method": "rule",
+    "score": 100.0
+   }
+  },
+  {
+   "raw": "TORBA PvAPIEROWA",
+   "expected": {
+    "product_id": null,
+    "method": "none",
+    "score": 0.0
+   }
+  },
+  {
+   "raw": "TORBzA PAPIEROWA",
+   "expected": {
+    "product_id": null,
+    "method": "none",
+    "score": 0.0
+   }
+  },
+  {
+   "raw": "TRBAEPAPIEROWA",
+   "expected": {
+    "product_id": null,
+    "method": "none",
+    "score": 0.0
+   }
+  },
+  {
+   "raw": "PLYN DO PLUK. 1",
+   "expected": {
+    "product_id": null,
+    "method": "none",
+    "score": 0.0
+   }
+  },
+  {
+   "raw": "PLYN DgO PLUK. 1L",
+   "expected": {
+    "product_id": null,
+    "method": "none",
+    "score": 0.0
+   }
+  },
+  {
+   "raw": "P0YN DO PLUK. 1L",
+   "expected": {
+    "product_id": null,
+    "method": "none",
+    "score": 0.0
+   }
+  },
+  {
+   "raw": "PAPIER TOAL. 8 ROLK",
+   "expected": {
+    "product_id": null,
+    "method": "none",
+    "score": 0.0
+   }
+  },
+  {
+   "raw": "PAPIER TOAL. 8 RmOLEK",
+   "expected": {
+    "product_id": null,
+    "method": "none",
+    "score": 0.0
+   }
+  },
+  {
+   "raw": "PAPIER TOAL. 8 R0LEK",
+   "expected": {
+    "product_id": null,
+    "method": "none",
+    "score": 0.0
+   }
+  },
+  {
+   "raw": "MLEKOx UHT 3,2% 1L",
+   "expected": {
+    "product_id": "mleko_1l",
+    "method": "fuzzy",
+    "score": 94.73684210526316
+   }
+  },
+  {
+   "raw": "MLEKO UHa 3,2% 1L",
+   "expected": {
+    "product_id": "mleko_1l",
+    "method": "rule",
+    "score": 100.0
+   }
+  },
+  {
+   "raw": "MLEKO UHTd 3,2% 1L",
+   "expected": {
+    "product_id": "mleko_1l",
+    "method": "rule",
+    "score": 100.0
+   }
+  },
+  {
+   "raw": "Łaicyiate 1L",
+   "expected": {
+    "product_id": "mleko_1l",
+    "method": "fuzzy",
+    "score": 87.5
+   }
+  },
+  {
+   "raw": "ŁaciPte 1lL",
+   "expected": {
+    "product_id": null,
+    "method": "none",
+    "score": 0.0
+   }
+  },
+  {
+   "raw": "Łaciate n1L",
+   "expected": {
+    "product_id": "mleko_1l",
+    "method": "rule",
+    "score": 100.0
+   }
+  },
+  {
+   "raw": "Jbog. Katur. 400g",
+   "expected": {
+    "product_id": "jogurt_naturalny",
+    "method": "fuzzy",
+    "score": 84.21052631578947
+   }
+  },
+  {
+   "raw": "Jog. naturI 4z00g",
+   "expected": {
+    "product_id": "jogurt_naturalny",
+    "method": "fuzzy",
+    "score": 85.71428571428572
+   }
+  },
+  {
+   "raw": "Jog.natur.400g",
+   "expected": {
+    "product_id": "jogurt_naturalny",
+    "method": "rule",
+    "score": 100.0
+   }
+  },
+  {
+   "raw": "MLEK0r UHT L",
+   "expected": {
+    "product_id": "mleko_1l",
+    "method": "rule",
+    "score": 95.0
+   }
+  },
+  {
+   "raw": "MLEzK0 HT 1L",
+   "expected": {
+    "product_id": "mleko_1l",
+    "method": "fuzzy",
+    "score": 82.35294117647058
+   }
+  },
+  {
+   "raw": "MLEK0 UHTm 1L",
+   "expected": {
+    "product_id": "mleko_1l",
+    "method": "rule",
+    "score": 95.0
+   }
+  },
+  {
+   "raw": "CZEKOLDA LECZNA 100G",
+   "expected": {
+    "product_id": "czekolada",
+    "method": "fuzzy",
+    "score": 93.75
+   }
+  },
+  {
+   "raw": "CZEKOLDA MLECZNA 100",
+   "expected": {
+    "product_id": "czekolada",
+    "method": "fuzzy",
+    "score": 96.96969696969697
+   }
+  },
+  {
+   "raw": "CZEKOLDA MLECZNA 10G",
+   "expected": {
+    "product_id": "czekolada",
+    "method": "fuzzy",
+    "score": 96.96969696969697
+   }
+  },
+  {
+   "raw": "TRBAFOLIOWA",
+   "expected": {
+    "product_id": null,
+    "method": "none",
+    "score": 0.0
+   }
+  },
+  {
+   "raw": "TORB FOLIOWA",
+   "expected": {
+    "product_id": null,
+    "method": "none",
+    "score": 0.0
+   }
+  },
+  {
+   "raw": "TORBA FOTIOWA",
+   "expected": {
+    "product_id": null,
+    "method": "none",
+    "score": 0.0
+   }
+  },
+  {
+   "raw": "BAERIE AA 4SZT",
+   "expected": {
+    "product_id": null,
+    "method": "none",
+    "score": 0.0
+   }
+  },
+  {
+   "raw": "BATEHIE AA 4SZT",
+   "expected": {
+    "product_id": null,
+    "method": "none",
+    "score": 0.0
+   }
+  },
+  {
+   "raw": "BATRIE AA 4SZT",
+   "expected": {
+    "product_id": null,
+    "method": "none",
+    "score": 0.0
+   }
+  },
+  {
+   "raw": "PŁYN DO N.CZYŃ 1L",
+   "expected": {
+    "product_id": null,
+    "method": "none",
+    "score": 0.0
+   }
+  },
+  {
+   "raw": "PŁYN DO NACZkYŃJ1L",
+   "expected": {
+    "product_id": null,
+    "method": "none",
+    "score": 0.0
+   }
+  },
+  {
+   "raw": "PŁwYN DO ACZYŃ 1L",
+   "expected": {
+    "product_id": null,
+    "method": "none",
+    "score": 0.0
+   }
+  },
+  {
+   "raw": "G23",
+   "expected": {
+    "product_id": "bulka",
+    "method": "fuzzy",
+    "score": 90.0
+   }
+  },
+  {
+   "raw": "c123",
+   "expected": {
+    "product_id": null,
+    "method": "none",
+    "score": 0.0
+   }
+  },
+  {
+   "raw": "12R",
+   "expected": {
+    "product_id": "bulka",
+    "method": "fuzzy",
+    "score": 90.0
+   }
+  },
+  {
+   "raw": "NUZ",
+   "expected": {
+    "product_id": null,
+    "method": "none",
+    "score": 0.0
+   }
+  },
+  {
+   "raw": ",UK",
+   "expected": {
+    "product_id": "cukier",
+    "method": "fuzzy",
+    "score": 90.0
+   }
+  },
+  {
+   "raw": "LZ",
+   "expected": {
+    "product_id": null,
+    "method": "none",
+    "score": 0.0
+   }
+  },
+  {
+   "raw": "SOKJABŁKOWY 1L",
+   "expected": {
+    "product_id": "sok",
+    "method": "fuzzy",
+    "score": 95.65217391304348
+   }
+  },
+  {
+   "raw": "SOK hJABŁOWY 1L",
+   "expected": {
+    "product_id": "sok",
+    "method": "rule",
+    "score": 100.0
+   }
+  },
+  {
+   "raw": "SqOK QABŁKOWY 1L",
+   "expected": {
+    "product_id": "sok",
+    "method": "fuzzy",
+    "score": 88.0
+   }
+  }
+ ]
+}

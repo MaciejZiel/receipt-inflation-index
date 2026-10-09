@@ -1,0 +1,8 @@
+node_modules/
+dist/
+# generated at build/test time from ../data (single source of truth: catalog.yaml, data/cpi/*.csv)
+src/generated/
+# OCR runtime assets copied/downloaded by `npm run setup` (checksummed)
+public/tesseract/
+.playwright-cli/
+public/samples/
