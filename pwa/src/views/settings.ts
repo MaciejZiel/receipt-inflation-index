@@ -1,14 +1,16 @@
 /** Ustawienia: backup export/import, demo data, clear data, privacy, about/method. */
 import { defaultCatalog } from '../core/catalog';
 import { demoReceipts } from '../core/demo';
-import { addReceipts, clearAll, countReceipts, deleteSynthetic, exportBackup, importBackup } from '../storage/db';
-import { confirmButton, h, toast, fill } from '../ui/dom';
+import { addReceipts, clearAll, countReceipts, listAliases, deleteSynthetic, exportBackup, importBackup } from '../storage/db';
+import { invalidateMatcher } from '../storage/learning';
+import { confirmButton, h, plural, toast, fill } from '../ui/dom';
 import { getPrefs, setPrefs } from '../ui/prefs';
 import { methodText, sourceNote } from './inflation';
 
 
 export async function renderSettings(root: HTMLElement): Promise<void> {
   const counts = await countReceipts();
+  const aliasCount = (await listAliases()).length;
   const prefs = getPrefs();
   const rerender = () => void renderSettings(root);
 
@@ -23,6 +25,7 @@ export async function renderSettings(root: HTMLElement): Promise<void> {
     if (!f) return;
     try {
       const n = await importBackup(JSON.parse(await f.text()), replaceCb.checked);
+      invalidateMatcher();
       toast(`Zaimportowano ${n} paragonów.`);
       rerender();
     } catch (e) {
@@ -59,6 +62,12 @@ export async function renderSettings(root: HTMLElement): Promise<void> {
         h('label', { class: 'btn', for: 'import-file' }, 'Importuj kopię…'), importInput),
       h('label', { class: 'check' }, replaceCb, h('span', {}, 'Import zastępuje obecne dane', h('small', {}, 'Bez zaznaczenia paragony z kopii są dopisywane.')))),
     h('section', { class: 'card' },
+      h('h2', {}, 'Nauka z poprawek'),
+      h('p', {}, aliasCount
+        ? `Aplikacja pamięta ${aliasCount} ${plural(aliasCount, 'poprawkę', 'poprawki', 'poprawek')} (przypisania produktów i nazwy) i stosuje je przy kolejnych paragonach.`
+        : 'Gdy poprawisz produkt lub nazwę pozycji, aplikacja zapamięta to i zastosuje następnym razem.'),
+      h('div', { class: 'row-actions' }, h('a', { class: 'btn', href: '#/ustawienia/poprawki', 'data-testid': 'open-aliases' }, 'Przejrzyj nauczone poprawki'))),
+    h('section', { class: 'card' },
       h('h2', {}, 'Dane demonstracyjne'),
       h('p', {}, '122 SYNTETYCZNE paragony z 12 miesięcy, wygenerowane przez generator projektu. Ceny i trendy są zmyślone – służą tylko do pokazania, jak działa aplikacja. Są wyraźnie oznaczone i można je usunąć jednym przyciskiem.'),
       h('label', { class: 'check' }, synthToggle, h('span', {}, 'Uwzględniaj dane syntetyczne w listach i indeksie')),
@@ -76,9 +85,10 @@ export async function renderSettings(root: HTMLElement): Promise<void> {
         }, 'btn') : null)),
     h('section', { class: 'card' },
       h('h2', {}, 'Usuń wszystko'),
-      h('p', {}, 'Trwale usuwa wszystkie paragony z tego urządzenia. Najpierw wyeksportuj kopię, jeśli chcesz je zachować.'),
+      h('p', {}, 'Trwale usuwa wszystkie paragony i nauczone poprawki z tego urządzenia. Najpierw wyeksportuj kopię, jeśli chcesz je zachować.'),
       confirmButton('Usuń wszystkie dane', 'Na pewno? Dotknij ponownie', async () => {
         await clearAll();
+        invalidateMatcher();
         toast('Usunięto wszystkie dane.');
         rerender();
       })),

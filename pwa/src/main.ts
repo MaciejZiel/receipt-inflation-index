@@ -4,6 +4,7 @@ import { renderInflation } from './views/inflation';
 import { renderProductDetail, renderProducts } from './views/products';
 import { renderReceiptDetail, renderReceipts } from './views/receipts';
 import { renderScan } from './views/scan';
+import { renderAliases } from './views/aliases';
 import { renderSettings } from './views/settings';
 
 const TABS = [
@@ -47,7 +48,7 @@ async function route(): Promise<void> {
         await renderInflation(main);
         break;
       case 'ustawienia':
-        await renderSettings(main);
+        await (arg === 'poprawki' ? renderAliases(main) : renderSettings(main));
         break;
       default:
         renderScan(main);
