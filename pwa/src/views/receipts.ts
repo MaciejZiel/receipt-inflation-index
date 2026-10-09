@@ -4,7 +4,7 @@ import { itemsSum } from '../core/models';
 import { deleteReceipt, getReceipt, listReceipts } from '../storage/db';
 import { confirmButton, fmt2, fmtDate, fmtMoney, h, toast, fill } from '../ui/dom';
 import { getPrefs } from '../ui/prefs';
-import { emptyState, synthBanner } from './common';
+import { emptyState, methodLabel, synthBanner } from './common';
 
 export async function renderReceipts(root: HTMLElement): Promise<void> {
   const all = await listReceipts(true);
@@ -43,7 +43,7 @@ export async function renderReceiptDetail(root: HTMLElement, id: number): Promis
         const p = i.product_id ? cat.byId.get(i.product_id) : null;
         return h('tr', {},
           h('td', {}, h('div', { class: 'mono' }, i.raw_name),
-            h('div', { class: 'muted small' }, p ? `→ ${p.name} (${i.match_method === 'rule' ? 'reguła' : i.match_method === 'fuzzy' ? 'podobieństwo' : 'ręcznie'})` : '→ nieśledzony')),
+            h('div', { class: 'muted small' }, p ? `→ ${p.name} (${methodLabel(i.match_method)})` : '→ nieśledzony')),
           h('td', { class: 'num' }, i.quantity.toLocaleString('pl-PL', { maximumFractionDigits: 3 })),
           h('td', { class: 'num' }, fmt2(i.paid), i.discount ? h('div', { class: 'muted small' }, `rabat ${fmt2(i.discount)}`) : null),
           h('td', { class: 'num' }, i.price_per_unit !== null ? `${fmt2(i.price_per_unit)} zł/${i.base_unit}` : '–'));

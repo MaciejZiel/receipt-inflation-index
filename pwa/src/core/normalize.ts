@@ -29,7 +29,7 @@ export interface CatalogData {
   products: Product[];
 }
 
-export type MatchMethod = 'rule' | 'fuzzy' | 'none' | 'manual';
+export type MatchMethod = 'rule' | 'fuzzy' | 'none' | 'manual' | 'learned';
 
 export interface Match {
   product: Product | null;

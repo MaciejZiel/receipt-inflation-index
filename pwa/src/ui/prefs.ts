@@ -7,9 +7,11 @@ export interface Prefs {
   threshold: boolean;
   /** find the receipt in the photo, correct perspective, let the user adjust corners */
   autoCrop: boolean;
+  /** remember product remaps and name fixes and use them next time */
+  learn: boolean;
 }
 
-const DEFAULTS: Prefs = { includeSynthetic: true, deskew: true, threshold: false, autoCrop: true };
+const DEFAULTS: Prefs = { includeSynthetic: true, deskew: true, threshold: false, autoCrop: true, learn: true };
 
 export function getPrefs(): Prefs {
   try {

@@ -17,3 +17,8 @@ export function emptyState(): HTMLElement {
       h('a', { class: 'btn btn-primary', href: '#/skanuj' }, 'Zeskanuj paragon'),
       h('a', { class: 'btn', href: '#/ustawienia' }, 'Wczytaj dane demo')));
 }
+
+/** Polish label of a product match method. */
+export function methodLabel(m: string): string {
+  return { rule: 'reguła', fuzzy: 'podobieństwo', learned: 'zapamiętane', manual: 'ręcznie' }[m] ?? 'ręcznie';
+}

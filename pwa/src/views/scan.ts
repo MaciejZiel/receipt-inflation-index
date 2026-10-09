@@ -1,6 +1,5 @@
 /** Skanuj: photo -> preprocessing -> OCR -> editable review -> save to IndexedDB. */
-import { defaultCatalog } from '../core/catalog';
-import { enrichItem, NO_PRODUCT } from '../core/enrich';
+import { learnFromCorrections, enrichReviewed } from '../core/learned';
 import { paid } from '../core/models';
 import type { Match } from '../core/normalize';
 import { parseReceiptText, STORES } from '../core/parser';
@@ -9,7 +8,8 @@ import { recognize, warmUp } from '../ocr/ocr';
 import { isFullFrame, scaleQuad, warpSize, type Quad } from '../ocr/geometry';
 import { grayCanvas, grayCopy, loadImage, preprocessCanvas } from '../ocr/preprocess';
 import { detectInWorker, warpInWorker } from '../ocr/vision';
-import { addReceipt } from '../storage/db';
+import { addReceipt, applyLearning } from '../storage/db';
+import { currentMatcher, invalidateMatcher, loadMatcher } from '../storage/learning';
 import { confirmButton, fmt2, fmtMoney, h, toast, fill } from '../ui/dom';
 import { getPrefs, setPrefs } from '../ui/prefs';
 import { renderCrop } from './crop';
@@ -25,6 +25,10 @@ interface Row {
   product: string;
   auto: Match;
   manual: boolean;
+  /** the name as OCR read it ('' for rows typed by hand) */
+  ocr_name: string;
+  /** the name was replaced by a learned correction */
+  nameFixed: boolean;
 }
 
 interface Draft {
@@ -61,11 +65,14 @@ const str = (x: number | null | undefined, digits = 2) =>
 const qtyStr = (q: number) => (Number.isInteger(q) ? String(q) : q.toFixed(3).replace('.', ','));
 const today = () => new Date().toISOString().slice(0, 10);
 
-function newRow(raw = '', qty = 1, up = 0, total = 0, discount = 0, ptu: string | null = null): Row {
-  const auto = defaultCatalog().match(raw);
+function newRow(raw = '', qty = 1, up = 0, total = 0, discount = 0, ptu: string | null = null, fromOcr = false): Row {
+  const matcher = currentMatcher();
+  const fix = fromOcr ? matcher.fixName(raw) : undefined;
+  const name = fix?.corrected ?? raw;
+  const auto = matcher.match(name);
   return {
-    raw_name: raw, quantity: qtyStr(qty), unit_price: str(up), total: str(total), discount: discount ? str(discount) : '',
-    ptu: ptu ?? '', product: auto.product?.id ?? '', auto, manual: false,
+    raw_name: name, quantity: qtyStr(qty), unit_price: str(up), total: str(total), discount: discount ? str(discount) : '',
+    ptu: ptu ?? '', product: auto.product?.id ?? '', auto, manual: false, ocr_name: fromOcr ? raw : '', nameFixed: !!fix,
   };
 }
 
@@ -75,6 +82,7 @@ export function renderScan(root: HTMLElement): void {
     return;
   }
   warmUp();
+  void loadMatcher();
   const prefs = getPrefs();
   const status = h('div', { class: 'scan-status', hidden: true, 'aria-live': 'polite' });
   const run = (file: Blob, name: string) => void runPipeline(root, status, file, name);
@@ -195,9 +203,10 @@ async function recognizeStep(root: HTMLElement, image: HTMLCanvasElement, quad: 
     });
     const ocrMs = performance.now() - t0;
     const parsed = parseReceiptText(text);
+    await loadMatcher();
     draft = {
       store: parsed.store ?? '', date: parsed.purchase_date ?? today(), total: str(parsed.total),
-      rows: parsed.items.map((i) => newRow(i.raw_name, i.quantity, i.unit_price, i.total, i.discount, i.ptu)),
+      rows: parsed.items.map((i) => newRow(i.raw_name, i.quantity, i.unit_price, i.total, i.discount, i.ptu, true)),
       rawText: text, warnings: parsed.warnings, ocrMs, prepMs, skewDeg: pre.skewDeg, cropped, sourceName: name,
       isSynthetic: name.startsWith('synthetic_'), preview: pre.canvas,
     };
@@ -211,7 +220,7 @@ async function recognizeStep(root: HTMLElement, image: HTMLCanvasElement, quad: 
 }
 
 function productSelect(row: Row, onChange: () => void): HTMLSelectElement {
-  const cat = defaultCatalog();
+  const cat = currentMatcher().catalog;
   const sel = h('select', { 'aria-label': 'Produkt w katalogu', class: 'product-select' },
     h('option', { value: '' }, '— nieśledzony —'),
     [...cat.products].sort((a, b) => a.name.localeCompare(b.name, 'pl')).map((p) =>
@@ -228,6 +237,9 @@ function productSelect(row: Row, onChange: () => void): HTMLSelectElement {
 function matchBadge(row: Row): HTMLElement {
   if (row.manual) return h('span', { class: 'badge' }, 'ręcznie');
   const m = row.auto;
+  if (m.method === 'learned') {
+    return h('span', { class: 'badge badge-learned', title: 'Przypisanie zapamiętane z Twojej wcześniejszej poprawki' }, 'zapamiętane');
+  }
   if (!m.product) return h('span', { class: 'badge badge-muted' }, 'brak dopasowania');
   return h('span', { class: `badge ${m.method === 'fuzzy' ? 'badge-warn' : ''}`, title: 'Metoda i wynik automatycznego dopasowania' },
     `${m.method === 'rule' ? 'reguła' : 'podobieństwo'} ${Math.round(m.score)}`);
@@ -274,11 +286,17 @@ function renderReview(root: HTMLElement, d: Draft): void {
         });
         return h('label', { class: 'field' }, h('span', {}, label), inp);
       };
-      const nameInput = h('input', { type: 'text', value: row.raw_name, class: 'name-input', 'aria-label': 'Nazwa na paragonie', placeholder: 'Nazwa na paragonie' });
+      const nameInput = h('input', { type: 'text', value: row.raw_name, class: 'name-input', 'aria-label': `Nazwa na paragonie, pozycja ${i + 1}`, placeholder: 'Nazwa na paragonie' });
+      const fixedNote = row.nameFixed
+        ? h('div', { class: 'name-fixed' }, `Nazwa poprawiona według Twojej wcześniejszej poprawki (OCR: „${row.ocr_name}”).`) : null;
       const sel = productSelect(row, () => badgeSlot.replaceChildren(matchBadge(row)));
       nameInput.addEventListener('input', () => {
         row.raw_name = nameInput.value;
-        row.auto = defaultCatalog().match(row.raw_name);
+        if (row.nameFixed) {
+          row.nameFixed = false;
+          fixedNote?.remove();
+        }
+        row.auto = currentMatcher().match(row.raw_name);
         if (!row.manual) {
           row.product = row.auto.product?.id ?? '';
           sel.value = row.product;
@@ -294,6 +312,7 @@ function renderReview(root: HTMLElement, d: Draft): void {
             renderRows();
             updateCheck();
           } }, '✕')),
+        fixedNote,
         h('div', { class: 'item-product' }, sel, badgeSlot),
         h('div', { class: 'item-nums' }, field('quantity', 'Ilość'), field('unit_price', 'Cena jedn.'), field('total', 'Wartość'), field('discount', 'Rabat')),
         lineCheck);
@@ -316,16 +335,14 @@ function renderReview(root: HTMLElement, d: Draft): void {
       toast('Podaj datę zakupu.', 'error');
       return;
     }
-    const cat = defaultCatalog();
+    const matcher = currentMatcher();
     const items = [];
     for (const r of d.rows) {
       if (!r.raw_name.trim()) continue;
       const it = { raw_name: r.raw_name.trim(), quantity: num(r.quantity) || 0, unit_price: num(r.unit_price) || 0,
         total: num(r.total) || 0, discount: num(r.discount) || 0, ptu: r.ptu.trim().toUpperCase() || null };
-      const auto = cat.match(it.raw_name).product;
-      // same rule as the Streamlit app: keep the automatic mapping (and its method/score) if unchanged
-      const override = r.product === (auto?.id ?? '') ? null : (r.product || NO_PRODUCT);
-      items.push(enrichItem(it, cat, override));
+      // as in the Streamlit app: keep the automatic mapping (and its method/score) if unchanged
+      items.push(enrichReviewed(it, matcher, r.product));
     }
     if (!items.length) {
       toast('Paragon nie ma żadnej pozycji.', 'error');
@@ -339,7 +356,19 @@ function renderReview(root: HTMLElement, d: Draft): void {
       created_at: new Date().toISOString(), raw_text: d.rawText, ocr_ms: Math.round(d.ocrMs), items,
     });
     draft = null;
-    toast(`Zapisano paragon (${items.length} poz.)${d.isSynthetic ? ' – oznaczony jako syntetyczny' : ''}`);
+    let learned = 0;
+    if (getPrefs().learn) {
+      const plan = learnFromCorrections(d.rows, matcher);
+      learned = plan.upserts.length;
+      try {
+        await applyLearning(plan);
+      } catch (e) {
+        console.warn('could not store learned corrections', e);
+      }
+      invalidateMatcher();
+    }
+    toast(`Zapisano paragon (${items.length} poz.)${d.isSynthetic ? ' – oznaczony jako syntetyczny' : ''}`
+      + (learned ? ` · zapamiętano poprawki: ${learned}` : ''));
     location.hash = `#/paragony/${id}`;
   });
 

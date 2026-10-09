@@ -5,7 +5,7 @@ import { listReceipts, type StoredReceipt } from '../storage/db';
 import { xyChart, type XYSeries } from '../ui/charts';
 import { fmt2, fmtDate, fmtMoney, fmtMonth, fmtPct, h, fill } from '../ui/dom';
 import { getPrefs } from '../ui/prefs';
-import { emptyState, synthBanner } from './common';
+import { emptyState, methodLabel, synthBanner } from './common';
 
 const UNIT_PL: Record<string, string> = { kg: 'kg', l: 'l', szt: 'szt.' };
 
@@ -85,6 +85,6 @@ export async function renderProductDetail(root: HTMLElement, pid: string): Promi
       h('div', { class: 'table-wrap' }, h('table', { class: 'table' },
         h('thead', {}, h('tr', {}, h('th', {}, 'Nazwa na paragonie'), h('th', {}, 'Metoda'), h('th', { class: 'num' }, 'Linie'))),
         h('tbody', {}, [...names].map(([k, v]) => h('tr', {}, h('td', { class: 'mono' }, k.split('|')[0]),
-          h('td', {}, v.method === 'rule' ? 'reguła' : v.method === 'fuzzy' ? 'podobieństwo' : 'ręcznie'), h('td', { class: 'num' }, String(v.n)))))))),
+          h('td', {}, methodLabel(v.method)), h('td', { class: 'num' }, String(v.n)))))))),
   );
 }
