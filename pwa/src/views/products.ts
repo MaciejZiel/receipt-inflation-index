@@ -20,7 +20,7 @@ export async function renderProducts(root: HTMLElement): Promise<void> {
   const receipts = await listReceipts(getPrefs().includeSynthetic);
   const cat = defaultCatalog();
   if (!receipts.length) {
-    fill(root, h('header', { class: 'page-head' }, h('h1', {}, 'Produkty')), emptyState());
+    fill(root, h('header', { class: 'page-head' }, h('h1', {}, 'Produkty')), emptyState('products'));
     return;
   }
   const items = pricedItems(receipts);

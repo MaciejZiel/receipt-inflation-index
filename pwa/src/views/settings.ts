@@ -8,6 +8,7 @@ import { persistState, requestPersistence, type PersistState } from '../storage/
 import { invalidateMatcher } from '../storage/learning';
 import { confirmButton, h, plural, toast, fill } from '../ui/dom';
 import { getPrefs, setPrefs } from '../ui/prefs';
+import { installButton } from './install';
 import { backupBanner, canShareFiles, exportCsv, exportJson, shareJson } from './backup-actions';
 import { methodText, sourceNote } from './inflation';
 
@@ -21,7 +22,7 @@ export async function renderSettings(root: HTMLElement): Promise<void> {
   const synthToggle = h('input', { type: 'checkbox', checked: prefs.includeSynthetic });
   synthToggle.addEventListener('change', () => setPrefs({ includeSynthetic: synthToggle.checked }));
 
-  const importInput = h('input', { type: 'file', accept: 'application/json,.json', class: 'visually-hidden', id: 'import-file', 'data-testid': 'import-file' });
+  const importInput = h('input', { type: 'file', accept: 'application/json,.json', class: 'visually-hidden', tabIndex: -1, 'aria-hidden': 'true', 'data-testid': 'import-file' });
   const importSlot = h('div', { 'aria-live': 'polite' });
   importInput.addEventListener('change', async () => {
     const f = importInput.files?.[0];
@@ -46,15 +47,15 @@ export async function renderSettings(root: HTMLElement): Promise<void> {
   void offlineStatus().then((t) => (offline.textContent = t));
   const storage = h('span', { class: 'muted' }, '');
   void navigator.storage?.estimate?.().then((e) => {
-    if (e.usage !== undefined) storage.textContent = `${(e.usage / 1e6).toFixed(1)} MB zajęte (aplikacja + dane)`;
+    if (e.usage !== undefined) storage.textContent = `${(e.usage / 1e6).toFixed(1).replace('.', ',')} MB (aplikacja i dane)`;
   });
 
   fill(root, 
     h('header', { class: 'page-head' }, h('h1', {}, 'Ustawienia')),
     h('section', { class: 'card privacy', 'data-testid': 'privacy' },
       h('h2', {}, 'Prywatność'),
-      h('p', {}, 'Wszystko dzieje się na tym urządzeniu: rozpoznawanie tekstu, obliczenia i zapis danych (IndexedDB w przeglądarce). Aplikacja nie wysyła zdjęć ani paragonów nigdzie i nie wykonuje żadnych połączeń sieciowych poza pobraniem samej aplikacji. Po pierwszym uruchomieniu działa bez internetu.'),
-      h('p', { class: 'small' }, 'Tryb offline: ', offline, h('br'), 'Pamięć: ', storage)),
+      h('p', {}, 'Wszystko dzieje się na tym urządzeniu: rozpoznawanie tekstu, obliczenia i zapis danych (IndexedDB w przeglądarce). Aplikacja nigdzie nie wysyła zdjęć ani paragonów i nie łączy się z siecią poza pobraniem samej siebie. Po pierwszym uruchomieniu działa bez internetu.'),
+      h('p', { class: 'small' }, 'Tryb offline: ', offline, h('br'), 'Zajęte miejsce: ', storage)),
     backupBanner(own, rerender),
     h('section', { class: 'card', 'data-testid': 'your-data' },
       h('h2', {}, 'Twoje dane'),
@@ -72,7 +73,7 @@ export async function renderSettings(root: HTMLElement): Promise<void> {
           await exportJson();
           rerender();
         } }, 'Pobierz kopię (JSON)'),
-        h('label', { class: 'btn', for: 'import-file' }, 'Importuj kopię…'), importInput,
+        h('button', { class: 'btn', type: 'button', onclick: () => importInput.click() }, 'Importuj kopię…'), importInput,
         h('button', { class: 'btn', type: 'button', 'data-testid': 'export-csv', onclick: () => void exportCsv() }, 'Pozycje do arkusza (CSV)')),
       h('p', { class: 'muted small' }, 'Kopia JSON zawiera paragony i nauczone poprawki – można ją zaimportować na innym telefonie. Plik CSV (średnik, przecinek dziesiętny) otworzysz w Excelu lub LibreOffice.'),
       importSlot),
@@ -90,12 +91,12 @@ export async function renderSettings(root: HTMLElement): Promise<void> {
         h('button', { class: 'btn btn-primary', type: 'button', 'data-testid': 'load-demo', onclick: async () => {
           await deleteSynthetic();
           const n = await addReceipts(demoReceipts(defaultCatalog()));
-          toast(`Wczytano ${n} syntetycznych paragonów.`);
+          toast(`Wczytano ${n} ${plural(n, 'syntetyczny paragon', 'syntetyczne paragony', 'syntetycznych paragonów')}.`);
           rerender();
         } }, 'Wczytaj dane demo'),
         counts.synthetic ? confirmButton('Usuń dane demo', 'Dotknij ponownie', async () => {
           const n = await deleteSynthetic();
-          toast(`Usunięto ${n} syntetycznych paragonów.`);
+          toast(`Usunięto ${n} ${plural(n, 'syntetyczny paragon', 'syntetyczne paragony', 'syntetycznych paragonów')}.`);
           rerender();
         }, 'btn') : null)),
     h('section', { class: 'card' },
@@ -109,6 +110,9 @@ export async function renderSettings(root: HTMLElement): Promise<void> {
       })),
     h('section', { class: 'card' },
       h('h2', {}, 'O aplikacji i metodzie'),
+      h('div', { class: 'row-actions' },
+        installButton(),
+        h('a', { class: 'btn', href: '#/witaj' }, 'Pokaż wprowadzenie')),
       h('p', {}, 'Indeks inflacji z paragonów: zdjęcie paragonu → OCR (Tesseract, model języka polskiego, w przeglądarce) → reguły dla polskich paragonów fiskalnych → ręczna weryfikacja → przypisanie do katalogu 32 produktów (reguły + dopasowanie przybliżone) → cena za kg / l / szt. → indeks.'),
       methodText(),
       sourceNote(),
@@ -154,7 +158,7 @@ function importPreview(data: unknown, fileName: string, close: () => void, done:
 async function offlineStatus(): Promise<string> {
   if (!('serviceWorker' in navigator)) return 'niedostępny w tej przeglądarce';
   const reg = await navigator.serviceWorker.getRegistration();
-  if (!reg) return import.meta.env.DEV ? 'wyłączony w trybie deweloperskim' : 'jeszcze nie zainstalowany';
+  if (!reg) return import.meta.env.DEV ? 'wyłączony w trybie deweloperskim' : 'jeszcze niegotowy (otwórz aplikację ponownie)';
   const keys = await caches.keys();
   return keys.some((k) => k.startsWith('rii-')) && navigator.serviceWorker.controller ? 'gotowy – aplikacja działa bez internetu' : 'instalowanie…';
 }
