@@ -1,0 +1,31 @@
+[project]
+name = "receipt-inflation-index"
+version = "0.1.0"
+description = "Personal food inflation index from Polish shopping receipts (OCR + normalization + Eurostat HICP comparison)"
+requires-python = ">=3.12"
+dependencies = [
+    "anthropic>=1.13.0",
+    "pandas>=3.0.6",
+    "pillow>=12.3.0",
+    "plotly>=7.1.0",
+    "pytesseract>=0.3.13",
+    "pyyaml>=6.0.3",
+    "rapidfuzz>=3.14.6",
+    "streamlit>=1.65.0",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=9.1.1",
+]
+
+[build-system]
+requires = ["uv_build>=0.11.7,<0.12"]
+build-backend = "uv_build"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+
+[tool.uv.build-backend]
+module-name = "receipt_index"

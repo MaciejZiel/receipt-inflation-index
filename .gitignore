@@ -1,0 +1,24 @@
+# Python / uv
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+*.egg-info/
+build/
+dist/
+
+# Tesseract models downloaded by scripts/fetch_tessdata.sh
+.tessdata/
+
+# Local data (your receipts)
+local.db
+*.db
+*.sqlite
+
+# Tooling
+.playwright-cli/
+.streamlit/secrets.toml
+.idea/
+.vscode/
+.env
