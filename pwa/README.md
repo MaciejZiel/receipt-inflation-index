@@ -11,7 +11,9 @@ inflation with the official Eurostat HICP for Poland.
 - Parser, units, product normalization and the inflation index are TypeScript ports of the Python
   reference implementation in `../src/receipt_index/`. Parity tests check that both give the same
   results (see [Parity with the Python implementation](#parity-with-the-python-implementation)).
-- Storage: IndexedDB in the browser. Backup and restore go through a JSON file.
+- Storage: IndexedDB in the browser, with persistent storage requested after the first own receipt.
+  Backup and restore go through a validated JSON file (download or the system share sheet), plus a
+  CSV export of all line items, and a reminder when receipts are not backed up.
 - Offline: a service worker precaches the whole app (about 14.6 MB, mostly the OCR engine and
   model). After the first load the app works with no network.
 - Privacy: the app makes no network requests other than loading itself. A Content Security Policy
@@ -101,7 +103,7 @@ with TLS. Notes:
 | **Paragony** | List (newest first, synthetic ones badged), detail with mapped products and price per kg/l/szt, delete (two-tap confirm). |
 | **Produkty** | Spend and first-to-last month unit price change per product. The detail view shows a price-history chart (dots per store plus the pooled monthly average) and how raw names were mapped. |
 | **Inflacja** | Tiles (personal change, HICP food change over the same window, gap in pp, months/products), personal index vs HICP CP011 rebased to your first month (hover/tap tooltip, table view with coverage), spending shares by COICOP group (the index weights), and per-group indices vs the matching HICP subgroup. Cites Eurostat. |
-| **Ustawienia** | Privacy statement and offline status, learned corrections (*Nauczone poprawki*: list, delete one or all, turn learning off), JSON export/import (append or replace), clearly labelled synthetic demo data (load / remove / include-in-analysis toggle), delete everything, about and method. |
+| **Ustawienia** | Privacy statement and offline status; *Twoje dane*: last backup date, eviction protection status (`navigator.storage.persist()`, with a button to request it), backup download or share (JSON), import with a preview (counts, duplicates, warnings; append or replace), CSV of all items; learned corrections (*Nauczone poprawki*: list, delete one or all, turn learning off), JSON export/import (append or replace), clearly labelled synthetic demo data (load / remove / include-in-analysis toggle), delete everything, about and method. |
 
 ## Architecture
 
@@ -171,6 +173,28 @@ Intentional differences:
    The stored fields are the same.
 6. **Demo data** is not regenerated in JavaScript: the bundled JSON is produced by the Python
    generator, which avoids porting Python's Mersenne Twister.
+
+## Data safety
+
+Data lives only in this browser profile, so the app tries hard not to lose it:
+
+- **Persistent storage.** After the first own (non-synthetic) receipt is saved the app calls
+  `navigator.storage.persist()`. Chrome grants it without a prompt to installed apps and engaged
+  sites; then the browser does not evict the data under storage pressure. Settings shows the state
+  and can ask again.
+- **Backup reminder.** A banner on *Paragony* and *Ustawienia* appears when 5 own receipts were never
+  backed up, then every 10 new own receipts after the last export ("Przypomnij później" waits
+  for 5 more). The banner exports directly (share sheet on Android, so the file can go straight to
+  Drive or e-mail; a download elsewhere).
+- **Import validation** (`src/storage/backup.ts`). The file is checked before anything is written:
+  format and version, a real calendar date for each receipt, numeric quantities and prices, no
+  negative quantities, at most 50 MB. Errors name the receipt and line (*Paragon nr 2, pozycja 1
+  („X”): pole unit_price nie jest liczbą*). Repairable problems (a product id not in the catalog, a
+  malformed learned correction) are fixed and listed as warnings. A preview shows what the file
+  contains and how many receipts are already on the device; appending skips those duplicates.
+- **CSV export** of all line items with receipt date, store, product and price per unit:
+  semicolon-separated, decimal comma, UTF-8 with BOM, so it opens directly in Excel or LibreOffice
+  with Polish settings.
 
 ## Learning from corrections
 
@@ -295,8 +319,8 @@ other origin**.
 - The parser inherits the Python limitations: one item per line, no `STORNO`, `kaucja` or
   multi-line promotions.
 - The catalog has 32 products. Other items are stored but not tracked.
-- Data lives in one browser profile. Clearing site data deletes it, so export a backup.
-  Eviction-resistant storage (`navigator.storage.persist()`) is not requested yet.
+- Data lives in one browser profile. Clearing site data deletes it even with persistent storage,
+  so keep a backup (the app reminds you).
 - The official CPI data is bundled at build time (Eurostat update 2026-10-02, up to 2026-08). It
   only refreshes when the app is rebuilt, because the app never fetches.
 - iOS Safari is untested. The target is Chrome on Android.
@@ -307,6 +331,5 @@ other origin**.
    detection step.
 2. Precache only the WASM core the device needs (detect SIMD in the service worker), which cuts
    about 8 MB.
-3. Request persistent storage and remind the user to back up.
-4. Optional CPI refresh: a "check for new Eurostat data" button that runs only on explicit
+3. Optional CPI refresh: a "check for new Eurostat data" button that runs only on explicit
    request, with the privacy note updated.

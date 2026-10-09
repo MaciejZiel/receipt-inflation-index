@@ -4,6 +4,7 @@ import { itemsSum } from '../core/models';
 import { deleteReceipt, getReceipt, listReceipts } from '../storage/db';
 import { confirmButton, fmt2, fmtDate, fmtMoney, h, toast, fill } from '../ui/dom';
 import { getPrefs } from '../ui/prefs';
+import { backupBanner } from './backup-actions';
 import { emptyState, methodLabel, synthBanner } from './common';
 
 export async function renderReceipts(root: HTMLElement): Promise<void> {
@@ -12,6 +13,7 @@ export async function renderReceipts(root: HTMLElement): Promise<void> {
   fill(root, 
     h('header', { class: 'page-head' }, h('h1', {}, 'Paragony'),
       h('p', { class: 'lead' }, `${shown.length} zapisanych paragonów${all.length !== shown.length ? ` (ukryto ${all.length - shown.length} syntetycznych)` : ''}`)),
+    backupBanner(all.filter((r) => !r.is_synthetic).length, () => void renderReceipts(root)),
     synthBanner(shown),
     shown.length ? h('ul', { class: 'receipt-list', 'data-testid': 'receipt-list' }, shown.map((r) =>
       h('li', {}, h('a', { href: `#/paragony/${r.id}`, class: 'receipt-row' },

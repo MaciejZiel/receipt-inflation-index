@@ -5,7 +5,10 @@
  */
 import type { EnrichedItem } from '../core/enrich';
 import type { IndexItem } from '../core/inflation';
+import { defaultCatalog } from '../core/catalog';
 import type { LearnedAlias, LearningPlan } from '../core/learned';
+import type { Catalog } from '../core/normalize';
+import { splitDuplicates, validateBackup } from './backup';
 
 export interface StoredReceipt {
   id?: number;
@@ -196,26 +199,25 @@ export async function exportBackup(): Promise<Backup> {
     aliases: await listAliases() };
 }
 
-export function validateBackup(data: unknown): Backup {
-  const b = data as Backup;
-  if (!b || b.format !== 'receipt-inflation-index-backup' || !Array.isArray(b.receipts)) {
-    throw new Error('To nie jest kopia zapasowa tej aplikacji.');
-  }
-  if (b.aliases !== undefined && !Array.isArray(b.aliases)) throw new Error('Uszkodzona kopia: nieprawidłowa lista nauczonych poprawek.');
-  for (const r of b.receipts) {
-    if (typeof r.purchase_date !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(r.purchase_date) || !Array.isArray(r.items)) {
-      throw new Error('Uszkodzona kopia: paragon bez poprawnej daty lub pozycji.');
-    }
-  }
-  return b;
+export interface ImportResult {
+  added: number;
+  /** receipts skipped because the same receipt is already stored (append mode) */
+  duplicates: number;
+  aliases: number;
+  warnings: string[];
 }
 
-/** Import a backup. `replace` clears existing data first; otherwise receipts are appended. */
-export async function importBackup(data: unknown, replace: boolean): Promise<number> {
-  const b = validateBackup(data);
+/**
+ * Import a backup (validated with `validateBackup`). `replace` clears existing data first;
+ * otherwise receipts are appended and receipts that are already stored are skipped.
+ */
+export async function importBackup(data: unknown, replace: boolean, catalog: Catalog = defaultCatalog()): Promise<ImportResult> {
+  const v = validateBackup(data, catalog);
   if (replace) await clearAll();
-  if (b.aliases?.length) await putAliases(b.aliases);
-  return addReceipts(b.receipts.map(({ id: _id, ...r }) => r));
+  const { fresh, duplicates } = replace ? { fresh: v.receipts, duplicates: 0 } : splitDuplicates(v.receipts, await listReceipts(true));
+  if (v.aliases.length) await putAliases(v.aliases);
+  await addReceipts(fresh);
+  return { added: fresh.length, duplicates, aliases: v.aliases.length, warnings: v.warnings };
 }
 
 /** Flatten receipts into rows for the inflation index. */
