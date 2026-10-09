@@ -2,9 +2,13 @@
 // Loads SYNTHETIC demo data, checks every screen and the charts, the service worker, the manifest
 // and installability, then goes offline, reloads and runs OCR again without network.
 async (page) => {
-  const SHOTS = '/home/maciej-zieliski/PycharmProjects/receipt-inflation-index/pwa/docs/screenshots/';
-  const SAMPLE = '/home/maciej-zieliski/PycharmProjects/receipt-inflation-index/data/samples/synthetic_receipt_3_zabka_noisy.png';
+  // skip the first-run introduction
+  await page.addInitScript(() => { if (!localStorage.getItem('rii-prefs')) localStorage.setItem('rii-prefs', JSON.stringify({ onboarded: true })); });
+  // run-code cannot read the environment: set the checkout path and the app URL here
+  const REPO = '/path/to/receipt-inflation-index/';
   const BASE = 'http://localhost:5185/';
+  const SHOTS = REPO + 'pwa/docs/screenshots/';
+  const SAMPLE = REPO + 'data/samples/synthetic_receipt_3_zabka_noisy.png';
   const errors = [];
   const external = [];
   page.on('console', (m) => { if (m.type() === 'error') errors.push(m.text()); });

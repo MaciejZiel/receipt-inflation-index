@@ -10,6 +10,8 @@ export interface OcrProgress {
   label: string;
   /** 0..1 */
   progress: number;
+  /** true while text is being recognized (as opposed to loading the engine) */
+  recognizing: boolean;
 }
 
 type Listener = (p: OcrProgress) => void;
@@ -42,17 +44,34 @@ function getWorker(): Promise<Worker> {
       // the service worker already caches the model; no second copy in IndexedDB
       cacheMethod: 'none',
       workerBlobURL: false,
-      logger: (m) => listener?.({ label: STATUS_PL[m.status] ?? m.status, progress: m.progress ?? 0 }),
+      logger: (m) => listener?.({ label: STATUS_PL[m.status] ?? m.status, progress: m.progress ?? 0, recognizing: m.status === 'recognizing text' }),
       errorHandler: (e) => console.warn('tesseract worker:', e),
     });
     // same settings as the Python extractor: --psm 6 -c preserve_interword_spaces=1
     await worker.setParameters({ tessedit_pageseg_mode: PSM.SINGLE_BLOCK, preserve_interword_spaces: '1' });
+    ready = true;
     return worker;
   })();
   workerPromise.catch(() => {
     workerPromise = null;
   });
   return workerPromise;
+}
+
+/** True once the engine and the Polish model are loaded. */
+let ready = false;
+
+export function isReady(): boolean {
+  return ready;
+}
+
+/** Abort a running recognition by terminating the worker (it is recreated on the next use). */
+export function cancelRecognition(): void {
+  const p = workerPromise;
+  workerPromise = null;
+  ready = false;
+  listener = null;
+  void p?.then((w) => w.terminate()).catch(() => undefined);
 }
 
 /** Start loading the engine early (e.g. when the scan screen opens). */

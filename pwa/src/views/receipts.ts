@@ -2,7 +2,7 @@
 import { defaultCatalog } from '../core/catalog';
 import { itemsSum } from '../core/models';
 import { deleteReceipt, getReceipt, listReceipts } from '../storage/db';
-import { confirmButton, fmt2, fmtDate, fmtMoney, h, toast, fill } from '../ui/dom';
+import { confirmButton, fmt2, fmtDate, fmtMoney, h, plural, toast, fill } from '../ui/dom';
 import { getPrefs } from '../ui/prefs';
 import { backupBanner } from './backup-actions';
 import { emptyState, methodLabel, synthBanner } from './common';
@@ -12,7 +12,7 @@ export async function renderReceipts(root: HTMLElement): Promise<void> {
   const shown = all.filter((r) => getPrefs().includeSynthetic || !r.is_synthetic);
   fill(root, 
     h('header', { class: 'page-head' }, h('h1', {}, 'Paragony'),
-      h('p', { class: 'lead' }, `${shown.length} zapisanych paragonów${all.length !== shown.length ? ` (ukryto ${all.length - shown.length} syntetycznych)` : ''}`)),
+      shown.length > 0 && h('p', { class: 'lead' }, `${shown.length} ${plural(shown.length, 'zapisany paragon', 'zapisane paragony', 'zapisanych paragonów')}${all.length !== shown.length ? ` (ukryto ${all.length - shown.length} syntetycznych)` : ''}`)),
     backupBanner(all.filter((r) => !r.is_synthetic).length, () => void renderReceipts(root)),
     synthBanner(shown),
     shown.length ? h('ul', { class: 'receipt-list', 'data-testid': 'receipt-list' }, shown.map((r) =>
@@ -20,7 +20,7 @@ export async function renderReceipts(root: HTMLElement): Promise<void> {
         h('div', { class: 'rr-main' },
           h('div', { class: 'rr-store' }, r.store ?? 'Nieznany sklep', r.is_synthetic ? h('span', { class: 'badge badge-synth' }, 'syntetyczny') : null),
           h('div', { class: 'rr-sub' }, `${fmtDate(r.purchase_date)} · ${r.items.length} poz.`)),
-        h('div', { class: 'rr-total' }, fmtMoney(r.total ?? itemsSum(r.items))))))) : emptyState(),
+        h('div', { class: 'rr-total' }, fmtMoney(r.total ?? itemsSum(r.items))))))) : emptyState('receipts'),
   );
 }
 

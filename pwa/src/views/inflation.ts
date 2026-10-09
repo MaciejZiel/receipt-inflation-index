@@ -30,15 +30,14 @@ export async function renderInflation(root: HTMLElement): Promise<void> {
   const head = h('header', { class: 'page-head' }, h('h1', {}, 'Twoja inflacja'),
     h('p', { class: 'lead' }, 'Indeks cen Twoich zakupów spożywczych (wagi = Twoje wydatki) na tle oficjalnej inflacji żywności HICP dla Polski.'));
   if (!receipts.length) {
-    fill(root, head, emptyState(), sourceNote());
+    fill(root, head, emptyState('inflation'), sourceNote());
     return;
   }
   const cat = defaultCatalog();
   const items = indexItems(receipts);
   const idx = personalIndex(items);
   if (idx.length < 2) {
-    fill(root, head, synthBanner(receipts) ?? '', h('div', { class: 'card' },
-      h('p', {}, 'Potrzebne są zakupy z co najmniej dwóch różnych miesięcy, żeby policzyć indeks.')), sourceNote());
+    fill(root, head, synthBanner(receipts), emptyState('sparse'), sourceNote());
     return;
   }
   const official = officialSeries('CP011');

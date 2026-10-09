@@ -4,7 +4,7 @@ import { paid } from '../core/models';
 import type { Match } from '../core/normalize';
 import { parseReceiptText, STORES } from '../core/parser';
 import { pyRound, pySum } from '../core/pyround';
-import { recognize, warmUp } from '../ocr/ocr';
+import { cancelRecognition, isReady, recognize, warmUp } from '../ocr/ocr';
 import { isFullFrame, scaleQuad, warpSize, type Quad } from '../ocr/geometry';
 import { grayCanvas, grayCopy, loadImage, preprocessCanvas } from '../ocr/preprocess';
 import { detectInWorker, warpInWorker } from '../ocr/vision';
@@ -14,6 +14,7 @@ import { requestPersistence } from '../storage/persist';
 import { confirmButton, fmt2, fmtMoney, h, toast, fill } from '../ui/dom';
 import { getPrefs, setPrefs } from '../ui/prefs';
 import { renderCrop } from './crop';
+import { renderProgress } from './progress';
 
 interface Row {
   raw_name: string;
@@ -88,8 +89,9 @@ export function renderScan(root: HTMLElement): void {
   const status = h('div', { class: 'scan-status', hidden: true, 'aria-live': 'polite' });
   const run = (file: Blob, name: string) => void runPipeline(root, status, file, name);
 
-  const camera = h('input', { type: 'file', accept: 'image/*', capture: 'environment', class: 'visually-hidden', id: 'file-camera', 'data-testid': 'file-camera' });
-  const gallery = h('input', { type: 'file', accept: 'image/*', class: 'visually-hidden', id: 'file-gallery', 'data-testid': 'file-gallery' });
+  // hidden inputs opened by real buttons (focusable, announced as buttons)
+  const camera = h('input', { type: 'file', accept: 'image/*', capture: 'environment', class: 'visually-hidden', tabIndex: -1, 'aria-hidden': 'true', 'data-testid': 'file-camera' });
+  const gallery = h('input', { type: 'file', accept: 'image/*', class: 'visually-hidden', tabIndex: -1, 'aria-hidden': 'true', 'data-testid': 'file-gallery' });
   for (const inp of [camera, gallery]) {
     inp.addEventListener('change', () => {
       const f = inp.files?.[0];
@@ -109,8 +111,10 @@ export function renderScan(root: HTMLElement): void {
       h('h1', {}, 'Skanuj paragon'),
       h('p', { class: 'lead' }, 'Zrób zdjęcie paragonu lub wybierz je z galerii. Tekst rozpoznawany jest na tym urządzeniu – zdjęcie nigdzie nie jest wysyłane.')),
     h('div', { class: 'scan-actions' },
-      h('label', { class: 'btn btn-primary btn-big', for: 'file-camera' }, h('span', { class: 'icon', 'aria-hidden': 'true' }, '◉'), 'Zrób zdjęcie'),
-      h('label', { class: 'btn btn-big', for: 'file-gallery' }, h('span', { class: 'icon', 'aria-hidden': 'true' }, '▤'), 'Wybierz z galerii'),
+      h('button', { class: 'btn btn-primary btn-big', type: 'button', 'data-testid': 'pick-camera', onclick: () => camera.click() },
+        icon('M4 8a2 2 0 0 1 2-2h2l1.5-2h5L16 6h2a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2zM12 16.5a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7z'), 'Zrób zdjęcie'),
+      h('button', { class: 'btn btn-big', type: 'button', 'data-testid': 'pick-gallery', onclick: () => gallery.click() },
+        icon('M4 5h16v14H4zM4 15l4-4 4 4 3-3 5 5M15.5 9.5a1.5 1.5 0 1 0 0-.01'), 'Z galerii'),
       camera, gallery),
     status,
     h('details', { class: 'card' },
@@ -135,6 +139,18 @@ export function renderScan(root: HTMLElement): void {
   );
 }
 
+function icon(d: string): SVGSVGElement {
+  const NS = 'http://www.w3.org/2000/svg';
+  const svg = document.createElementNS(NS, 'svg');
+  svg.setAttribute('viewBox', '0 0 24 24');
+  svg.setAttribute('aria-hidden', 'true');
+  svg.setAttribute('class', 'btn-icon');
+  const p = document.createElementNS(NS, 'path');
+  p.setAttribute('d', d);
+  svg.append(p);
+  return svg;
+}
+
 function emptyDraft(sourceName: string): Draft {
   return { store: '', date: today(), total: '', rows: [newRow()], rawText: '', warnings: [], ocrMs: 0, prepMs: 0,
     skewDeg: 0, cropped: false, sourceName, isSynthetic: sourceName.startsWith('synthetic_'), preview: null };
@@ -144,7 +160,7 @@ async function runPipeline(root: HTMLElement, status: HTMLElement, file: Blob, n
   const label = h('div', { class: 'status-label' }, 'Wczytywanie zdjęcia…');
   status.replaceChildren(label);
   status.hidden = false;
-  root.querySelectorAll<HTMLElement>('.scan-actions label, .chip').forEach((b) => b.classList.add('disabled'));
+  root.querySelectorAll<HTMLButtonElement>('.scan-actions button, .chip').forEach((b) => (b.disabled = true));
   try {
     const t0 = performance.now();
     const image = await loadImage(file);
@@ -171,40 +187,55 @@ function showError(root: HTMLElement, status: HTMLElement, e: unknown): void {
   console.error(e);
   status.hidden = false;
   status.replaceChildren(h('div', { class: 'alert alert-error', role: 'alert' }, `Nie udało się rozpoznać paragonu: ${(e as Error).message}`));
-  root.querySelectorAll<HTMLElement>('.disabled').forEach((b) => b.classList.remove('disabled'));
+  root.querySelectorAll<HTMLButtonElement>('.scan-actions button, .chip').forEach((b) => (b.disabled = false));
 }
 
 /** Crop/warp (if a quad is given), preprocess, OCR, parse, then show the review. */
 async function recognizeStep(root: HTMLElement, image: HTMLCanvasElement, quad: Quad | null, name: string, earlierMs: number): Promise<void> {
-  const label = h('div', { class: 'status-label' }, 'Przygotowanie obrazu…');
-  const bar = h('progress', { max: 1, value: 0, 'aria-label': 'Postęp rozpoznawania' });
-  const status = h('div', { class: 'scan-status', 'aria-live': 'polite', 'data-testid': 'ocr-status' }, label, bar);
-  fill(root,
-    h('header', { class: 'page-head' }, h('h1', {}, 'Rozpoznawanie'),
-      h('p', { class: 'lead' }, 'Tekst jest odczytywany na tym urządzeniu. Może to potrwać kilka sekund.')),
-    status);
+  let cancelled = false;
+  const screen = renderProgress(root, () => {
+    cancelled = true;
+    screen.stop();
+    cancelRecognition();
+    toast('Przerwano rozpoznawanie.');
+    renderScan(root);
+  });
   try {
+    screen.stage('prepare');
     const t1 = performance.now();
     let src = image;
     let cropped = false;
     if (quad && !isFullFrame(quad, image.width, image.height)) {
-      label.textContent = 'Prostowanie perspektywy…';
+      screen.stage('prepare', 'prostowanie perspektywy');
       const g = grayCopy(image);
       const { w, h: hh } = warpSize(quad);
       src = grayCanvas(await warpInWorker(g.gray, g.w, g.h, quad, w, hh), w, hh);
       cropped = true;
     }
+    if (cancelled) return;
     const prefs = getPrefs();
     const pre = preprocessCanvas(src, { minWidth: 1200, maxWidth: 2000, deskew: prefs.deskew, threshold: prefs.threshold });
     const prepMs = earlierMs + performance.now() - t1;
+    screen.image(pre.canvas);
+    screen.stage(isReady() ? 'read' : 'engine', isReady() ? undefined : 'pierwsze uruchomienie trwa dłużej');
     const t0 = performance.now();
     const { text } = await recognize(pre.canvas, (p) => {
-      label.textContent = `${p.label}… ${p.label.startsWith('Rozpozn') ? `${Math.round(p.progress * 100)}%` : ''}`;
-      bar.value = p.progress;
+      if (cancelled) return;
+      if (p.recognizing) {
+        screen.stage('read');
+        screen.progress(p.progress);
+      } else {
+        screen.stage('engine', p.label);
+        screen.progress(p.progress);
+      }
     });
+    if (cancelled) return;
     const ocrMs = performance.now() - t0;
+    screen.stage('parse');
     const parsed = parseReceiptText(text);
     await loadMatcher();
+    screen.stop();
+    if (cancelled) return;
     draft = {
       store: parsed.store ?? '', date: parsed.purchase_date ?? today(), total: str(parsed.total),
       rows: parsed.items.map((i) => newRow(i.raw_name, i.quantity, i.unit_price, i.total, i.discount, i.ptu, true)),
@@ -213,16 +244,20 @@ async function recognizeStep(root: HTMLElement, image: HTMLCanvasElement, quad: 
     };
     if (!draft.rows.length) draft.rows.push(newRow());
     renderReview(root, draft);
+    if (!parsed.items.length) toast('Nie znaleziono pozycji – wpisz je ręcznie albo spróbuj wyraźniejszego zdjęcia.', 'error');
   } catch (e) {
+    screen.stop();
+    if (cancelled) return;
     console.error(e);
-    status.replaceChildren(h('div', { class: 'alert alert-error', role: 'alert' }, `Nie udało się rozpoznać paragonu: ${(e as Error).message}`),
-      h('button', { class: 'btn', type: 'button', onclick: () => renderScan(root) }, 'Wróć'));
+    fill(screen.element, h('div', { class: 'alert alert-error', role: 'alert' },
+      h('b', {}, 'Nie udało się odczytać paragonu. '), (e as Error).message),
+    h('button', { class: 'btn', type: 'button', onclick: () => renderScan(root) }, 'Wróć'));
   }
 }
 
-function productSelect(row: Row, onChange: () => void): HTMLSelectElement {
+function productSelect(row: Row, no: number, onChange: () => void): HTMLSelectElement {
   const cat = currentMatcher().catalog;
-  const sel = h('select', { 'aria-label': 'Produkt w katalogu', class: 'product-select' },
+  const sel = h('select', { 'aria-label': `Produkt w katalogu, pozycja ${no}`, class: 'product-select' },
     h('option', { value: '' }, '— nieśledzony —'),
     [...cat.products].sort((a, b) => a.name.localeCompare(b.name, 'pl')).map((p) =>
       h('option', { value: p.id, selected: p.id === row.product }, p.name)));
@@ -279,7 +314,7 @@ function renderReview(root: HTMLElement, d: Draft): void {
           ? `ilość × cena = ${fmt2(q * up)}, a wartość ${fmt2(t)}` : '';
       };
       const field = (key: 'quantity' | 'unit_price' | 'total' | 'discount', label: string) => {
-        const inp = h('input', { type: 'text', inputMode: 'decimal', value: row[key], 'aria-label': label, placeholder: key === 'discount' ? '0' : '' });
+        const inp = h('input', { type: 'text', inputMode: 'decimal', value: row[key], 'aria-label': `${label}, pozycja ${i + 1}`, placeholder: key === 'discount' ? '0' : '' });
         inp.addEventListener('input', () => {
           row[key] = inp.value;
           refreshLine();
@@ -290,7 +325,7 @@ function renderReview(root: HTMLElement, d: Draft): void {
       const nameInput = h('input', { type: 'text', value: row.raw_name, class: 'name-input', 'aria-label': `Nazwa na paragonie, pozycja ${i + 1}`, placeholder: 'Nazwa na paragonie' });
       const fixedNote = row.nameFixed
         ? h('div', { class: 'name-fixed' }, `Nazwa poprawiona według Twojej wcześniejszej poprawki (OCR: „${row.ocr_name}”).`) : null;
-      const sel = productSelect(row, () => badgeSlot.replaceChildren(matchBadge(row)));
+      const sel = productSelect(row, i + 1, () => badgeSlot.replaceChildren(matchBadge(row)));
       nameInput.addEventListener('input', () => {
         row.raw_name = nameInput.value;
         if (row.nameFixed) {

@@ -25,6 +25,8 @@ function serviceWorker(): Plugin {
       const files = walk(outDir)
         .map((f) => relative(outDir, f).split(sep).join('/'))
         .filter((f) => f !== 'sw.js' && !f.endsWith('.map') && f !== 'tesseract/manifest.json')
+        // store screenshots are only fetched by the browser's install dialog
+        .filter((f) => !f.startsWith('screenshots/'))
         .sort();
       const tpl = readFileSync(new URL('./src/sw/sw-template.js', import.meta.url), 'utf8');
       const hash = createHash('sha256').update(tpl);

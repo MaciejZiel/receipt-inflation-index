@@ -15,6 +15,16 @@
   "icons": [
     { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
     { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
-    { "src": "icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+    { "src": "icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" },
+    { "src": "icons/icon-monochrome-512.png", "sizes": "512x512", "type": "image/png", "purpose": "monochrome" }
+  ],
+  "shortcuts": [
+    { "name": "Skanuj paragon", "short_name": "Skanuj", "url": "./#/skanuj", "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192" }] },
+    { "name": "Twoja inflacja", "short_name": "Inflacja", "url": "./#/inflacja", "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192" }] }
+  ],
+  "screenshots": [
+    { "src": "screenshots/scan.jpg", "sizes": "540x1099", "type": "image/jpeg", "form_factor": "narrow", "label": "Zaznaczanie paragonu przed rozpoznaniem tekstu" },
+    { "src": "screenshots/review.jpg", "sizes": "540x1099", "type": "image/jpeg", "form_factor": "narrow", "label": "Sprawdzanie i poprawianie rozpoznanych pozycji" },
+    { "src": "screenshots/inflation.jpg", "sizes": "540x1099", "type": "image/jpeg", "form_factor": "narrow", "label": "Twoja inflacja na tle oficjalnej inflacji żywności" }
   ]
 }

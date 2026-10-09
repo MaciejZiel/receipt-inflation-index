@@ -2,14 +2,19 @@
 // Runs real in-browser OCR on the 3 SYNTHETIC sample images through the gallery file input,
 // records timings and the extracted fields, saves each receipt, and returns JSON.
 async (page) => {
-  const ROOT = '/home/maciej-zieliski/PycharmProjects/receipt-inflation-index/data/samples/';
+  // skip the first-run introduction
+  await page.addInitScript(() => { if (!localStorage.getItem('rii-prefs')) localStorage.setItem('rii-prefs', JSON.stringify({ onboarded: true })); });
+  // run-code cannot read the environment: set the checkout path and the preview URL here
+  const REPO = '/path/to/receipt-inflation-index/';
+  const BASE = 'http://localhost:5185/';
+  const ROOT = REPO + 'data/samples/';
   const samples = ['synthetic_receipt_1_biedronka_clean.png', 'synthetic_receipt_2_lidl_photo.png', 'synthetic_receipt_3_zabka_noisy.png'];
   const errors = [];
   page.on('console', (m) => { if (m.type() === 'error') errors.push(m.text()); });
   page.on('pageerror', (e) => errors.push(String(e)));
   const out = [];
   for (const [k, name] of samples.entries()) {
-    await page.goto('http://localhost:5185/#/skanuj');
+    await page.goto(BASE + '#/skanuj');
     await page.waitForSelector('[data-testid=file-gallery]', { state: 'attached' });
     const t0 = Date.now();
     await page.setInputFiles('[data-testid=file-gallery]', ROOT + name);
@@ -32,10 +37,10 @@ async (page) => {
         store: fields[0], purchase_date: fields[1], total: Number(fields[2].replace(',', '.')),
         sum_check: document.querySelector('[data-testid=sum-check]').textContent, items };
     });
-    if (k === 0) await page.screenshot({ path: '/home/maciej-zieliski/PycharmProjects/receipt-inflation-index/pwa/docs/screenshots/02_review.png', fullPage: false });
+    if (k === 0) await page.screenshot({ path: REPO + 'pwa/docs/screenshots/02_review.png', fullPage: false });
     await page.click('[data-testid=save-receipt]');
     await page.waitForURL(/#\/paragony\/\d+/);
-    if (k === 0) await page.screenshot({ path: '/home/maciej-zieliski/PycharmProjects/receipt-inflation-index/pwa/docs/screenshots/03_receipt_detail.png' });
+    if (k === 0) await page.screenshot({ path: REPO + 'pwa/docs/screenshots/03_receipt_detail.png' });
     out.push({ name, wall_ms: wall, saved_url: page.url(), ...res });
   }
   return JSON.stringify({ results: out, errors });

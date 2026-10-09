@@ -4,7 +4,10 @@ import { renderInflation } from './views/inflation';
 import { renderProductDetail, renderProducts } from './views/products';
 import { renderReceiptDetail, renderReceipts } from './views/receipts';
 import { renderScan } from './views/scan';
+import { countReceipts } from './storage/db';
+import { getPrefs, setPrefs } from './ui/prefs';
 import { renderAliases } from './views/aliases';
+import { cleanupOnboarding, renderOnboarding } from './views/onboarding';
 import { renderSettings } from './views/settings';
 
 const TABS = [
@@ -28,8 +31,25 @@ window.addEventListener('online', () => (offlineBadge.hidden = true));
 window.addEventListener('offline', () => (offlineBadge.hidden = false));
 document.getElementById('app')!.replaceChildren(offlineBadge, main, nav);
 
+const TITLES: Record<string, string> = {
+  skanuj: 'Skanuj paragon', paragony: 'Paragony', produkty: 'Produkty', inflacja: 'Twoja inflacja', ustawienia: 'Ustawienia',
+};
+
+let firstRender = true;
+
 async function route(): Promise<void> {
   const [, top = 'skanuj', arg] = location.hash.replace(/^#/, '').split('/');
+  cleanupOnboarding(main);
+  let prefs = getPrefs();
+  // users who already have data skip the introduction
+  if (!prefs.onboarded && (await countReceipts().catch(() => ({ total: 0 }))).total > 0) prefs = setPrefs({ onboarded: true });
+  if (top === 'witaj' || !prefs.onboarded) {
+    nav.hidden = true;
+    document.title = 'Witaj – Paragonowa inflacja';
+    renderOnboarding(main, () => (nav.hidden = false));
+    return;
+  }
+  nav.hidden = false;
   for (const a of nav.querySelectorAll<HTMLAnchorElement>('.tab')) {
     const on = a.dataset.route === top;
     a.classList.toggle('active', on);
@@ -55,9 +75,14 @@ async function route(): Promise<void> {
     }
   } catch (e) {
     console.error(e);
-    main.replaceChildren(h('div', { class: 'alert alert-error' }, `Błąd: ${(e as Error).message}`));
+    main.replaceChildren(h('div', { class: 'alert alert-error', role: 'alert' }, `Coś poszło nie tak: ${(e as Error).message}`));
   }
+  const heading = main.querySelector('h1')?.textContent;
+  document.title = `${heading || TITLES[top] || 'Paragonowa inflacja'} – Paragonowa inflacja`;
   window.scrollTo(0, 0);
+  // move focus to the new screen for keyboard and screen reader users (not on the first load)
+  if (!firstRender) main.focus({ preventScroll: true });
+  firstRender = false;
 }
 
 window.addEventListener('hashchange', () => void route());
