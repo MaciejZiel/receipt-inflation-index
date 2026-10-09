@@ -170,20 +170,62 @@ function canvas2d(w: number, h: number): [HTMLCanvasElement, CanvasRenderingCont
   return [c, ctx];
 }
 
-/** Decode (honouring EXIF orientation), resize, grayscale, autocontrast, deskew, optional threshold. */
-export async function preprocess(file: Blob, opts: PreprocessOptions = DEFAULT_OPTIONS): Promise<PreprocessResult> {
-  const t0 = performance.now();
+/** Decode a photo (honouring EXIF orientation) into a canvas, downscaled to at most `maxSide` px. */
+export async function loadImage(file: Blob, maxSide = 3000): Promise<HTMLCanvasElement> {
   const bmp = await createImageBitmap(file, { imageOrientation: 'from-image' });
-  let scale = 1;
-  if (bmp.width < opts.minWidth) scale = opts.minWidth / bmp.width;
-  else if (bmp.width > opts.maxWidth) scale = opts.maxWidth / bmp.width;
+  const scale = Math.min(1, maxSide / Math.max(bmp.width, bmp.height));
   const w = Math.round(bmp.width * scale);
   const h = Math.round(bmp.height * scale);
+  const [c, ctx] = canvas2d(w, h);
+  ctx.imageSmoothingEnabled = true;
+  ctx.imageSmoothingQuality = 'high';
+  ctx.drawImage(bmp, 0, 0, w, h);
+  bmp.close();
+  return c;
+}
+
+/** Grayscale copy of a canvas, downscaled so its long side is at most `maxSide` (for detection). */
+export function grayCopy(src: HTMLCanvasElement, maxSide = Infinity): { gray: Uint8ClampedArray; w: number; h: number; scale: number } {
+  const scale = Math.min(1, maxSide / Math.max(src.width, src.height));
+  const w = Math.max(1, Math.round(src.width * scale));
+  const h = Math.max(1, Math.round(src.height * scale));
+  let ctx: CanvasRenderingContext2D;
+  if (scale === 1) ctx = src.getContext('2d', { willReadFrequently: true })!;
+  else {
+    [, ctx] = canvas2d(w, h);
+    ctx.imageSmoothingEnabled = true;
+    ctx.imageSmoothingQuality = 'medium';
+    ctx.drawImage(src, 0, 0, w, h);
+  }
+  return { gray: toGray(ctx.getImageData(0, 0, w, h).data), w, h, scale };
+}
+
+/** Canvas holding a grayscale buffer. */
+export function grayCanvas(gray: Uint8ClampedArray, w: number, h: number): HTMLCanvasElement {
+  const [c, ctx] = canvas2d(w, h);
+  ctx.putImageData(grayToImageData(gray, w, h), 0, 0);
+  return c;
+}
+
+/** Decode, then preprocess (see preprocessCanvas). */
+export async function preprocess(file: Blob, opts: PreprocessOptions = DEFAULT_OPTIONS): Promise<PreprocessResult> {
+  const t0 = performance.now();
+  const res = preprocessCanvas(await loadImage(file), opts);
+  return { ...res, ms: performance.now() - t0 };
+}
+
+/** Resize, grayscale, autocontrast, deskew, optional threshold. */
+export function preprocessCanvas(src: HTMLCanvasElement, opts: PreprocessOptions = DEFAULT_OPTIONS): PreprocessResult {
+  const t0 = performance.now();
+  let scale = 1;
+  if (src.width < opts.minWidth) scale = opts.minWidth / src.width;
+  else if (src.width > opts.maxWidth) scale = opts.maxWidth / src.width;
+  const w = Math.round(src.width * scale);
+  const h = Math.round(src.height * scale);
   const [c1, ctx1] = canvas2d(w, h);
   ctx1.imageSmoothingEnabled = true;
   ctx1.imageSmoothingQuality = 'high';
-  ctx1.drawImage(bmp, 0, 0, w, h);
-  bmp.close();
+  ctx1.drawImage(src, 0, 0, w, h);
   let gray = autocontrast(toGray(ctx1.getImageData(0, 0, w, h).data), 1);
   ctx1.putImageData(grayToImageData(gray, w, h), 0, 0);
 
