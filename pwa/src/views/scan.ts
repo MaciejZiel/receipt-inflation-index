@@ -10,6 +10,7 @@ import { grayCanvas, grayCopy, loadImage, preprocessCanvas } from '../ocr/prepro
 import { detectInWorker, warpInWorker } from '../ocr/vision';
 import { addReceipt, applyLearning } from '../storage/db';
 import { currentMatcher, invalidateMatcher, loadMatcher } from '../storage/learning';
+import { requestPersistence } from '../storage/persist';
 import { confirmButton, fmt2, fmtMoney, h, toast, fill } from '../ui/dom';
 import { getPrefs, setPrefs } from '../ui/prefs';
 import { renderCrop } from './crop';
@@ -356,6 +357,8 @@ function renderReview(root: HTMLElement, d: Draft): void {
       created_at: new Date().toISOString(), raw_text: d.rawText, ocr_ms: Math.round(d.ocrMs), items,
     });
     draft = null;
+    // the user now has data worth keeping: ask the browser not to evict it (no prompt in Chrome)
+    if (!d.isSynthetic) void requestPersistence();
     let learned = 0;
     if (getPrefs().learn) {
       const plan = learnFromCorrections(d.rows, matcher);
