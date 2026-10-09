@@ -5,9 +5,11 @@ export interface Prefs {
   includeSynthetic: boolean;
   deskew: boolean;
   threshold: boolean;
+  /** find the receipt in the photo, correct perspective, let the user adjust corners */
+  autoCrop: boolean;
 }
 
-const DEFAULTS: Prefs = { includeSynthetic: true, deskew: true, threshold: false };
+const DEFAULTS: Prefs = { includeSynthetic: true, deskew: true, threshold: false, autoCrop: true };
 
 export function getPrefs(): Prefs {
   try {

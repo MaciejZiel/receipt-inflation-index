@@ -13,6 +13,9 @@ async (page) => {
     await page.waitForSelector('[data-testid=file-gallery]', { state: 'attached' });
     const t0 = Date.now();
     await page.setInputFiles('[data-testid=file-gallery]', ROOT + name);
+    // corner-adjust step (receipt detection on): accept the detected corners
+    await page.waitForSelector('[data-testid=crop-confirm], [data-testid=ocr-meta]', { timeout: 60000 });
+    if (await page.$('[data-testid=crop-confirm]')) await page.$eval('[data-testid=crop-confirm]', (b) => b.click());
     await page.waitForSelector('[data-testid=ocr-meta]', { timeout: 180000 });
     const wall = Date.now() - t0;
     const res = await page.evaluate(() => {

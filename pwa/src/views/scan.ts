@@ -6,10 +6,13 @@ import type { Match } from '../core/normalize';
 import { parseReceiptText, STORES } from '../core/parser';
 import { pyRound, pySum } from '../core/pyround';
 import { recognize, warmUp } from '../ocr/ocr';
-import { preprocess } from '../ocr/preprocess';
+import { isFullFrame, scaleQuad, warpSize, type Quad } from '../ocr/geometry';
+import { grayCanvas, grayCopy, loadImage, preprocessCanvas } from '../ocr/preprocess';
+import { detectInWorker, warpInWorker } from '../ocr/vision';
 import { addReceipt } from '../storage/db';
 import { confirmButton, fmt2, fmtMoney, h, toast, fill } from '../ui/dom';
 import { getPrefs, setPrefs } from '../ui/prefs';
+import { renderCrop } from './crop';
 
 interface Row {
   raw_name: string;
@@ -34,6 +37,8 @@ interface Draft {
   ocrMs: number;
   prepMs: number;
   skewDeg: number;
+  /** the receipt was cropped and perspective-corrected before OCR */
+  cropped: boolean;
   sourceName: string;
   isSynthetic: boolean;
   preview: HTMLCanvasElement | null;
@@ -84,7 +89,7 @@ export function renderScan(root: HTMLElement): void {
     });
   }
 
-  const opt = (key: 'deskew' | 'threshold', label: string, hint: string) => {
+  const opt = (key: 'deskew' | 'threshold' | 'autoCrop', label: string, hint: string) => {
     const cb = h('input', { type: 'checkbox', checked: prefs[key] });
     cb.addEventListener('change', () => setPrefs({ [key]: cb.checked }));
     return h('label', { class: 'check' }, cb, h('span', {}, label, h('small', {}, hint)));
@@ -101,6 +106,7 @@ export function renderScan(root: HTMLElement): void {
     status,
     h('details', { class: 'card' },
       h('summary', {}, 'Ustawienia obróbki zdjęcia'),
+      opt('autoCrop', 'Wykrywanie i kadrowanie paragonu', 'Znajduje paragon na zdjęciu, prostuje perspektywę i pozwala poprawić narożniki przed rozpoznaniem.'),
       opt('deskew', 'Prostowanie (deskew)', 'Wykrywa i koryguje lekkie przechylenie tekstu.'),
       opt('threshold', 'Próg adaptacyjny', 'Pomaga przy cieniach i nierównym świetle; na wyraźnych zdjęciach może pogorszyć wynik.')),
     h('section', { class: 'card' },
@@ -122,18 +128,66 @@ export function renderScan(root: HTMLElement): void {
 
 function emptyDraft(sourceName: string): Draft {
   return { store: '', date: today(), total: '', rows: [newRow()], rawText: '', warnings: [], ocrMs: 0, prepMs: 0,
-    skewDeg: 0, sourceName, isSynthetic: sourceName.startsWith('synthetic_'), preview: null };
+    skewDeg: 0, cropped: false, sourceName, isSynthetic: sourceName.startsWith('synthetic_'), preview: null };
 }
 
 async function runPipeline(root: HTMLElement, status: HTMLElement, file: Blob, name: string): Promise<void> {
-  const label = h('div', { class: 'status-label' }, 'Przygotowanie obrazu…');
-  const bar = h('progress', { max: 1, value: 0, 'aria-label': 'Postęp rozpoznawania' });
-  status.replaceChildren(label, bar);
+  const label = h('div', { class: 'status-label' }, 'Wczytywanie zdjęcia…');
+  status.replaceChildren(label);
   status.hidden = false;
   root.querySelectorAll<HTMLElement>('.scan-actions label, .chip').forEach((b) => b.classList.add('disabled'));
   try {
+    const t0 = performance.now();
+    const image = await loadImage(file);
+    if (!getPrefs().autoCrop) {
+      await recognizeStep(root, image, null, name, performance.now() - t0);
+      return;
+    }
+    label.textContent = 'Szukanie paragonu na zdjęciu…';
+    const small = grayCopy(image, 480);
+    const det = await detectInWorker(small.gray, small.w, small.h);
+    const detection = { ...det, quad: scaleQuad(det.quad, image.width / small.w, image.height / small.h) };
+    const detectMs = performance.now() - t0;
+    renderCrop(root, {
+      image, detection,
+      onCancel: () => renderScan(root),
+      onConfirm: (quad) => void recognizeStep(root, image, quad, name, detectMs),
+    });
+  } catch (e) {
+    showError(root, status, e);
+  }
+}
+
+function showError(root: HTMLElement, status: HTMLElement, e: unknown): void {
+  console.error(e);
+  status.hidden = false;
+  status.replaceChildren(h('div', { class: 'alert alert-error', role: 'alert' }, `Nie udało się rozpoznać paragonu: ${(e as Error).message}`));
+  root.querySelectorAll<HTMLElement>('.disabled').forEach((b) => b.classList.remove('disabled'));
+}
+
+/** Crop/warp (if a quad is given), preprocess, OCR, parse, then show the review. */
+async function recognizeStep(root: HTMLElement, image: HTMLCanvasElement, quad: Quad | null, name: string, earlierMs: number): Promise<void> {
+  const label = h('div', { class: 'status-label' }, 'Przygotowanie obrazu…');
+  const bar = h('progress', { max: 1, value: 0, 'aria-label': 'Postęp rozpoznawania' });
+  const status = h('div', { class: 'scan-status', 'aria-live': 'polite', 'data-testid': 'ocr-status' }, label, bar);
+  fill(root,
+    h('header', { class: 'page-head' }, h('h1', {}, 'Rozpoznawanie'),
+      h('p', { class: 'lead' }, 'Tekst jest odczytywany na tym urządzeniu. Może to potrwać kilka sekund.')),
+    status);
+  try {
+    const t1 = performance.now();
+    let src = image;
+    let cropped = false;
+    if (quad && !isFullFrame(quad, image.width, image.height)) {
+      label.textContent = 'Prostowanie perspektywy…';
+      const g = grayCopy(image);
+      const { w, h: hh } = warpSize(quad);
+      src = grayCanvas(await warpInWorker(g.gray, g.w, g.h, quad, w, hh), w, hh);
+      cropped = true;
+    }
     const prefs = getPrefs();
-    const pre = await preprocess(file, { minWidth: 1200, maxWidth: 2000, deskew: prefs.deskew, threshold: prefs.threshold });
+    const pre = preprocessCanvas(src, { minWidth: 1200, maxWidth: 2000, deskew: prefs.deskew, threshold: prefs.threshold });
+    const prepMs = earlierMs + performance.now() - t1;
     const t0 = performance.now();
     const { text } = await recognize(pre.canvas, (p) => {
       label.textContent = `${p.label}… ${p.label.startsWith('Rozpozn') ? `${Math.round(p.progress * 100)}%` : ''}`;
@@ -144,15 +198,15 @@ async function runPipeline(root: HTMLElement, status: HTMLElement, file: Blob, n
     draft = {
       store: parsed.store ?? '', date: parsed.purchase_date ?? today(), total: str(parsed.total),
       rows: parsed.items.map((i) => newRow(i.raw_name, i.quantity, i.unit_price, i.total, i.discount, i.ptu)),
-      rawText: text, warnings: parsed.warnings, ocrMs, prepMs: pre.ms, skewDeg: pre.skewDeg, sourceName: name,
+      rawText: text, warnings: parsed.warnings, ocrMs, prepMs, skewDeg: pre.skewDeg, cropped, sourceName: name,
       isSynthetic: name.startsWith('synthetic_'), preview: pre.canvas,
     };
     if (!draft.rows.length) draft.rows.push(newRow());
     renderReview(root, draft);
   } catch (e) {
     console.error(e);
-    status.replaceChildren(h('div', { class: 'alert alert-error' }, `Nie udało się rozpoznać paragonu: ${(e as Error).message}`));
-    root.querySelectorAll<HTMLElement>('.disabled').forEach((b) => b.classList.remove('disabled'));
+    status.replaceChildren(h('div', { class: 'alert alert-error', role: 'alert' }, `Nie udało się rozpoznać paragonu: ${(e as Error).message}`),
+      h('button', { class: 'btn', type: 'button', onclick: () => renderScan(root) }, 'Wróć'));
   }
 }
 
@@ -297,8 +351,9 @@ function renderReview(root: HTMLElement, d: Draft): void {
       h('h1', {}, 'Sprawdź i popraw'),
       h('p', { class: 'lead' }, 'Popraw nazwy, ilości i ceny, przypisz produkty. Nic nie jest zapisywane, dopóki nie naciśniesz „Zapisz paragon”.')),
     d.isSynthetic ? h('div', { class: 'alert alert-synth' }, 'SYNTETYCZNY paragon przykładowy – zostanie oznaczony jako dane demonstracyjne.') : null,
-    d.rawText ? h('p', { class: 'meta', 'data-testid': 'ocr-meta', 'data-ocr-ms': Math.round(d.ocrMs), 'data-prep-ms': Math.round(d.prepMs) },
+    d.rawText ? h('p', { class: 'meta', 'data-testid': 'ocr-meta', 'data-ocr-ms': Math.round(d.ocrMs), 'data-prep-ms': Math.round(d.prepMs), 'data-cropped': String(d.cropped) },
       `Rozpoznano ${d.rows.filter((r) => r.raw_name).length} poz. · OCR ${(d.ocrMs / 1000).toFixed(1)} s · obróbka ${(d.prepMs / 1000).toFixed(1)} s`,
+      d.cropped ? ' · wykadrowano i skorygowano perspektywę' : '',
       Math.abs(d.skewDeg) >= 0.3 ? ` · wyprostowano o ${d.skewDeg.toFixed(1)}°` : '') : null,
     h('section', { class: 'card form-grid' },
       h('label', { class: 'field' }, h('span', {}, 'Sklep'), storeInput),

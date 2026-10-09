@@ -6,3 +6,4 @@ src/generated/
 public/tesseract/
 .playwright-cli/
 public/samples/
+eval/

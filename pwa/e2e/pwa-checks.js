@@ -96,6 +96,9 @@ async (page) => {
   await page.waitForSelector('[data-testid=file-gallery]', { state: 'attached' });
   const t0 = Date.now();
   await page.setInputFiles('[data-testid=file-gallery]', SAMPLE);
+  // corner-adjust step (receipt detection on): accept the detected corners
+  await page.waitForSelector('[data-testid=crop-confirm], [data-testid=ocr-meta]', { timeout: 60000 });
+  if (await page.$('[data-testid=crop-confirm]')) await page.$eval('[data-testid=crop-confirm]', (b) => b.click());
   await page.waitForSelector('[data-testid=ocr-meta]', { timeout: 180000 });
   report.offlineOcr = { ms: Date.now() - t0, items: await page.$$eval('[data-testid=item-row]', (l) => l.length),
     check: await page.textContent('[data-testid=sum-check]') };
