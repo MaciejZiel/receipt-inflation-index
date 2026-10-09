@@ -101,7 +101,7 @@ with TLS. Notes:
 | **Paragony** | List (newest first, synthetic ones badged), detail with mapped products and price per kg/l/szt, delete (two-tap confirm). |
 | **Produkty** | Spend and first-to-last month unit price change per product. The detail view shows a price-history chart (dots per store plus the pooled monthly average) and how raw names were mapped. |
 | **Inflacja** | Tiles (personal change, HICP food change over the same window, gap in pp, months/products), personal index vs HICP CP011 rebased to your first month (hover/tap tooltip, table view with coverage), spending shares by COICOP group (the index weights), and per-group indices vs the matching HICP subgroup. Cites Eurostat. |
-| **Ustawienia** | Privacy statement and offline status, JSON export/import (append or replace), clearly labelled synthetic demo data (load / remove / include-in-analysis toggle), delete everything, about and method. |
+| **Ustawienia** | Privacy statement and offline status, learned corrections (*Nauczone poprawki*: list, delete one or all, turn learning off), JSON export/import (append or replace), clearly labelled synthetic demo data (load / remove / include-in-analysis toggle), delete everything, about and method. |
 
 ## Architecture
 
@@ -126,7 +126,8 @@ service worker (src/sw/sw-template.js → dist/sw.js): precache everything, cach
 | `src/core/inflation.ts` | Port of `index.py`: monthly prices per (product, store), expenditure weights, chain-linked index with 2-month carry-forward, per-group indices, rebase, summary |
 | `src/core/products.ts`, `demo.ts` | Products page aggregation; loading the bundled synthetic demo receipts |
 | `src/ocr/` | Receipt detection (`detect.ts`), homography and perspective warp (`geometry.ts`), both run in `vision.worker.ts`; canvas preprocessing (pure functions, unit-tested) and the tesseract.js wrapper |
-| `src/storage/db.ts` | IndexedDB access, JSON backup format and validation |
+| `src/core/learned.ts` | Learning from corrections: product and name aliases, matcher that applies them before the catalog, what to learn when a receipt is saved |
+| `src/storage/db.ts` | IndexedDB access (stores `receipts` and `aliases`, schema version 2), JSON backup format and validation |
 | `src/ui/`, `src/views/` | DOM helpers, hand-rolled SVG charts, the five screens |
 | `src/data/demo-receipts.json` | 122 SYNTHETIC receipts produced by the Python generator (`generate(months=12, seed=7)`) |
 | `scripts/` | `setup-ocr-assets.mjs`, `generate-data.mjs`, `make_parity_fixtures.py`, `score_browser_ocr.py`, `make_icons.py` |
@@ -170,6 +171,26 @@ Intentional differences:
    The stored fields are the same.
 6. **Demo data** is not regenerated in JavaScript: the bundled JSON is produced by the Python
    generator, which avoids porting Python's Mersenne Twister.
+
+## Learning from corrections
+
+When a receipt is saved, the review screen compares what the user ended up with to what was
+recognised automatically (`src/core/learned.ts`) and stores aliases in IndexedDB (`aliases`):
+
+- **Product remap**: the user picked another product, or *nieśledzony*, for a line. The alias key is
+  the normalized name (`cleanName`: no sizes, case or accents), so `KREM ORZECHOWY 350G` learned once
+  also maps `Krem orzechowy 400g`. Learned aliases are checked before the catalog rules and show as
+  *zapamiętane* in the review and as match method `learned` in stored items. Choosing the catalog's
+  own product again deletes the alias.
+- **Name fix**: the user corrected the name OCR read. The exact OCR text (case and spaces
+  normalized) → the corrected name. The next time OCR reads the same text, the row starts with the
+  corrected name and a note says so.
+
+Each alias records when it was learned and how often it was used. *Ustawienia → Nauczone poprawki*
+lists them and deletes one or all; learning can be switched off there. Deleting an alias does not
+change saved receipts. Aliases are included in the JSON backup and restored by import; *Usuń
+wszystkie dane* clears them too. Tests: `tests/learned.test.ts` (pure logic, IndexedDB round trip,
+backup, and the upgrade of a version 1 database without losing receipts).
 
 ## Receipt detection and perspective correction
 
@@ -286,7 +307,6 @@ other origin**.
    detection step.
 2. Precache only the WASM core the device needs (detect SIMD in the service worker), which cuts
    about 8 MB.
-3. Learn from corrections: turn manual product mappings into user aliases stored in IndexedDB.
-4. Request persistent storage and remind the user to back up.
-5. Optional CPI refresh: a "check for new Eurostat data" button that runs only on explicit
+3. Request persistent storage and remind the user to back up.
+4. Optional CPI refresh: a "check for new Eurostat data" button that runs only on explicit
    request, with the privacy note updated.

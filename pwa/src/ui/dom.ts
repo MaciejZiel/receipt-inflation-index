@@ -33,11 +33,20 @@ export const fmtPct = (x: number | null | undefined) =>
   (x === null || x === undefined || Number.isNaN(x) ? '–' : `${x > 0 ? '+' : x < 0 ? '−' : ''}${nf1.format(Math.abs(x))}%`);
 export const fmtPp = (x: number) => `${x > 0 ? '+' : x < 0 ? '−' : ''}${nf1.format(Math.abs(x))} pp`;
 
+/** Polish plural form: plural(1, 'paragon', 'paragony', 'paragonów') etc. */
+export function plural(n: number, one: string, few: string, many: string): string {
+  if (n === 1) return one;
+  const d = n % 10;
+  const dd = n % 100;
+  return d >= 2 && d <= 4 && (dd < 12 || dd > 14) ? few : many;
+}
+
 const MONTHS = ['sty', 'lut', 'mar', 'kwi', 'maj', 'cze', 'lip', 'sie', 'wrz', 'paź', 'lis', 'gru'];
 export const fmtMonth = (m: string) => `${MONTHS[Number(m.slice(5, 7)) - 1]} ${m.slice(0, 4)}`;
 export const fmtDate = (d: string) => `${d.slice(8, 10)}.${d.slice(5, 7)}.${d.slice(0, 4)}`;
 
 export function toast(msg: string, kind: 'ok' | 'error' = 'ok'): void {
+  document.querySelectorAll('.toast').forEach((old) => old.remove()); // one message at a time
   const t = h('div', { class: `toast toast-${kind}`, role: 'status' }, msg);
   document.body.append(t);
   setTimeout(() => t.classList.add('show'), 10);

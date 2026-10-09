@@ -5,6 +5,7 @@
  */
 import type { EnrichedItem } from '../core/enrich';
 import type { IndexItem } from '../core/inflation';
+import type { LearnedAlias, LearningPlan } from '../core/learned';
 
 export interface StoredReceipt {
   id?: number;
@@ -26,10 +27,14 @@ export interface Backup {
   version: 1;
   exported_at: string;
   receipts: StoredReceipt[];
+  /** learned corrections (optional: older backups have none) */
+  aliases?: LearnedAlias[];
 }
 
 const DB_NAME = 'receipt-inflation-index';
 const STORE = 'receipts';
+const ALIASES = 'aliases';
+const DB_VERSION = 2;
 
 let dbPromise: Promise<IDBDatabase> | null = null;
 
@@ -50,28 +55,42 @@ function txDone(tx: IDBTransaction): Promise<void> {
 
 export function openDb(factory: IDBFactory = indexedDB): Promise<IDBDatabase> {
   dbPromise ??= new Promise((resolve, reject) => {
-    const req = factory.open(DB_NAME, 1);
-    req.onupgradeneeded = () => {
+    const req = factory.open(DB_NAME, DB_VERSION);
+    req.onupgradeneeded = (e) => {
       const db = req.result;
-      const s = db.createObjectStore(STORE, { keyPath: 'id', autoIncrement: true });
-      s.createIndex('purchase_date', 'purchase_date');
-      s.createIndex('is_synthetic', 'is_synthetic');
+      if (e.oldVersion < 1) {
+        const s = db.createObjectStore(STORE, { keyPath: 'id', autoIncrement: true });
+        s.createIndex('purchase_date', 'purchase_date');
+        s.createIndex('is_synthetic', 'is_synthetic');
+      }
+      // v2: learned corrections (receipts are kept)
+      if (e.oldVersion < 2) db.createObjectStore(ALIASES, { keyPath: 'key' });
     };
-    req.onsuccess = () => resolve(req.result);
+    req.onsuccess = () => {
+      const db = req.result;
+      // another tab (a newer app version) wants to upgrade the schema: let it
+      db.onversionchange = () => {
+        db.close();
+        dbPromise = null;
+      };
+      resolve(db);
+    };
     req.onerror = () => reject(req.error);
   });
   return dbPromise;
 }
 
-/** For tests: forget the cached connection. */
-export function resetDbConnection(): void {
+/** For tests: close and forget the cached connection. */
+export async function resetDbConnection(): Promise<void> {
+  const p = dbPromise;
   dbPromise = null;
+  if (p) (await p.catch(() => null))?.close();
 }
 
-async function store(mode: IDBTransactionMode) {
+async function store(mode: IDBTransactionMode, name = STORE) {
   const db = await openDb();
-  const tx = db.transaction(STORE, mode);
-  return { tx, s: tx.objectStore(STORE) };
+  const tx = db.transaction(name, mode);
+  return { tx, s: tx.objectStore(name) };
 }
 
 export async function addReceipt(r: Omit<StoredReceipt, 'id'>): Promise<number> {
@@ -118,9 +137,51 @@ export async function deleteSynthetic(): Promise<number> {
   return ids.length;
 }
 
+/** Delete all receipts and learned corrections. */
 export async function clearAll(): Promise<void> {
-  const { tx, s } = await store('readwrite');
+  const db = await openDb();
+  const tx = db.transaction([STORE, ALIASES], 'readwrite');
+  tx.objectStore(STORE).clear();
+  tx.objectStore(ALIASES).clear();
+  await txDone(tx);
+}
+
+export async function listAliases(): Promise<LearnedAlias[]> {
+  const { s } = await store('readonly', ALIASES);
+  const all = (await reqP(s.getAll())) as LearnedAlias[];
+  return all.sort((a, b) => b.updated_at.localeCompare(a.updated_at) || a.key.localeCompare(b.key));
+}
+
+export async function putAliases(aliases: readonly LearnedAlias[]): Promise<void> {
+  const { tx, s } = await store('readwrite', ALIASES);
+  for (const a of aliases) s.put(a);
+  await txDone(tx);
+}
+
+export async function deleteAlias(key: string): Promise<void> {
+  const { tx, s } = await store('readwrite', ALIASES);
+  s.delete(key);
+  await txDone(tx);
+}
+
+export async function clearAliases(): Promise<void> {
+  const { tx, s } = await store('readwrite', ALIASES);
   s.clear();
+  await txDone(tx);
+}
+
+/** Apply a learning plan atomically (upserts, deletes, use counters). */
+export async function applyLearning(plan: LearningPlan): Promise<void> {
+  if (!plan.upserts.length && !plan.deletes.length && !plan.used.length) return;
+  const { tx, s } = await store('readwrite', ALIASES);
+  for (const a of plan.upserts) s.put(a);
+  for (const k of plan.deletes) s.delete(k);
+  for (const k of plan.used) {
+    const r = s.get(k);
+    r.onsuccess = () => {
+      if (r.result) s.put({ ...r.result, uses: (r.result.uses ?? 0) + 1 });
+    };
+  }
   await txDone(tx);
 }
 
@@ -131,7 +192,8 @@ export async function countReceipts(): Promise<{ total: number; synthetic: numbe
 
 export async function exportBackup(): Promise<Backup> {
   const receipts = await listReceipts(true);
-  return { format: 'receipt-inflation-index-backup', version: 1, exported_at: new Date().toISOString(), receipts };
+  return { format: 'receipt-inflation-index-backup', version: 1, exported_at: new Date().toISOString(), receipts,
+    aliases: await listAliases() };
 }
 
 export function validateBackup(data: unknown): Backup {
@@ -139,6 +201,7 @@ export function validateBackup(data: unknown): Backup {
   if (!b || b.format !== 'receipt-inflation-index-backup' || !Array.isArray(b.receipts)) {
     throw new Error('To nie jest kopia zapasowa tej aplikacji.');
   }
+  if (b.aliases !== undefined && !Array.isArray(b.aliases)) throw new Error('Uszkodzona kopia: nieprawidłowa lista nauczonych poprawek.');
   for (const r of b.receipts) {
     if (typeof r.purchase_date !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(r.purchase_date) || !Array.isArray(r.items)) {
       throw new Error('Uszkodzona kopia: paragon bez poprawnej daty lub pozycji.');
@@ -151,6 +214,7 @@ export function validateBackup(data: unknown): Backup {
 export async function importBackup(data: unknown, replace: boolean): Promise<number> {
   const b = validateBackup(data);
   if (replace) await clearAll();
+  if (b.aliases?.length) await putAliases(b.aliases);
   return addReceipts(b.receipts.map(({ id: _id, ...r }) => r));
 }
 
