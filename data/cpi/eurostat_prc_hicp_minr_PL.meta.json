@@ -1,0 +1,8 @@
+{
+  "source": "Eurostat HICP, dataset prc_hicp_minr (ECOICOP ver.2), Poland, COICOP CP011 'Food' \u2013 compiled by GUS, published by Eurostat",
+  "dataset": "prc_hicp_minr",
+  "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/prc_hicp_minr?geo=PL&sinceTimePeriod=2018-01&format=JSON&lang=EN&coicop18=CP01&coicop18=CP011&coicop18=CP0111&coicop18=CP0112&coicop18=CP0113&coicop18=CP0114&coicop18=CP0115&coicop18=CP0116&coicop18=CP0117&coicop18=CP0118&coicop18=CP0119&coicop18=CP0121&coicop18=CP0122&coicop18=CP0123&coicop18=CP0125&unit=I25&unit=RCH_A&unit=RCH_M",
+  "eurostat_updated": "2026-10-02T11:00:00+0200",
+  "fetched_at": "2026-10-09T20:23:13+00:00",
+  "rows": 4680
+}
