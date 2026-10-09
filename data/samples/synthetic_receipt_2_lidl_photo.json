@@ -1,0 +1,71 @@
+{
+  "synthetic": true,
+  "store": "Lidl",
+  "purchase_date": "2026-05-22",
+  "total": 70.47,
+  "items": [
+    {
+      "raw_name": "Makaron penne 500g",
+      "quantity": 1,
+      "unit_price": 4.49,
+      "total": 4.49,
+      "discount": 0.0,
+      "ptu": "C",
+      "product_id": "makaron"
+    },
+    {
+      "raw_name": "Ziemniaki mlode luz",
+      "quantity": 0.434,
+      "unit_price": 2.89,
+      "total": 1.25,
+      "discount": 0.0,
+      "ptu": "C",
+      "product_id": "ziemniaki"
+    },
+    {
+      "raw_name": "Filet z piersi kurczaka",
+      "quantity": 1.098,
+      "unit_price": 23.49,
+      "total": 25.79,
+      "discount": 0.0,
+      "ptu": "C",
+      "product_id": "kurczak_filet"
+    },
+    {
+      "raw_name": "Cukier krysztal 1kg",
+      "quantity": 2,
+      "unit_price": 3.69,
+      "total": 7.38,
+      "discount": 0.0,
+      "ptu": "C",
+      "product_id": "cukier"
+    },
+    {
+      "raw_name": "Jablka Gala luz",
+      "quantity": 0.878,
+      "unit_price": 4.99,
+      "total": 4.38,
+      "discount": 0.0,
+      "ptu": "C",
+      "product_id": "jablka"
+    },
+    {
+      "raw_name": "Ser edamski plast.150g",
+      "quantity": 1,
+      "unit_price": 6.19,
+      "total": 6.19,
+      "discount": 0.0,
+      "ptu": "C",
+      "product_id": "ser_zolty"
+    },
+    {
+      "raw_name": "Kawa mielona Bellarom 250g",
+      "quantity": 1,
+      "unit_price": 21.49,
+      "total": 21.49,
+      "discount": 0.5,
+      "ptu": "C",
+      "product_id": "kawa"
+    }
+  ]
+}

@@ -1,0 +1,71 @@
+{
+  "synthetic": true,
+  "store": "Żabka",
+  "purchase_date": "2026-07-03",
+  "total": 109.91,
+  "items": [
+    {
+      "raw_name": "TWAROG 250G",
+      "quantity": 1,
+      "unit_price": 6.09,
+      "total": 6.09,
+      "discount": 0.0,
+      "ptu": "C",
+      "product_id": "twarog"
+    },
+    {
+      "raw_name": "BANANY",
+      "quantity": 0.901,
+      "unit_price": 8.79,
+      "total": 7.92,
+      "discount": 0.0,
+      "ptu": "C",
+      "product_id": "banany"
+    },
+    {
+      "raw_name": "BUŁKA PSZENNA",
+      "quantity": 4,
+      "unit_price": 0.89,
+      "total": 3.56,
+      "discount": 0.0,
+      "ptu": "C",
+      "product_id": "bulka"
+    },
+    {
+      "raw_name": "SZYNKA PLASTRY 100G",
+      "quantity": 2,
+      "unit_price": 7.99,
+      "total": 15.98,
+      "discount": 0.0,
+      "ptu": "C",
+      "product_id": "szynka"
+    },
+    {
+      "raw_name": "JACOBS KRONUNG 250G",
+      "quantity": 2,
+      "unit_price": 27.79,
+      "total": 55.58,
+      "discount": 0.0,
+      "ptu": "C",
+      "product_id": "kawa"
+    },
+    {
+      "raw_name": "JAJKA WOLNY WYBIEG 6SZT",
+      "quantity": 1,
+      "unit_price": 14.49,
+      "total": 14.49,
+      "discount": 0.0,
+      "ptu": "C",
+      "product_id": "jaja"
+    },
+    {
+      "raw_name": "CHLEB PSZENNY 500G",
+      "quantity": 1,
+      "unit_price": 6.29,
+      "total": 6.29,
+      "discount": 0.0,
+      "ptu": "C",
+      "product_id": "chleb"
+    }
+  ]
+}

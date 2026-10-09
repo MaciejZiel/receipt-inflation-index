@@ -1,0 +1,98 @@
+{
+  "synthetic": true,
+  "store": "Biedronka",
+  "purchase_date": "2026-03-14",
+  "total": 53.84,
+  "items": [
+    {
+      "raw_name": "JOG.NATURALNY 400G",
+      "quantity": 1,
+      "unit_price": 3.09,
+      "total": 3.09,
+      "discount": 0.0,
+      "ptu": "C",
+      "product_id": "jogurt_naturalny"
+    },
+    {
+      "raw_name": "CUKIER BIAŁY 1KG",
+      "quantity": 1,
+      "unit_price": 3.89,
+      "total": 3.89,
+      "discount": 0.0,
+      "ptu": "C",
+      "product_id": "cukier"
+    },
+    {
+      "raw_name": "RYŻ BIAŁY 1KG",
+      "quantity": 1,
+      "unit_price": 6.09,
+      "total": 6.09,
+      "discount": 0.0,
+      "ptu": "C",
+      "product_id": "ryz"
+    },
+    {
+      "raw_name": "CHLEB ŻYTNI 500G",
+      "quantity": 1,
+      "unit_price": 5.29,
+      "total": 5.29,
+      "discount": 0.0,
+      "ptu": "C",
+      "product_id": "chleb"
+    },
+    {
+      "raw_name": "JABŁKA LUZ",
+      "quantity": 1.572,
+      "unit_price": 4.89,
+      "total": 7.69,
+      "discount": 0.0,
+      "ptu": "C",
+      "product_id": "jablka"
+    },
+    {
+      "raw_name": "MAKARON SPAGHETTI 500G",
+      "quantity": 2,
+      "unit_price": 4.49,
+      "total": 8.98,
+      "discount": 0.0,
+      "ptu": "C",
+      "product_id": "makaron"
+    },
+    {
+      "raw_name": "BUŁKA KAJZERKA",
+      "quantity": 3,
+      "unit_price": 0.79,
+      "total": 2.37,
+      "discount": 0.0,
+      "ptu": "C",
+      "product_id": "bulka"
+    },
+    {
+      "raw_name": "POMIDORY MALINOWE LUZ",
+      "quantity": 0.522,
+      "unit_price": 12.39,
+      "total": 6.47,
+      "discount": 0.0,
+      "ptu": "C",
+      "product_id": "pomidory"
+    },
+    {
+      "raw_name": "WODA NIEGAZOWANA 1,5L",
+      "quantity": 2,
+      "unit_price": 2.29,
+      "total": 4.58,
+      "discount": 0.0,
+      "ptu": "C",
+      "product_id": "woda"
+    },
+    {
+      "raw_name": "CZEKOLADA MLECZNA 100G",
+      "quantity": 1,
+      "unit_price": 5.89,
+      "total": 5.89,
+      "discount": 0.5,
+      "ptu": "C",
+      "product_id": "czekolada"
+    }
+  ]
+}
