@@ -1,10 +1,14 @@
 /** Ustawienia: backup export/import, demo data, clear data, privacy, about/method. */
 import { defaultCatalog } from '../core/catalog';
 import { demoReceipts } from '../core/demo';
-import { addReceipts, clearAll, countReceipts, listAliases, deleteSynthetic, exportBackup, importBackup } from '../storage/db';
+import { BackupError, MAX_BACKUP_BYTES, parseBackupText, splitDuplicates, validateBackup } from '../storage/backup';
+import { getBackupState } from '../storage/backup-state';
+import { addReceipts, clearAll, countReceipts, deleteSynthetic, importBackup, listAliases, listReceipts } from '../storage/db';
+import { persistState, requestPersistence, type PersistState } from '../storage/persist';
 import { invalidateMatcher } from '../storage/learning';
 import { confirmButton, h, plural, toast, fill } from '../ui/dom';
 import { getPrefs, setPrefs } from '../ui/prefs';
+import { backupBanner, canShareFiles, exportCsv, exportJson, shareJson } from './backup-actions';
 import { methodText, sourceNote } from './inflation';
 
 
@@ -17,21 +21,26 @@ export async function renderSettings(root: HTMLElement): Promise<void> {
   const synthToggle = h('input', { type: 'checkbox', checked: prefs.includeSynthetic });
   synthToggle.addEventListener('change', () => setPrefs({ includeSynthetic: synthToggle.checked }));
 
-  const importInput = h('input', { type: 'file', accept: 'application/json,.json', class: 'visually-hidden', id: 'import-file' });
-  const replaceCb = h('input', { type: 'checkbox' });
+  const importInput = h('input', { type: 'file', accept: 'application/json,.json', class: 'visually-hidden', id: 'import-file', 'data-testid': 'import-file' });
+  const importSlot = h('div', { 'aria-live': 'polite' });
   importInput.addEventListener('change', async () => {
     const f = importInput.files?.[0];
     importInput.value = '';
     if (!f) return;
     try {
-      const n = await importBackup(JSON.parse(await f.text()), replaceCb.checked);
-      invalidateMatcher();
-      toast(`Zaimportowano ${n} paragonów.`);
-      rerender();
+      if (f.size > MAX_BACKUP_BYTES) throw new BackupError('Plik jest za duży jak na kopię zapasową tej aplikacji.');
+      const data = parseBackupText(await f.text());
+      fill(importSlot, importPreview(data, f.name, () => importSlot.replaceChildren(), rerender, await listReceipts(true)));
     } catch (e) {
-      toast(`Import nieudany: ${(e as Error).message}`, 'error');
+      fill(importSlot, h('div', { class: 'alert alert-error', role: 'alert', 'data-testid': 'import-error' },
+        h('b', {}, 'Nie można zaimportować pliku. '), (e as Error).message));
     }
   });
+  const own = counts.total - counts.synthetic;
+  const backup = getBackupState();
+  const persist = h('span', { 'data-testid': 'persist-state' }, '…');
+  const showPersist = (st: PersistState) => fill(persist, ...persistLabel(st, async () => showPersist(await requestPersistence())));
+  void persistState().then(showPersist);
 
   const offline = h('span', { class: 'muted' }, 'sprawdzanie…');
   void offlineStatus().then((t) => (offline.textContent = t));
@@ -46,21 +55,27 @@ export async function renderSettings(root: HTMLElement): Promise<void> {
       h('h2', {}, 'Prywatność'),
       h('p', {}, 'Wszystko dzieje się na tym urządzeniu: rozpoznawanie tekstu, obliczenia i zapis danych (IndexedDB w przeglądarce). Aplikacja nie wysyła zdjęć ani paragonów nigdzie i nie wykonuje żadnych połączeń sieciowych poza pobraniem samej aplikacji. Po pierwszym uruchomieniu działa bez internetu.'),
       h('p', { class: 'small' }, 'Tryb offline: ', offline, h('br'), 'Pamięć: ', storage)),
-    h('section', { class: 'card' },
+    backupBanner(own, rerender),
+    h('section', { class: 'card', 'data-testid': 'your-data' },
       h('h2', {}, 'Twoje dane'),
-      h('p', {}, `${counts.total} paragonów, w tym ${counts.synthetic} syntetycznych.`),
+      h('p', {}, `${counts.total} ${plural(counts.total, 'paragon', 'paragony', 'paragonów')}`,
+        counts.synthetic ? `, w tym ${counts.synthetic} syntetycznych` : '', '. Dane są zapisane tylko na tym urządzeniu.'),
+      h('ul', { class: 'facts' },
+        h('li', {}, 'Ostatnia kopia zapasowa: ', h('b', {}, backup.lastBackupAt ? new Date(backup.lastBackupAt).toLocaleDateString('pl-PL') : 'jeszcze nie było')),
+        h('li', {}, 'Ochrona przed automatycznym usunięciem: ', persist)),
       h('div', { class: 'row-actions' },
-        h('button', { class: 'btn', type: 'button', 'data-testid': 'export', onclick: async () => {
-          const data = await exportBackup();
-          const blob = new Blob([JSON.stringify(data, null, 1)], { type: 'application/json' });
-          const a = h('a', { href: URL.createObjectURL(blob), download: `paragony-kopia-${new Date().toISOString().slice(0, 10)}.json` });
-          document.body.append(a);
-          a.click();
-          a.remove();
-          setTimeout(() => URL.revokeObjectURL(a.href), 1000);
-        } }, 'Eksportuj kopię (JSON)'),
-        h('label', { class: 'btn', for: 'import-file' }, 'Importuj kopię…'), importInput),
-      h('label', { class: 'check' }, replaceCb, h('span', {}, 'Import zastępuje obecne dane', h('small', {}, 'Bez zaznaczenia paragony z kopii są dopisywane.')))),
+        canShareFiles() ? h('button', { class: 'btn btn-primary', type: 'button', onclick: async () => {
+          await shareJson();
+          rerender();
+        } }, 'Zapisz kopię…') : null,
+        h('button', { class: `btn ${canShareFiles() ? '' : 'btn-primary'}`, type: 'button', 'data-testid': 'export', onclick: async () => {
+          await exportJson();
+          rerender();
+        } }, 'Pobierz kopię (JSON)'),
+        h('label', { class: 'btn', for: 'import-file' }, 'Importuj kopię…'), importInput,
+        h('button', { class: 'btn', type: 'button', 'data-testid': 'export-csv', onclick: () => void exportCsv() }, 'Pozycje do arkusza (CSV)')),
+      h('p', { class: 'muted small' }, 'Kopia JSON zawiera paragony i nauczone poprawki – można ją zaimportować na innym telefonie. Plik CSV (średnik, przecinek dziesiętny) otworzysz w Excelu lub LibreOffice.'),
+      importSlot),
     h('section', { class: 'card' },
       h('h2', {}, 'Nauka z poprawek'),
       h('p', {}, aliasCount
@@ -99,6 +114,41 @@ export async function renderSettings(root: HTMLElement): Promise<void> {
       sourceNote(),
       h('p', { class: 'muted small' }, `Wersja ${__APP_VERSION__}. Oprogramowanie open source; licencje komponentów: 3rdparty_licenses.md w repozytorium. Tesseract OCR i model pol (tessdata_fast) – Apache-2.0.`)),
   );
+}
+
+function persistLabel(st: PersistState, request: () => void): (Node | string)[] {
+  if (st === 'persisted') return [h('b', {}, 'włączona')];
+  if (st === 'unsupported') return [h('b', {}, 'niedostępna w tej przeglądarce')];
+  return [h('b', {}, 'wyłączona'), ' ', h('button', { class: 'link-btn', type: 'button', onclick: request }, 'Włącz'),
+    h('small', { class: 'muted block' }, 'Przeglądarka może usunąć dane, gdy brakuje miejsca. Zainstalowanie aplikacji na ekranie głównym zwykle włącza ochronę.')];
+}
+
+/** Summary of a chosen backup file with append / replace actions. */
+function importPreview(data: unknown, fileName: string, close: () => void, done: () => void, existing: Awaited<ReturnType<typeof listReceipts>>): HTMLElement {
+  const v = validateBackup(data, defaultCatalog());
+  const synthetic = v.receipts.filter((r) => r.is_synthetic).length;
+  const { fresh, duplicates } = splitDuplicates(v.receipts, existing);
+  const run = async (replace: boolean) => {
+    const res = await importBackup(data, replace);
+    invalidateMatcher();
+    toast(`Zaimportowano ${res.added} ${plural(res.added, 'paragon', 'paragony', 'paragonów')}`
+      + (res.duplicates ? `, pominięto ${res.duplicates} już zapisanych` : '') + (res.aliases ? `, poprawki: ${res.aliases}` : '') + '.');
+    done();
+  };
+  return h('div', { class: 'import-preview', 'data-testid': 'import-preview' },
+    h('h3', {}, 'Import kopii'),
+    h('p', {}, h('span', { class: 'mono' }, fileName), v.exported_at ? ` – wykonana ${new Date(v.exported_at).toLocaleString('pl-PL')}` : ''),
+    h('ul', { class: 'facts' },
+      h('li', {}, `${v.receipts.length} ${plural(v.receipts.length, 'paragon', 'paragony', 'paragonów')}${synthetic ? ` (w tym ${synthetic} syntetycznych)` : ''}`),
+      h('li', {}, `${v.aliases.length} ${plural(v.aliases.length, 'nauczona poprawka', 'nauczone poprawki', 'nauczonych poprawek')}`),
+      duplicates ? h('li', {}, `${duplicates} ${plural(duplicates, 'paragon jest', 'paragony są', 'paragonów jest')} już na tym urządzeniu (zostaną pominięte przy dopisywaniu)`) : null),
+    v.warnings.length ? h('details', { class: 'alert alert-warn' }, h('summary', {}, `Uwagi (${v.warnings.length})`),
+      h('ul', {}, v.warnings.slice(0, 50).map((w) => h('li', {}, w)))) : null,
+    h('div', { class: 'row-actions' },
+      h('button', { class: 'btn btn-primary', type: 'button', 'data-testid': 'import-append', disabled: !fresh.length && !v.aliases.length,
+        onclick: () => void run(false) }, fresh.length ? `Dopisz ${fresh.length} ${plural(fresh.length, 'paragon', 'paragony', 'paragonów')}` : v.aliases.length ? 'Dopisz tylko poprawki' : 'Nic nowego do dopisania'),
+      confirmButton('Zastąp wszystkie dane', 'Na pewno zastąpić? Dotknij ponownie', () => run(true), 'btn btn-danger'),
+      h('button', { class: 'btn', type: 'button', onclick: close }, 'Anuluj')));
 }
 
 async function offlineStatus(): Promise<string> {
