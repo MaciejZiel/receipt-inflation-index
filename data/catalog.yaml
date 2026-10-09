@@ -1,0 +1,88 @@
+# Canonical product catalog.
+#   id:      stable key
+#   name:    canonical display name
+#   unit:    base unit used for unit prices (kg | l | szt)
+#   size:    default package size in `unit` when the receipt line does not state it
+#   coicop:  ECOICOP ver.2 food subgroup (matches Eurostat prc_hicp_minr coicop18 codes)
+#   aliases: Polish keywords / phrases (accents optional) used by the rule matcher and
+#            as fuzzy-match targets. Brand names map to their product.
+coicop_groups:
+  CP0111: Cereals and cereal products
+  CP0112: Meat
+  CP0113: Fish and seafood
+  CP0114: Milk, dairy products and eggs
+  CP0115: Oils and fats
+  CP0116: Fruits and nuts
+  CP0117: Vegetables
+  CP0118: Sugar, confectionery and desserts
+  CP0119: Ready-made food and other food products
+  CP0122: Coffee
+  CP0123: Tea
+  CP0121: Juices
+  CP0125: Water
+
+products:
+  - {id: mleko_1l, name: mleko 1l, unit: l, size: 1.0, coicop: CP0114,
+     aliases: [mleko, mleko uht, mleko swieze, laciate, mlekovita mleko, mleko spoz]}
+  - {id: maslo, name: masło 200g, unit: kg, size: 0.2, coicop: CP0115,
+     aliases: [maslo, maslo ekstra, maslo osełkowe, polskie maslo, extra maslo]}
+  - {id: jaja, name: jaja (szt), unit: szt, size: 1, coicop: CP0114,
+     aliases: [jaja, jajka, jaja kurze, jaja l, jaja m, jaja wolny wybieg]}
+  - {id: ser_zolty, name: ser żółty, unit: kg, size: 0.15, coicop: CP0114,
+     aliases: [ser zolty, ser gouda, gouda, ser edamski, edamski, ser salami, ser plastry]}
+  - {id: twarog, name: twaróg, unit: kg, size: 0.25, coicop: CP0114,
+     aliases: [twarog, ser twarogowy, twarog poltlusty, twarog chudy]}
+  - {id: jogurt_naturalny, name: jogurt naturalny, unit: kg, size: 0.4, coicop: CP0114,
+     aliases: [jogurt naturalny, jog natur, jogurt nat, jogurt grecki]}
+  - {id: smietana, name: śmietana, unit: l, size: 0.4, coicop: CP0114,
+     aliases: [smietana, smietana 18, smietanka, smietana 12]}
+  - {id: chleb, name: chleb, unit: kg, size: 0.5, coicop: CP0111,
+     aliases: [chleb, chleb zytni, chleb pszenny, chleb wiejski, chleb tostowy, chleb razowy]}
+  - {id: bulka, name: bułka (szt), unit: szt, size: 1, coicop: CP0111,
+     aliases: [bulka, bulka kajzerka, kajzerka, bulka pszenna, grahamka]}
+  - {id: makaron, name: makaron, unit: kg, size: 0.5, coicop: CP0111,
+     aliases: [makaron, spaghetti, penne, swiderki, makaron jajeczny]}
+  - {id: ryz, name: ryż, unit: kg, size: 1.0, coicop: CP0111,
+     aliases: [ryz, ryz bialy, ryz basmati, ryz jasminowy]}
+  - {id: maka, name: mąka pszenna, unit: kg, size: 1.0, coicop: CP0111,
+     aliases: [maka, maka pszenna, maka tortowa, maka typ 450]}
+  - {id: platki_owsiane, name: płatki owsiane, unit: kg, size: 0.5, coicop: CP0111,
+     aliases: [platki owsiane, owsianka, platki gorskie]}
+  - {id: kurczak_filet, name: filet z kurczaka, unit: kg, coicop: CP0112,
+     aliases: [filet z kurczaka, filet kurczak, piers z kurczaka, filet drob, kurczak filet]}
+  - {id: schab, name: schab wieprzowy, unit: kg, coicop: CP0112,
+     aliases: [schab, schab bez kosci, schab wieprzowy]}
+  - {id: szynka, name: szynka (wędlina), unit: kg, size: 0.1, coicop: CP0112,
+     aliases: [szynka, szynka konserwowa, szynka wedzona, szynka plastry]}
+  - {id: kielbasa, name: kiełbasa, unit: kg, coicop: CP0112,
+     aliases: [kielbasa, kielbasa slaska, kielbasa krakowska, parowki]}
+  - {id: losos, name: łosoś, unit: kg, coicop: CP0113,
+     aliases: [losos, filet z lososia, losos wedzony]}
+  - {id: olej, name: olej rzepakowy, unit: l, size: 1.0, coicop: CP0115,
+     aliases: [olej, olej rzepakowy, kujawski, olej slonecznikowy]}
+  - {id: jablka, name: jabłka, unit: kg, coicop: CP0116,
+     aliases: [jablka, jablko, jablka luz, jablka ligol, jablka gala]}
+  - {id: banany, name: banany, unit: kg, coicop: CP0116,
+     aliases: [banany, banan, banany luz]}
+  - {id: pomidory, name: pomidory, unit: kg, coicop: CP0117,
+     aliases: [pomidory, pomidor, pomidory luz, pomidory malinowe, pomidory koktajlowe]}
+  - {id: ziemniaki, name: ziemniaki, unit: kg, coicop: CP0117,
+     aliases: [ziemniaki, ziemniaki luz, ziemniak, kartofle]}
+  - {id: cebula, name: cebula, unit: kg, coicop: CP0117,
+     aliases: [cebula, cebula zolta, cebula luz]}
+  - {id: marchew, name: marchew, unit: kg, coicop: CP0117,
+     aliases: [marchew, marchewka, marchew luz]}
+  - {id: ogorki, name: ogórki, unit: kg, coicop: CP0117,
+     aliases: [ogorki, ogorek, ogorek zielony, ogorki szklarniowe]}
+  - {id: cukier, name: cukier, unit: kg, size: 1.0, coicop: CP0118,
+     aliases: [cukier, cukier bialy, cukier krysztal]}
+  - {id: czekolada, name: czekolada, unit: kg, size: 0.1, coicop: CP0118,
+     aliases: [czekolada, czekolada mleczna, czekolada gorzka, milka, wedel]}
+  - {id: kawa, name: kawa mielona, unit: kg, size: 0.25, coicop: CP0122,
+     aliases: [kawa, kawa mielona, kawa ziarnista, jacobs, tchibo, woseba]}
+  - {id: herbata, name: herbata, unit: szt, size: 1, coicop: CP0123,
+     aliases: [herbata, herbata czarna, lipton, saga, herbata ekspresowa]}
+  - {id: sok, name: sok, unit: l, size: 1.0, coicop: CP0121,
+     aliases: [sok, sok pomaranczowy, sok jablkowy, tymbark, hortex]}
+  - {id: woda, name: woda mineralna, unit: l, size: 1.5, coicop: CP0125,
+     aliases: [woda, woda mineralna, woda niegazowana, woda gazowana, zywiec zdroj, cisowianka, muszynianka]}
