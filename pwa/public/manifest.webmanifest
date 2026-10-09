@@ -1,0 +1,20 @@
+{
+  "name": "Paragonowa inflacja – Twój indeks cen z paragonów",
+  "short_name": "Paragony",
+  "description": "Skanuj polskie paragony, śledź ceny i licz swoją inflację żywności – w całości na urządzeniu, bez wysyłania danych.",
+  "id": "./",
+  "start_url": "./#/skanuj",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "lang": "pl",
+  "dir": "ltr",
+  "background_color": "#f5f3ee",
+  "theme_color": "#f5f3ee",
+  "categories": ["finance", "productivity", "utilities"],
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
