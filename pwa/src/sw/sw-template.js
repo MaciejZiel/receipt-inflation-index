@@ -5,7 +5,10 @@
  * requested in CORS mode with an Origin header; without it the precached copy would not match. */
 const VERSION = '__VERSION__';
 const PRECACHE = __PRECACHE__;
-const CACHE = `rii-${VERSION}`;
+// One origin can host several apps (e.g. username.github.io/<repo>/): keep the cache name tied to
+// this app's scope so it never touches another app's caches, and vice versa.
+const PREFIX = `rii:${new URL(self.registration.scope).pathname}:`;
+const CACHE = `${PREFIX}${VERSION}`;
 const INDEX = new URL('./index.html', self.registration.scope).href;
 
 self.addEventListener('install', (event) => {
@@ -20,7 +23,10 @@ self.addEventListener('install', (event) => {
 self.addEventListener('activate', (event) => {
   event.waitUntil(
     caches.keys()
-      .then((keys) => Promise.all(keys.filter((k) => k.startsWith('rii-') && k !== CACHE).map((k) => caches.delete(k))))
+      .then((keys) => Promise.all(keys
+        // this app's older versions, and caches of releases before the scope was part of the name
+        .filter((k) => (k.startsWith(PREFIX) || /^rii-[0-9a-f]{12}$/.test(k)) && k !== CACHE)
+        .map((k) => caches.delete(k))))
       .then(() => self.clients.claim()),
   );
 });

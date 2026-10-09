@@ -41,7 +41,9 @@ function serviceWorker(): Plugin {
 }
 
 export default defineConfig({
-  base: './',
+  // Relative by default, so dist/ works at any path (localhost, a sub-path). The Pages workflow sets
+  // VITE_BASE=/receipt-inflation-index/ for absolute asset URLs under the project sub-path.
+  base: process.env.VITE_BASE || './',
   define: { __APP_VERSION__: JSON.stringify(pkg.version) },
   plugins: [serviceWorker()],
   server: { port: 5185, strictPort: true },

@@ -47,10 +47,13 @@ Optional Claude vision extractor: `export ANTHROPIC_API_KEY=...`. You can set th
 
 ## Mobile app (on-device PWA)
 
+**Live: <https://maciejziel.github.io/receipt-inflation-index/>** – open it in Chrome on Android and choose *Install app*.
+
 [`pwa/`](pwa/README.md) is an installable Progressive Web App for Android phones with a Polish UI.
 It runs the whole pipeline on the device: camera photo, canvas preprocessing, OCR with
-tesseract.js and the Polish model in a Web Worker, an editable review, IndexedDB storage, and the
-personal index vs Eurostat HICP. It works offline after the first load and makes no network
+tesseract.js and the Polish model in a Web Worker, receipt detection with perspective correction, an
+editable review that learns from corrections, IndexedDB storage with backups, and the personal
+index vs Eurostat HICP. It works offline after the first load and makes no network
 requests. The parser, normalizer and index are TypeScript ports of this package. Parity tests
 built from Python-generated fixtures check that they give the same results.
 
@@ -200,9 +203,9 @@ but it has not been evaluated yet (no API key on the dev machine).
    Claude vs hybrid accuracy and cost per receipt on that set.
 2. Hybrid extraction: send to Claude only the receipts where the `SUMA` check fails or OCR
    confidence is low.
-3. Image preprocessing: deskew/dewarp (OpenCV), adaptive thresholding, cropping to the receipt.
-4. Learn the catalog from user corrections: manual mappings become new aliases. Grow the catalog
-   to about 150 products.
+3. Image preprocessing in the Python pipeline: the PWA already detects and crops the receipt and
+   corrects perspective (`pwa/src/ocr/detect.ts`); port that and dewarping of curled paper.
+4. Grow the catalog to about 150 products (the PWA already learns aliases from user corrections).
 5. Shrinkflation detector: same product, smaller package, same price.
 6. Show what drives the gap between the personal and official index (contribution of each group
    to the difference).
@@ -217,6 +220,7 @@ data/cpi/                   cached Eurostat CSV + metadata
 data/samples/               3 synthetic receipt PNGs + ground-truth JSON
 scripts/                    fetch_tessdata.sh, fetch_cpi.py, load_demo.py, generate_samples.py, evaluate.py
 tests/                      pytest suite
+.github/workflows/          CI (PWA tests + build, pytest) and the GitHub Pages deployment of pwa/
 pwa/                        on-device PWA (TypeScript port, tesseract.js OCR, IndexedDB) – see pwa/README.md
 docs/screenshots/           UI screenshots; docs/eval_results.json – latest evaluation
 3rdparty_licenses.md        third-party components and licenses
