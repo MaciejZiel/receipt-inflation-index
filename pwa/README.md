@@ -36,7 +36,7 @@ npm ci                 # exact versions from package-lock.json
 npm run setup          # copy/download OCR assets into public/tesseract/ (SHA-256 checked)
 npm run dev            # http://localhost:5185 (no service worker in dev mode)
 
-npm test               # Vitest: parity tests vs Python + storage + preprocessing
+npm test               # Vitest: parity tests vs Python + storage + preprocessing + receipt detection
 npm run build          # setup + data generation + type check + production build into dist/
 npm run preview        # serve dist/ on http://localhost:5185 (service worker active)
 ```
@@ -97,7 +97,7 @@ with TLS. Notes:
 
 | Screen | What it does |
 |---|---|
-| **Skanuj** | Camera (`<input capture=environment>`) or gallery. Canvas preprocessing: EXIF orientation, resize (narrow images upscaled to 1200 px as in Python, photos downscaled to 2000 px), grayscale, 1 % autocontrast, projection-profile deskew (±5°), optional adaptive threshold. OCR progress bar. Then the review: store, date, `SUMA PLN`, item cards (name, product from the catalog with match method/score, qty, unit price, total, discount), add/delete rows, a live check that compares the item sum with `SUMA PLN`, a per-row `qty × price` check, the raw OCR text and the processed image. Nothing is stored until *Zapisz paragon* is pressed. There are also buttons for the 3 synthetic sample images and for manual entry. |
+| **Skanuj** | Camera (`<input capture=environment>`) or gallery. **Receipt detection**: the app finds the receipt in the photo and shows its outline with four draggable corners (touch, mouse or arrow keys, with a magnifier while dragging, plus *Wykryty kadr* / *Całe zdjęcie*). The confirmed quadrilateral is perspective-corrected and cropped. Then canvas preprocessing: EXIF orientation, resize (narrow images upscaled to 1200 px as in Python, photos downscaled to 2000 px), grayscale, 1 % autocontrast, projection-profile deskew (±5°), optional adaptive threshold. OCR progress bar. Then the review: store, date, `SUMA PLN`, item cards (name, product from the catalog with match method/score, qty, unit price, total, discount), add/delete rows, a live check that compares the item sum with `SUMA PLN`, a per-row `qty × price` check, the raw OCR text and the processed image. Nothing is stored until *Zapisz paragon* is pressed. There are also buttons for the 3 synthetic sample images and for manual entry. |
 | **Paragony** | List (newest first, synthetic ones badged), detail with mapped products and price per kg/l/szt, delete (two-tap confirm). |
 | **Produkty** | Spend and first-to-last month unit price change per product. The detail view shows a price-history chart (dots per store plus the pooled monthly average) and how raw names were mapped. |
 | **Inflacja** | Tiles (personal change, HICP food change over the same window, gap in pp, months/products), personal index vs HICP CP011 rebased to your first month (hover/tap tooltip, table view with coverage), spending shares by COICOP group (the index weights), and per-group indices vs the matching HICP subgroup. Cites Eurostat. |
@@ -106,7 +106,8 @@ with TLS. Notes:
 ## Architecture
 
 ```
-photo ─► preprocess.ts (canvas) ─► ocr.ts (tesseract.js Web Worker, ./tesseract/*) ─► text
+photo ─► detect.ts + geometry.ts (vision.worker.ts: find corners, perspective warp) ─► corner-adjust UI (views/crop.ts)
+      ─► preprocess.ts (canvas) ─► ocr.ts (tesseract.js Web Worker, ./tesseract/*) ─► text
                                                                                    │
 core/parser.ts (port of parser.py) ◄───────────────────────────────────────────────┘
    └─► review UI (views/scan.ts) ─► core/enrich.ts: normalize.ts (rules + fuzz.ts WRatio) + units.ts
@@ -124,7 +125,7 @@ service worker (src/sw/sw-template.js → dist/sw.js): precache everything, cach
 | `src/core/enrich.ts` | Port of `db.enrich_item` (product, base quantity, price per unit, manual overrides) |
 | `src/core/inflation.ts` | Port of `index.py`: monthly prices per (product, store), expenditure weights, chain-linked index with 2-month carry-forward, per-group indices, rebase, summary |
 | `src/core/products.ts`, `demo.ts` | Products page aggregation; loading the bundled synthetic demo receipts |
-| `src/ocr/` | Canvas preprocessing (pure functions, unit-tested) and the tesseract.js wrapper |
+| `src/ocr/` | Receipt detection (`detect.ts`), homography and perspective warp (`geometry.ts`), both run in `vision.worker.ts`; canvas preprocessing (pure functions, unit-tested) and the tesseract.js wrapper |
 | `src/storage/db.ts` | IndexedDB access, JSON backup format and validation |
 | `src/ui/`, `src/views/` | DOM helpers, hand-rolled SVG charts, the five screens |
 | `src/data/demo-receipts.json` | 122 SYNTHETIC receipts produced by the Python generator (`generate(months=12, seed=7)`) |
@@ -170,6 +171,72 @@ Intentional differences:
 6. **Demo data** is not regenerated in JavaScript: the bundled JSON is produced by the Python
    generator, which avoids porting Python's Mersenne Twister.
 
+## Receipt detection and perspective correction
+
+Phone photos rarely show only the receipt: there is a table around it, the receipt is rotated, and
+a hand-held camera adds perspective (the far end is narrower). Before OCR the app therefore looks for
+the receipt in the photo (`src/ocr/detect.ts`, in a Web Worker, on a copy about 480 px on the long
+side, typically 0.1–0.4 s on a desktop CPU):
+
+1. Two candidate masks. *Brightness*: box blur, Otsu threshold, morphological closing (fills the
+   printed text) and opening (cuts thin bridges to other bright objects). *Edges*: Sobel gradient
+   magnitude, threshold, dilation so that the paper outline is a closed contour, holes filled.
+2. For each mask: the largest connected component, holes filled, its convex hull, and the
+   largest-area quadrilateral with vertices on the hull. Each side is then refined by a
+   total-least-squares line fit to the boundary pixels near it, and neighbouring lines are
+   intersected (this recovers rounded or shadowed corners).
+3. A candidate must be convex with sane angles, cover at least 8 % of the photo but not all of it,
+   fill its quadrilateral (solidity 0.82–1.12) and be brighter than its surroundings. The candidate
+   with solidity closest to 1 wins. Without one, the whole photo is used (`found: false`).
+
+The user confirms or drags the corners; the quadrilateral is then warped to an upright rectangle
+with a homography and bilinear sampling (`geometry.ts`), and the existing preprocessing runs on the
+result. Everything is plain TypeScript (about 640 lines with the worker): no OpenCV build (8+ MB of WASM) is shipped.
+The setting *Wykrywanie i kadrowanie paragonu* in the scan screen turns the whole step off.
+
+### Measured effect on OCR
+
+`scripts/make_distorted_samples.py` renders SYNTHETIC "phone photos" of the 3 sample receipts:
+each receipt on a procedurally generated table (wood, slate or a light-grey desk), rotated and/or
+perspective-distorted, with a drop shadow, uneven warm light, blur, sensor noise and JPEG
+compression (1200×1600 px). The ground truth adds the receipt's corners. `e2e/ocr-eval.js` runs the
+real in-browser pipeline on each image twice, without and with detection (detected corners accepted
+unchanged, no manual help), and `scripts/score_browser_ocr.py --truth-dir` scores both with the
+Python evaluation code. Results (headless Chromium, Pixel 7 emulation, 2026-10-10, full data in
+`docs/crop_eval.json`):
+
+| variant (3 receipts each) | items found: off → on | fully correct items: off → on | `SUMA PLN` correct: off → on |
+|---|---|---|---|
+| original sample images | 24/24 → 24/24 | 20 → 20 | 3/3 → 3/3 |
+| rotated 8° | 19/24 → 20/24 | 10 → 17 | 2/3 → 3/3 |
+| rotated 20° | 0/24 → 24/24 | 0 → 21 | 0/3 → 3/3 |
+| perspective (top edge 20 % shorter) | 19/24 → 23/24 | 15 → 20 | 3/3 → 3/3 |
+| perspective 14 % + rotated 12°, strong light gradient | 16/24 → 23/24 | 2 → 19 | 0/3 → 3/3 |
+| small in frame (48 % of the height) | 8/24 → 24/24 | 4 → 18 | 2/3 → 3/3 |
+| light-grey desk (low contrast) | 11/24 → 21/24 | 4 → 16 | 1/3 → 3/3 |
+| **all 21 images, 168 items** | **57.7 % → 94.6 %** recall | **32.7 % → 78.0 %** | **52.4 % → 100 %** |
+
+Store and date accuracy go from 85.7 % / 66.7 % to 100 % / 100 %, item precision from 96.0 % to
+100 %. On the original sample images the result is unchanged (on two of them nothing is cropped
+because the paper fills the image; on the Lidl one the rotated paper is cropped out of its grey
+border). Corner error of the detection (largest corner distance, % of the photo diagonal): median
+0.43 %, at most 1.8 % on 17 of 18 distorted photos (the Lidl truth corners include the sample's own grey
+border, which the detector correctly leaves out). One photo (noisy, low-contrast Żabka on the light
+desk) has one corner 14 % off: OCR still finds 5/7 items, and that is the case where the user drags
+the corner. Detection, warping and preprocessing take a median 0.48 s instead of 0.28 s; OCR time does
+not change.
+
+To reproduce:
+
+```bash
+uv run python pwa/scripts/make_distorted_samples.py          # -> pwa/eval/distorted/ (gitignored)
+# set BASE, DIR and FILES at the top of e2e/ocr-eval.js, then with `npm run preview` running:
+playwright-cli run-code --filename=e2e/ocr-eval.js > /tmp/rii-eval.json
+uv run python pwa/scripts/score_browser_ocr.py /tmp/rii-eval.json --truth-dir pwa/eval/distorted
+```
+
+![Corner adjustment](docs/screenshots/10_crop.png)
+
 ## Verification (measured 2026-10-10)
 
 Headless Chromium through `playwright-cli`, Pixel 7 emulation (412×915), against `npm run preview`.
@@ -197,9 +264,11 @@ other origin**.
 
 ## Limitations
 
-- OCR has only been measured on the 3 synthetic renders. Real thermal-paper photos (curl, fading,
-  shadows, perspective) will be worse. There is no perspective correction or cropping to the
-  receipt yet, and deskew only handles ±5°.
+- OCR has only been measured on synthetic renders (the 3 samples and 18 synthetic photos of them).
+  Real thermal-paper photos (curl, fading, creases, glare) will be worse. Detection assumes a
+  roughly flat receipt that is brighter than the background; a curled receipt is warped as a plane,
+  and on a white table the user has to set the corners by hand. Receipts rotated by more than 45°
+  come out sideways (deskew only handles ±5° after the warp).
 - The precache is about 14.6 MB because all three WASM core variants (relaxed-SIMD, SIMD, plain)
   are cached. Only the one that the device supports is used.
 - The parser inherits the Python limitations: one item per line, no `STORNO`, `kaucja` or
@@ -213,8 +282,8 @@ other origin**.
 
 ## Next steps
 
-1. Evaluate on 30–50 real, anonymised receipt photos taken with a phone camera. Add perspective
-   correction (document-corner detection) and automatic cropping.
+1. Evaluate on 30–50 real, anonymised receipt photos taken with a phone camera, including the
+   detection step.
 2. Precache only the WASM core the device needs (detect SIMD in the service worker), which cuts
    about 8 MB.
 3. Learn from corrections: turn manual product mappings into user aliases stored in IndexedDB.
