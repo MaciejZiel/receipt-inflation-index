@@ -8,8 +8,9 @@ import { lineItem } from '../src/core/models';
 import { productSummaries } from '../src/core/products';
 import {
   addReceipt, addReceipts, clearAll, countReceipts, deleteReceipt, deleteSynthetic, exportBackup, getReceipt,
-  importBackup, indexItems, listReceipts, validateBackup,
+  importBackup, indexItems, listReceipts,
 } from '../src/storage/db';
+import { validateBackup } from '../src/storage/backup';
 
 const cat = defaultCatalog();
 const receipt = (date: string, synthetic = false) => ({
@@ -46,12 +47,15 @@ describe('IndexedDB storage', () => {
     await addReceipt(receipt('2026-01-05'));
     await addReceipt(receipt('2026-02-05', true));
     const backup = JSON.parse(JSON.stringify(await exportBackup()));
-    expect(await importBackup(backup, false)).toBe(2);
-    expect((await countReceipts()).total).toBe(4);
+    // appending the same backup again adds nothing: every receipt is already stored
+    expect(await importBackup(backup, false)).toMatchObject({ added: 0, duplicates: 2 });
+    expect((await countReceipts()).total).toBe(2);
+    await clearAll();
+    expect(await importBackup(backup, false)).toMatchObject({ added: 2, duplicates: 0 });
     await importBackup(backup, true);
     expect(await countReceipts()).toEqual({ total: 2, synthetic: 1 });
-    expect(() => validateBackup({ format: 'x' })).toThrow();
-    expect(() => validateBackup({ format: 'receipt-inflation-index-backup', receipts: [{ purchase_date: 'bad' }] })).toThrow();
+    expect(() => validateBackup({ format: 'x' }, cat)).toThrow();
+    expect(() => validateBackup({ format: 'receipt-inflation-index-backup', version: 1, receipts: [{ purchase_date: 'bad' }] }, cat)).toThrow();
   });
 
   it('feeds the index and the product summary from stored receipts', async () => {
