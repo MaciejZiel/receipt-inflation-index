@@ -1,0 +1,1459 @@
+{
+ "sizes": [
+  {
+   "name": "BANANY",
+   "expected": null
+  },
+  {
+   "name": "BANANY LUZ",
+   "expected": null
+  },
+  {
+   "name": "BUŁKA KAJZERKA",
+   "expected": null
+  },
+  {
+   "name": "BUŁKA PSZENNA",
+   "expected": null
+  },
+  {
+   "name": "Banany luz",
+   "expected": null
+  },
+  {
+   "name": "CEBULA",
+   "expected": null
+  },
+  {
+   "name": "CEBULA ŻÓŁTA LUZ",
+   "expected": null
+  },
+  {
+   "name": "CHLEB",
+   "expected": null
+  },
+  {
+   "name": "CHLEB PSZENNY 500G",
+   "expected": {
+    "value": 0.5,
+    "unit": "kg"
+   }
+  },
+  {
+   "name": "CHLEB ŻYTNI 500G",
+   "expected": {
+    "value": 0.5,
+    "unit": "kg"
+   }
+  },
+  {
+   "name": "CUKIER 1KG",
+   "expected": {
+    "value": 1.0,
+    "unit": "kg"
+   }
+  },
+  {
+   "name": "CUKIER BIAŁY 1KG",
+   "expected": {
+    "value": 1.0,
+    "unit": "kg"
+   }
+  },
+  {
+   "name": "CZEKOLADA MLECZNA 100G",
+   "expected": {
+    "value": 0.1,
+    "unit": "kg"
+   }
+  },
+  {
+   "name": "Cebula luz",
+   "expected": null
+  },
+  {
+   "name": "Chleb wiejski 500g",
+   "expected": {
+    "value": 0.5,
+    "unit": "kg"
+   }
+  },
+  {
+   "name": "Cukier krysztal 1kg",
+   "expected": {
+    "value": 1.0,
+    "unit": "kg"
+   }
+  },
+  {
+   "name": "Czekolada gorzka 100g",
+   "expected": {
+    "value": 0.1,
+    "unit": "kg"
+   }
+  },
+  {
+   "name": "FILET Z KURCZAKA",
+   "expected": null
+  },
+  {
+   "name": "FILET Z KURCZAKA LUZ",
+   "expected": null
+  },
+  {
+   "name": "Filet z piersi kurczaka",
+   "expected": null
+  },
+  {
+   "name": "JABŁKA",
+   "expected": null
+  },
+  {
+   "name": "JABŁKA LUZ",
+   "expected": null
+  },
+  {
+   "name": "JACOBS KRONUNG 250G",
+   "expected": {
+    "value": 0.25,
+    "unit": "kg"
+   }
+  },
+  {
+   "name": "JAJA 10SZT",
+   "expected": {
+    "value": 10.0,
+    "unit": "szt"
+   }
+  },
+  {
+   "name": "JAJA 6 SZ",
+   "expected": {
+    "value": 6.0,
+    "unit": "szt"
+   }
+  },
+  {
+   "name": "JAJA L 10SZT",
+   "expected": {
+    "value": 10.0,
+    "unit": "szt"
+   }
+  },
+  {
+   "name": "JAJKA WOLNY WYBIEG 6SZT",
+   "expected": {
+    "value": 6.0,
+    "unit": "szt"
+   }
+  },
+  {
+   "name": "JOG.NATURALNY 400G",
+   "expected": {
+    "value": 0.4,
+    "unit": "kg"
+   }
+  },
+  {
+   "name": "JOGURT NATURALNY 400G",
+   "expected": {
+    "value": 0.4,
+    "unit": "kg"
+   }
+  },
+  {
+   "name": "Jablka Gala luz",
+   "expected": null
+  },
+  {
+   "name": "Jaja ściółkowe M 10szt",
+   "expected": {
+    "value": 10.0,
+    "unit": "szt"
+   }
+  },
+  {
+   "name": "Jogurt nat. Pilos 400g",
+   "expected": {
+    "value": 0.4,
+    "unit": "kg"
+   }
+  },
+  {
+   "name": "KAWA 250 g",
+   "expected": {
+    "value": 0.25,
+    "unit": "kg"
+   }
+  },
+  {
+   "name": "KAWA MIELONA 250G",
+   "expected": {
+    "value": 0.25,
+    "unit": "kg"
+   }
+  },
+  {
+   "name": "KUJAWSKI OLEJ 1L",
+   "expected": {
+    "value": 1.0,
+    "unit": "l"
+   }
+  },
+  {
+   "name": "Kajzerka 50g",
+   "expected": {
+    "value": 0.05,
+    "unit": "kg"
+   }
+  },
+  {
+   "name": "Kawa mielona Bellarom 250g",
+   "expected": {
+    "value": 0.25,
+    "unit": "kg"
+   }
+  },
+  {
+   "name": "MAKARON SPAGHETTI 500G",
+   "expected": {
+    "value": 0.5,
+    "unit": "kg"
+   }
+  },
+  {
+   "name": "MASŁO EXTRA 200G",
+   "expected": {
+    "value": 0.2,
+    "unit": "kg"
+   }
+  },
+  {
+   "name": "MASŁO POLSKIE 200G",
+   "expected": {
+    "value": 0.2,
+    "unit": "kg"
+   }
+  },
+  {
+   "name": "MILKA ALPINE MILK 100G",
+   "expected": {
+    "value": 0.1,
+    "unit": "kg"
+   }
+  },
+  {
+   "name": "MLEKO 1,5l",
+   "expected": {
+    "value": 1.5,
+    "unit": "l"
+   }
+  },
+  {
+   "name": "MLEKO 3,2% 1L",
+   "expected": {
+    "value": 1.0,
+    "unit": "l"
+   }
+  },
+  {
+   "name": "MLEKO UHT 3,2% 1L",
+   "expected": {
+    "value": 1.0,
+    "unit": "l"
+   }
+  },
+  {
+   "name": "Makaron penne 500g",
+   "expected": {
+    "value": 0.5,
+    "unit": "kg"
+   }
+  },
+  {
+   "name": "Maslo Pilos 82% 200g",
+   "expected": {
+    "value": 0.2,
+    "unit": "kg"
+   }
+  },
+  {
+   "name": "Mleko Pilos 3,2% 1l",
+   "expected": {
+    "value": 1.0,
+    "unit": "l"
+   }
+  },
+  {
+   "name": "OLEJ RZEPAKOWY 1L",
+   "expected": {
+    "value": 1.0,
+    "unit": "l"
+   }
+  },
+  {
+   "name": "Olej rzepak. 1l",
+   "expected": {
+    "value": 1.0,
+    "unit": "l"
+   }
+  },
+  {
+   "name": "PIWO 4 x 500ML",
+   "expected": {
+    "value": 2.0,
+    "unit": "l"
+   }
+  },
+  {
+   "name": "POMIDORY",
+   "expected": null
+  },
+  {
+   "name": "POMIDORY MALINOWE LUZ",
+   "expected": null
+  },
+  {
+   "name": "Pomidory luz",
+   "expected": null
+  },
+  {
+   "name": "RYZ PARAB. 4X100G",
+   "expected": {
+    "value": 0.4,
+    "unit": "kg"
+   }
+  },
+  {
+   "name": "RYŻ 1KG",
+   "expected": {
+    "value": 1.0,
+    "unit": "kg"
+   }
+  },
+  {
+   "name": "RYŻ BIAŁY 1KG",
+   "expected": {
+    "value": 1.0,
+    "unit": "kg"
+   }
+  },
+  {
+   "name": "Ryz basmati 1kg",
+   "expected": {
+    "value": 1.0,
+    "unit": "kg"
+   }
+  },
+  {
+   "name": "SER 0.15KG",
+   "expected": {
+    "value": 0.15,
+    "unit": "kg"
+   }
+  },
+  {
+   "name": "SER GOUDA 150G",
+   "expected": {
+    "value": 0.15,
+    "unit": "kg"
+   }
+  },
+  {
+   "name": "SER GOUDA PLASTRY 150G",
+   "expected": {
+    "value": 0.15,
+    "unit": "kg"
+   }
+  },
+  {
+   "name": "SOK 0,33 L",
+   "expected": {
+    "value": 0.33,
+    "unit": "l"
+   }
+  },
+  {
+   "name": "SOK POMARAŃCZOWY 1L",
+   "expected": {
+    "value": 1.0,
+    "unit": "l"
+   }
+  },
+  {
+   "name": "SPAGHETTI 500G",
+   "expected": {
+    "value": 0.5,
+    "unit": "kg"
+   }
+  },
+  {
+   "name": "SZYNKA PLASTRY 100G",
+   "expected": {
+    "value": 0.1,
+    "unit": "kg"
+   }
+  },
+  {
+   "name": "SZYNKA WĘDZONA 100G",
+   "expected": {
+    "value": 0.1,
+    "unit": "kg"
+   }
+  },
+  {
+   "name": "Ser edamski plast.150g",
+   "expected": null
+  },
+  {
+   "name": "Sok jablkowy 1l",
+   "expected": {
+    "value": 1.0,
+    "unit": "l"
+   }
+  },
+  {
+   "name": "Szynka konserw. 100g",
+   "expected": {
+    "value": 0.1,
+    "unit": "kg"
+   }
+  },
+  {
+   "name": "TWAROG 250G",
+   "expected": {
+    "value": 0.25,
+    "unit": "kg"
+   }
+  },
+  {
+   "name": "TWARÓG PÓŁTŁUSTY 250G",
+   "expected": {
+    "value": 0.25,
+    "unit": "kg"
+   }
+  },
+  {
+   "name": "TYMBARK SOK JABŁKOWY 1L",
+   "expected": {
+    "value": 1.0,
+    "unit": "l"
+   }
+  },
+  {
+   "name": "Twarog polttl. 250g",
+   "expected": {
+    "value": 0.25,
+    "unit": "kg"
+   }
+  },
+  {
+   "name": "WODA 6x0,5L",
+   "expected": {
+    "value": 3.0,
+    "unit": "l"
+   }
+  },
+  {
+   "name": "WODA NIEGAZOWANA 1,5L",
+   "expected": {
+    "value": 1.5,
+    "unit": "l"
+   }
+  },
+  {
+   "name": "Woda mineralna 1,5l",
+   "expected": {
+    "value": 1.5,
+    "unit": "l"
+   }
+  },
+  {
+   "name": "ZIEMNIAKI",
+   "expected": null
+  },
+  {
+   "name": "ZIEMNIAKI LUZ",
+   "expected": null
+  },
+  {
+   "name": "Ziemniaki mlode luz",
+   "expected": null
+  },
+  {
+   "name": "abc12g",
+   "expected": null
+  },
+  {
+   "name": "ŁACIATE 3,2% 1L",
+   "expected": {
+    "value": 1.0,
+    "unit": "l"
+   }
+  },
+  {
+   "name": "ŻYWIEC ZDRÓJ 1,5L",
+   "expected": {
+    "value": 1.5,
+    "unit": "l"
+   }
+  }
+ ],
+ "base_quantity": [
+  {
+   "qty": 1.0,
+   "name": "MLEKO 1L",
+   "unit": "l",
+   "size": 1.0,
+   "expected": [
+    1.0,
+    "l"
+   ]
+  },
+  {
+   "qty": 1.0,
+   "name": "MLEKO 1L",
+   "unit": "kg",
+   "size": 0.15,
+   "expected": [
+    0.15,
+    "kg"
+   ]
+  },
+  {
+   "qty": 1.0,
+   "name": "MLEKO 1L",
+   "unit": "kg",
+   "size": null,
+   "expected": null
+  },
+  {
+   "qty": 1.0,
+   "name": "MLEKO 1L",
+   "unit": "szt",
+   "size": 1,
+   "expected": [
+    1.0,
+    "szt"
+   ]
+  },
+  {
+   "qty": 1.0,
+   "name": "MLEKO 1L",
+   "unit": null,
+   "size": null,
+   "expected": [
+    1.0,
+    "l"
+   ]
+  },
+  {
+   "qty": 1.0,
+   "name": "SER 150G",
+   "unit": "l",
+   "size": 1.0,
+   "expected": [
+    1.0,
+    "l"
+   ]
+  },
+  {
+   "qty": 1.0,
+   "name": "SER 150G",
+   "unit": "kg",
+   "size": 0.15,
+   "expected": [
+    0.15,
+    "kg"
+   ]
+  },
+  {
+   "qty": 1.0,
+   "name": "SER 150G",
+   "unit": "kg",
+   "size": null,
+   "expected": [
+    0.15,
+    "kg"
+   ]
+  },
+  {
+   "qty": 1.0,
+   "name": "SER 150G",
+   "unit": "szt",
+   "size": 1,
+   "expected": [
+    1.0,
+    "szt"
+   ]
+  },
+  {
+   "qty": 1.0,
+   "name": "SER 150G",
+   "unit": null,
+   "size": null,
+   "expected": [
+    0.15,
+    "kg"
+   ]
+  },
+  {
+   "qty": 1.0,
+   "name": "BANANY LUZ",
+   "unit": "l",
+   "size": 1.0,
+   "expected": [
+    1.0,
+    "l"
+   ]
+  },
+  {
+   "qty": 1.0,
+   "name": "BANANY LUZ",
+   "unit": "kg",
+   "size": 0.15,
+   "expected": [
+    0.15,
+    "kg"
+   ]
+  },
+  {
+   "qty": 1.0,
+   "name": "BANANY LUZ",
+   "unit": "kg",
+   "size": null,
+   "expected": null
+  },
+  {
+   "qty": 1.0,
+   "name": "BANANY LUZ",
+   "unit": "szt",
+   "size": 1,
+   "expected": [
+    1.0,
+    "szt"
+   ]
+  },
+  {
+   "qty": 1.0,
+   "name": "BANANY LUZ",
+   "unit": null,
+   "size": null,
+   "expected": null
+  },
+  {
+   "qty": 1.0,
+   "name": "JAJA 10SZT",
+   "unit": "l",
+   "size": 1.0,
+   "expected": [
+    1.0,
+    "l"
+   ]
+  },
+  {
+   "qty": 1.0,
+   "name": "JAJA 10SZT",
+   "unit": "kg",
+   "size": 0.15,
+   "expected": [
+    0.15,
+    "kg"
+   ]
+  },
+  {
+   "qty": 1.0,
+   "name": "JAJA 10SZT",
+   "unit": "kg",
+   "size": null,
+   "expected": null
+  },
+  {
+   "qty": 1.0,
+   "name": "JAJA 10SZT",
+   "unit": "szt",
+   "size": 1,
+   "expected": [
+    10.0,
+    "szt"
+   ]
+  },
+  {
+   "qty": 1.0,
+   "name": "JAJA 10SZT",
+   "unit": null,
+   "size": null,
+   "expected": [
+    10.0,
+    "szt"
+   ]
+  },
+  {
+   "qty": 1.0,
+   "name": "WODA 6x0,5L",
+   "unit": "l",
+   "size": 1.0,
+   "expected": [
+    3.0,
+    "l"
+   ]
+  },
+  {
+   "qty": 1.0,
+   "name": "WODA 6x0,5L",
+   "unit": "kg",
+   "size": 0.15,
+   "expected": [
+    0.15,
+    "kg"
+   ]
+  },
+  {
+   "qty": 1.0,
+   "name": "WODA 6x0,5L",
+   "unit": "kg",
+   "size": null,
+   "expected": null
+  },
+  {
+   "qty": 1.0,
+   "name": "WODA 6x0,5L",
+   "unit": "szt",
+   "size": 1,
+   "expected": [
+    1.0,
+    "szt"
+   ]
+  },
+  {
+   "qty": 1.0,
+   "name": "WODA 6x0,5L",
+   "unit": null,
+   "size": null,
+   "expected": [
+    3.0,
+    "l"
+   ]
+  },
+  {
+   "qty": 2.0,
+   "name": "MLEKO 1L",
+   "unit": "l",
+   "size": 1.0,
+   "expected": [
+    2.0,
+    "l"
+   ]
+  },
+  {
+   "qty": 2.0,
+   "name": "MLEKO 1L",
+   "unit": "kg",
+   "size": 0.15,
+   "expected": [
+    0.3,
+    "kg"
+   ]
+  },
+  {
+   "qty": 2.0,
+   "name": "MLEKO 1L",
+   "unit": "kg",
+   "size": null,
+   "expected": null
+  },
+  {
+   "qty": 2.0,
+   "name": "MLEKO 1L",
+   "unit": "szt",
+   "size": 1,
+   "expected": [
+    2.0,
+    "szt"
+   ]
+  },
+  {
+   "qty": 2.0,
+   "name": "MLEKO 1L",
+   "unit": null,
+   "size": null,
+   "expected": [
+    2.0,
+    "l"
+   ]
+  },
+  {
+   "qty": 2.0,
+   "name": "SER 150G",
+   "unit": "l",
+   "size": 1.0,
+   "expected": [
+    2.0,
+    "l"
+   ]
+  },
+  {
+   "qty": 2.0,
+   "name": "SER 150G",
+   "unit": "kg",
+   "size": 0.15,
+   "expected": [
+    0.3,
+    "kg"
+   ]
+  },
+  {
+   "qty": 2.0,
+   "name": "SER 150G",
+   "unit": "kg",
+   "size": null,
+   "expected": [
+    0.3,
+    "kg"
+   ]
+  },
+  {
+   "qty": 2.0,
+   "name": "SER 150G",
+   "unit": "szt",
+   "size": 1,
+   "expected": [
+    2.0,
+    "szt"
+   ]
+  },
+  {
+   "qty": 2.0,
+   "name": "SER 150G",
+   "unit": null,
+   "size": null,
+   "expected": [
+    0.3,
+    "kg"
+   ]
+  },
+  {
+   "qty": 2.0,
+   "name": "BANANY LUZ",
+   "unit": "l",
+   "size": 1.0,
+   "expected": [
+    2.0,
+    "l"
+   ]
+  },
+  {
+   "qty": 2.0,
+   "name": "BANANY LUZ",
+   "unit": "kg",
+   "size": 0.15,
+   "expected": [
+    0.3,
+    "kg"
+   ]
+  },
+  {
+   "qty": 2.0,
+   "name": "BANANY LUZ",
+   "unit": "kg",
+   "size": null,
+   "expected": null
+  },
+  {
+   "qty": 2.0,
+   "name": "BANANY LUZ",
+   "unit": "szt",
+   "size": 1,
+   "expected": [
+    2.0,
+    "szt"
+   ]
+  },
+  {
+   "qty": 2.0,
+   "name": "BANANY LUZ",
+   "unit": null,
+   "size": null,
+   "expected": null
+  },
+  {
+   "qty": 2.0,
+   "name": "JAJA 10SZT",
+   "unit": "l",
+   "size": 1.0,
+   "expected": [
+    2.0,
+    "l"
+   ]
+  },
+  {
+   "qty": 2.0,
+   "name": "JAJA 10SZT",
+   "unit": "kg",
+   "size": 0.15,
+   "expected": [
+    0.3,
+    "kg"
+   ]
+  },
+  {
+   "qty": 2.0,
+   "name": "JAJA 10SZT",
+   "unit": "kg",
+   "size": null,
+   "expected": null
+  },
+  {
+   "qty": 2.0,
+   "name": "JAJA 10SZT",
+   "unit": "szt",
+   "size": 1,
+   "expected": [
+    20.0,
+    "szt"
+   ]
+  },
+  {
+   "qty": 2.0,
+   "name": "JAJA 10SZT",
+   "unit": null,
+   "size": null,
+   "expected": [
+    20.0,
+    "szt"
+   ]
+  },
+  {
+   "qty": 2.0,
+   "name": "WODA 6x0,5L",
+   "unit": "l",
+   "size": 1.0,
+   "expected": [
+    6.0,
+    "l"
+   ]
+  },
+  {
+   "qty": 2.0,
+   "name": "WODA 6x0,5L",
+   "unit": "kg",
+   "size": 0.15,
+   "expected": [
+    0.3,
+    "kg"
+   ]
+  },
+  {
+   "qty": 2.0,
+   "name": "WODA 6x0,5L",
+   "unit": "kg",
+   "size": null,
+   "expected": null
+  },
+  {
+   "qty": 2.0,
+   "name": "WODA 6x0,5L",
+   "unit": "szt",
+   "size": 1,
+   "expected": [
+    2.0,
+    "szt"
+   ]
+  },
+  {
+   "qty": 2.0,
+   "name": "WODA 6x0,5L",
+   "unit": null,
+   "size": null,
+   "expected": [
+    6.0,
+    "l"
+   ]
+  },
+  {
+   "qty": 0.734,
+   "name": "MLEKO 1L",
+   "unit": "l",
+   "size": 1.0,
+   "expected": [
+    0.734,
+    "l"
+   ]
+  },
+  {
+   "qty": 0.734,
+   "name": "MLEKO 1L",
+   "unit": "kg",
+   "size": 0.15,
+   "expected": [
+    0.734,
+    "kg"
+   ]
+  },
+  {
+   "qty": 0.734,
+   "name": "MLEKO 1L",
+   "unit": "kg",
+   "size": null,
+   "expected": [
+    0.734,
+    "kg"
+   ]
+  },
+  {
+   "qty": 0.734,
+   "name": "MLEKO 1L",
+   "unit": "szt",
+   "size": 1,
+   "expected": [
+    0.734,
+    "szt"
+   ]
+  },
+  {
+   "qty": 0.734,
+   "name": "MLEKO 1L",
+   "unit": null,
+   "size": null,
+   "expected": [
+    0.734,
+    "kg"
+   ]
+  },
+  {
+   "qty": 0.734,
+   "name": "SER 150G",
+   "unit": "l",
+   "size": 1.0,
+   "expected": [
+    0.734,
+    "l"
+   ]
+  },
+  {
+   "qty": 0.734,
+   "name": "SER 150G",
+   "unit": "kg",
+   "size": 0.15,
+   "expected": [
+    0.734,
+    "kg"
+   ]
+  },
+  {
+   "qty": 0.734,
+   "name": "SER 150G",
+   "unit": "kg",
+   "size": null,
+   "expected": [
+    0.734,
+    "kg"
+   ]
+  },
+  {
+   "qty": 0.734,
+   "name": "SER 150G",
+   "unit": "szt",
+   "size": 1,
+   "expected": [
+    0.734,
+    "szt"
+   ]
+  },
+  {
+   "qty": 0.734,
+   "name": "SER 150G",
+   "unit": null,
+   "size": null,
+   "expected": [
+    0.734,
+    "kg"
+   ]
+  },
+  {
+   "qty": 0.734,
+   "name": "BANANY LUZ",
+   "unit": "l",
+   "size": 1.0,
+   "expected": [
+    0.734,
+    "l"
+   ]
+  },
+  {
+   "qty": 0.734,
+   "name": "BANANY LUZ",
+   "unit": "kg",
+   "size": 0.15,
+   "expected": [
+    0.734,
+    "kg"
+   ]
+  },
+  {
+   "qty": 0.734,
+   "name": "BANANY LUZ",
+   "unit": "kg",
+   "size": null,
+   "expected": [
+    0.734,
+    "kg"
+   ]
+  },
+  {
+   "qty": 0.734,
+   "name": "BANANY LUZ",
+   "unit": "szt",
+   "size": 1,
+   "expected": [
+    0.734,
+    "szt"
+   ]
+  },
+  {
+   "qty": 0.734,
+   "name": "BANANY LUZ",
+   "unit": null,
+   "size": null,
+   "expected": [
+    0.734,
+    "kg"
+   ]
+  },
+  {
+   "qty": 0.734,
+   "name": "JAJA 10SZT",
+   "unit": "l",
+   "size": 1.0,
+   "expected": [
+    0.734,
+    "l"
+   ]
+  },
+  {
+   "qty": 0.734,
+   "name": "JAJA 10SZT",
+   "unit": "kg",
+   "size": 0.15,
+   "expected": [
+    0.734,
+    "kg"
+   ]
+  },
+  {
+   "qty": 0.734,
+   "name": "JAJA 10SZT",
+   "unit": "kg",
+   "size": null,
+   "expected": [
+    0.734,
+    "kg"
+   ]
+  },
+  {
+   "qty": 0.734,
+   "name": "JAJA 10SZT",
+   "unit": "szt",
+   "size": 1,
+   "expected": [
+    7.34,
+    "szt"
+   ]
+  },
+  {
+   "qty": 0.734,
+   "name": "JAJA 10SZT",
+   "unit": null,
+   "size": null,
+   "expected": [
+    0.734,
+    "kg"
+   ]
+  },
+  {
+   "qty": 0.734,
+   "name": "WODA 6x0,5L",
+   "unit": "l",
+   "size": 1.0,
+   "expected": [
+    2.202,
+    "l"
+   ]
+  },
+  {
+   "qty": 0.734,
+   "name": "WODA 6x0,5L",
+   "unit": "kg",
+   "size": 0.15,
+   "expected": [
+    0.734,
+    "kg"
+   ]
+  },
+  {
+   "qty": 0.734,
+   "name": "WODA 6x0,5L",
+   "unit": "kg",
+   "size": null,
+   "expected": [
+    0.734,
+    "kg"
+   ]
+  },
+  {
+   "qty": 0.734,
+   "name": "WODA 6x0,5L",
+   "unit": "szt",
+   "size": 1,
+   "expected": [
+    0.734,
+    "szt"
+   ]
+  },
+  {
+   "qty": 0.734,
+   "name": "WODA 6x0,5L",
+   "unit": null,
+   "size": null,
+   "expected": [
+    0.734,
+    "kg"
+   ]
+  },
+  {
+   "qty": 3.0,
+   "name": "MLEKO 1L",
+   "unit": "l",
+   "size": 1.0,
+   "expected": [
+    3.0,
+    "l"
+   ]
+  },
+  {
+   "qty": 3.0,
+   "name": "MLEKO 1L",
+   "unit": "kg",
+   "size": 0.15,
+   "expected": [
+    0.44999999999999996,
+    "kg"
+   ]
+  },
+  {
+   "qty": 3.0,
+   "name": "MLEKO 1L",
+   "unit": "kg",
+   "size": null,
+   "expected": null
+  },
+  {
+   "qty": 3.0,
+   "name": "MLEKO 1L",
+   "unit": "szt",
+   "size": 1,
+   "expected": [
+    3.0,
+    "szt"
+   ]
+  },
+  {
+   "qty": 3.0,
+   "name": "MLEKO 1L",
+   "unit": null,
+   "size": null,
+   "expected": [
+    3.0,
+    "l"
+   ]
+  },
+  {
+   "qty": 3.0,
+   "name": "SER 150G",
+   "unit": "l",
+   "size": 1.0,
+   "expected": [
+    3.0,
+    "l"
+   ]
+  },
+  {
+   "qty": 3.0,
+   "name": "SER 150G",
+   "unit": "kg",
+   "size": 0.15,
+   "expected": [
+    0.44999999999999996,
+    "kg"
+   ]
+  },
+  {
+   "qty": 3.0,
+   "name": "SER 150G",
+   "unit": "kg",
+   "size": null,
+   "expected": [
+    0.44999999999999996,
+    "kg"
+   ]
+  },
+  {
+   "qty": 3.0,
+   "name": "SER 150G",
+   "unit": "szt",
+   "size": 1,
+   "expected": [
+    3.0,
+    "szt"
+   ]
+  },
+  {
+   "qty": 3.0,
+   "name": "SER 150G",
+   "unit": null,
+   "size": null,
+   "expected": [
+    0.44999999999999996,
+    "kg"
+   ]
+  },
+  {
+   "qty": 3.0,
+   "name": "BANANY LUZ",
+   "unit": "l",
+   "size": 1.0,
+   "expected": [
+    3.0,
+    "l"
+   ]
+  },
+  {
+   "qty": 3.0,
+   "name": "BANANY LUZ",
+   "unit": "kg",
+   "size": 0.15,
+   "expected": [
+    0.44999999999999996,
+    "kg"
+   ]
+  },
+  {
+   "qty": 3.0,
+   "name": "BANANY LUZ",
+   "unit": "kg",
+   "size": null,
+   "expected": null
+  },
+  {
+   "qty": 3.0,
+   "name": "BANANY LUZ",
+   "unit": "szt",
+   "size": 1,
+   "expected": [
+    3.0,
+    "szt"
+   ]
+  },
+  {
+   "qty": 3.0,
+   "name": "BANANY LUZ",
+   "unit": null,
+   "size": null,
+   "expected": null
+  },
+  {
+   "qty": 3.0,
+   "name": "JAJA 10SZT",
+   "unit": "l",
+   "size": 1.0,
+   "expected": [
+    3.0,
+    "l"
+   ]
+  },
+  {
+   "qty": 3.0,
+   "name": "JAJA 10SZT",
+   "unit": "kg",
+   "size": 0.15,
+   "expected": [
+    0.44999999999999996,
+    "kg"
+   ]
+  },
+  {
+   "qty": 3.0,
+   "name": "JAJA 10SZT",
+   "unit": "kg",
+   "size": null,
+   "expected": null
+  },
+  {
+   "qty": 3.0,
+   "name": "JAJA 10SZT",
+   "unit": "szt",
+   "size": 1,
+   "expected": [
+    30.0,
+    "szt"
+   ]
+  },
+  {
+   "qty": 3.0,
+   "name": "JAJA 10SZT",
+   "unit": null,
+   "size": null,
+   "expected": [
+    30.0,
+    "szt"
+   ]
+  },
+  {
+   "qty": 3.0,
+   "name": "WODA 6x0,5L",
+   "unit": "l",
+   "size": 1.0,
+   "expected": [
+    9.0,
+    "l"
+   ]
+  },
+  {
+   "qty": 3.0,
+   "name": "WODA 6x0,5L",
+   "unit": "kg",
+   "size": 0.15,
+   "expected": [
+    0.44999999999999996,
+    "kg"
+   ]
+  },
+  {
+   "qty": 3.0,
+   "name": "WODA 6x0,5L",
+   "unit": "kg",
+   "size": null,
+   "expected": null
+  },
+  {
+   "qty": 3.0,
+   "name": "WODA 6x0,5L",
+   "unit": "szt",
+   "size": 1,
+   "expected": [
+    3.0,
+    "szt"
+   ]
+  },
+  {
+   "qty": 3.0,
+   "name": "WODA 6x0,5L",
+   "unit": null,
+   "size": null,
+   "expected": [
+    9.0,
+    "l"
+   ]
+  }
+ ]
+}
