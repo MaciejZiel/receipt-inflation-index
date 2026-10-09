@@ -160,5 +160,5 @@ async function offlineStatus(): Promise<string> {
   const reg = await navigator.serviceWorker.getRegistration();
   if (!reg) return import.meta.env.DEV ? 'wyłączony w trybie deweloperskim' : 'jeszcze niegotowy (otwórz aplikację ponownie)';
   const keys = await caches.keys();
-  return keys.some((k) => k.startsWith('rii-')) && navigator.serviceWorker.controller ? 'gotowy – aplikacja działa bez internetu' : 'instalowanie…';
+  return keys.some((k) => k.startsWith('rii:')) && navigator.serviceWorker.controller ? 'gotowy – aplikacja działa bez internetu' : 'instalowanie…';
 }
