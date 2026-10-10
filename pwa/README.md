@@ -1,7 +1,5 @@
 # Receipt Inflation Index – on-device PWA
 
-**Live: <https://maciejziel.github.io/receipt-inflation-index/>** (GitHub Pages, deployed from `main` by `.github/workflows/pages.yml`)
-
 An installable Progressive Web App (Android first, mobile UI in Polish) that does everything the
 Streamlit MVP does, but **entirely on the phone**: photograph a Polish receipt, read it with OCR in
 the browser, fix the result in an editable table, store it locally, and compare your personal food
@@ -84,34 +82,12 @@ Service workers / IndexedDB).
 
 ## Production hosting
 
-### GitHub Pages (the live site)
-
-`.github/workflows/pages.yml` runs on every push to `main` that touches `pwa/`, `data/` or the
-workflow (and on demand): `npm ci`, `npm test`, `npm run build` with
-`VITE_BASE=/receipt-inflation-index/`, then uploads `pwa/dist` and deploys it. Pages is enabled with
-the build type *GitHub Actions* (`gh api -X POST repos/OWNER/REPO/pages -f build_type=workflow`).
-The repository is private; the published site is public static content (the app, the OCR engine and
-model, the catalog, the official CPI data) and contains no user data – receipts stay in the browser
-of whoever uses the app.
-
-Under the project sub-path everything is relative to `/receipt-inflation-index/`: the service worker
-is registered as `./sw.js`, so its scope is `/receipt-inflation-index/` and it only controls this
-app; its cache names include that scope (`rii:/receipt-inflation-index/:<version>`) so other apps on
-the same `*.github.io` origin cannot collide with it. Keep in mind that IndexedDB and localStorage
-are per origin, so other Pages sites of the same GitHub account (same `maciejziel.github.io` origin)
-could technically read this app's data; use a custom domain if that matters.
-
-Verified on the live URL with Playwright (see [Verification](#verification-measured-2026-10-10)):
-the page loads, the manifest has no errors and Chrome reports it installable, the service worker
-controls the page, and after going offline the app reloads, shows the charts and runs OCR.
-
-`.github/workflows/ci.yml` runs the PWA tests and build and the Python tests on every pull request.
-
-### Other hosts
-
 `dist/` is a static site with relative URLs by default (`base: './'`), so any HTTPS static host
-works, at the domain root or under a sub-path. Examples: Cloudflare Pages, Netlify, or nginx/Caddy
-with TLS. Notes:
+works, at the domain root or under a sub-path. Examples: GitHub Pages, Cloudflare Pages, Netlify,
+or nginx/Caddy with TLS. `VITE_BASE=/some/path/ npm run build` switches to absolute asset URLs under
+a sub-path. The service worker's scope is the directory of `sw.js`, and its cache names include
+that scope, so several apps on one origin (for example `username.github.io/<repo>/`) do not
+interfere. Note that IndexedDB and localStorage are shared by the whole origin. Notes:
 
 - HTTPS is required (service worker, installability, camera capture).
 - Serve `sw.js` with `Cache-Control: no-cache` so updates are picked up. A new build changes the

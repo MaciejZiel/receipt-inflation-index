@@ -47,8 +47,6 @@ Optional Claude vision extractor: `export ANTHROPIC_API_KEY=...`. You can set th
 
 ## Mobile app (on-device PWA)
 
-**Live: <https://maciejziel.github.io/receipt-inflation-index/>** – open it in Chrome on Android and choose *Install app*.
-
 [`pwa/`](pwa/README.md) is an installable Progressive Web App for Android phones with a Polish UI.
 It runs the whole pipeline on the device: camera photo, canvas preprocessing, OCR with
 tesseract.js and the Polish model in a Web Worker, receipt detection with perspective correction, an
@@ -220,7 +218,7 @@ data/cpi/                   cached Eurostat CSV + metadata
 data/samples/               3 synthetic receipt PNGs + ground-truth JSON
 scripts/                    fetch_tessdata.sh, fetch_cpi.py, load_demo.py, generate_samples.py, evaluate.py
 tests/                      pytest suite
-.github/workflows/          CI (PWA tests + build, pytest) and the GitHub Pages deployment of pwa/
+.github/workflows/          CI: PWA tests + build, pytest
 pwa/                        on-device PWA (TypeScript port, tesseract.js OCR, IndexedDB) – see pwa/README.md
 docs/screenshots/           UI screenshots; docs/eval_results.json – latest evaluation
 3rdparty_licenses.md        third-party components and licenses
