@@ -70,7 +70,8 @@ def main() -> None:
     print("|---|---|---|---|---|---|---|---|")
     for r in rows:
         print(f"| {r['sample']} | {r['mode']} | {r['ocr_ms']} | {r['prep_ms']} | {r['items_found']} | "
-              f"{r['fully_correct']} | {r['store_ok']}/{r['date_ok']}/{r['total_ok']} | {r.get('corner_err_pct', '')} |")
+              f"{r['fully_correct']} | {r['store_ok']}/{r['date_ok']}/{r['total_ok']} | "
+              f"{r.get('corner_err_pct', '')} |")
     summary = {mode: aggregate(scores) for mode, scores in by_mode.items()}
     for mode, agg in summary.items():
         print(f"\n## {mode}")

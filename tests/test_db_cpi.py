@@ -63,3 +63,21 @@ def test_parse_jsonstat_fixture():
 def test_parse_jsonstat_error():
     with pytest.raises(ValueError):
         parse_jsonstat({"error": [{"status": 400}]})
+
+
+def test_parse_jsonstat_rejects_inconsistent_sizes():
+    # a size that disagrees with the category list would silently shift every value
+    doc = {"id": ["unit", "time"], "size": [1, 3], "value": [1.0, 2.0],
+           "dimension": {"unit": {"category": {"index": {"I25": 0}}},
+                         "time": {"category": {"index": {"2026-01": 0, "2026-02": 1}}}}}
+    with pytest.raises(ValueError, match="sizes"):
+        parse_jsonstat(doc)
+
+
+def test_whole_kilograms_of_loose_goods_get_a_price(tmp_path):
+    conn = db.connect(tmp_path / "t.db")
+    r = Receipt(store="Lidl", purchase_date=date(2026, 3, 1),
+                items=[LineItem("JABLKA LUZ", 2.0, 4.99, 9.98, weighed=True)])
+    db.save_receipt(conn, r)
+    row = db.items_frame(conn).iloc[0]
+    assert row["product_id"] == "jablka" and row["price_per_unit"] == pytest.approx(4.99)

@@ -52,7 +52,7 @@ class Catalog:
         self._choices = [a for a, _, _ in self._alias_index]
 
     @classmethod
-    def load(cls, path: Path = CATALOG_PATH) -> "Catalog":
+    def load(cls, path: Path = CATALOG_PATH) -> Catalog:
         raw = yaml.safe_load(path.read_text(encoding="utf-8"))
         products = [
             Product(id=p["id"], name=p["name"], unit=p["unit"], coicop=p["coicop"],
@@ -67,11 +67,11 @@ class Catalog:
             return Match(None, 0.0, "none")
         words = set(name.split())
         # 1) rules: every word of the alias present as a word of the name; longest alias wins
-        for alias, alias_words, product in self._alias_index:
+        for _, alias_words, product in self._alias_index:
             if alias_words <= words:
                 return Match(product, 100.0, "rule")
         # 1b) prefix rule for abbreviations such as "jog natur" / "pomid" (>= 4 chars)
-        for alias, alias_words, product in self._alias_index:
+        for _, alias_words, product in self._alias_index:
             if all(any(len(w) >= 3 and a.startswith(w) for w in words) for a in alias_words):
                 return Match(product, 95.0, "rule")
         # 2) fuzzy against all aliases

@@ -10,6 +10,8 @@ export interface LineItem {
   discount: number;
   /** VAT letter (A, B, C, ...) */
   ptu: string | null;
+  /** quantity printed as a weight, e.g. "2,000" */
+  weighed?: boolean;
 }
 
 export interface ParsedReceipt {

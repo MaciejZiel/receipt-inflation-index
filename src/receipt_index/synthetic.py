@@ -263,7 +263,7 @@ def load_demo(conn, months: int = 12, seed: int = 7) -> int:
 
     db.delete_synthetic(conn)
     n = 0
-    for r, ids in generate(months=months, seed=seed):
+    for r, _ in generate(months=months, seed=seed):
         db.save_receipt(conn, r, is_synthetic=True, source_name="synthetic-generator")
         n += 1
     return n

@@ -7,15 +7,15 @@ from dataclasses import dataclass
 
 BASE_UNITS = ("kg", "l", "szt")
 
-# number followed by a unit, e.g. "1L", "0,5 l", "500G", "200ML", "10SZT", "1KG"
+# number followed by a unit, e.g. "1L", "0,5 l", "500G", "500GR", "25DAG", "200ML", "10SZT", "1KG"
 _SIZE_RE = re.compile(
-    r"(?<![\w,.])(?P<num>\d+(?:[.,]\d+)?)\s*(?P<unit>kg|g|ml|l|szt|sz)\b",
+    r"(?<![\w,.])(?P<num>\d+(?:[.,]\d+)?)\s*(?P<unit>kg|dag|gr|g|ml|l|szt|sz)\b",
     re.IGNORECASE,
 )
-_MULTI_RE = re.compile(r"(?P<n>\d+)\s*[x×]\s*(?P<num>\d+(?:[.,]\d+)?)\s*(?P<unit>kg|g|ml|l)\b", re.I)
+_MULTI_RE = re.compile(r"(?P<n>\d+)\s*[x×]\s*(?P<num>\d+(?:[.,]\d+)?)\s*(?P<unit>kg|dag|gr|g|ml|l)\b", re.I)
 
-_TO_BASE = {"kg": ("kg", 1.0), "g": ("kg", 0.001), "l": ("l", 1.0), "ml": ("l", 0.001),
-            "szt": ("szt", 1.0), "sz": ("szt", 1.0)}
+_TO_BASE = {"kg": ("kg", 1.0), "dag": ("kg", 0.01), "gr": ("kg", 0.001), "g": ("kg", 0.001),
+            "l": ("l", 1.0), "ml": ("l", 0.001), "szt": ("szt", 1.0), "sz": ("szt", 1.0)}
 
 
 @dataclass(frozen=True)
@@ -46,10 +46,13 @@ def is_weighed(quantity: float) -> bool:
 
 
 def base_quantity(quantity: float, size: Size | None, catalog_unit: str | None,
-                  catalog_size: float | None) -> tuple[float, str] | None:
+                  catalog_size: float | None, weighed: bool = False) -> tuple[float, str] | None:
     """Total amount bought expressed in the catalog's base unit.
 
     Priority: weighed items (qty in kg) > size parsed from the name > catalog default size.
+    ``weighed`` says the receipt line is a weight even though the number is whole (``2,000 kg``,
+    ``JABLKA LUZ 2,000``); it is only used when nothing else gives the amount, so it never overrides
+    a package size.
     Returns None when the amount cannot be determined in the catalog's unit.
     """
     unit = catalog_unit
@@ -61,4 +64,6 @@ def base_quantity(quantity: float, size: Size | None, catalog_unit: str | None,
         return quantity, "szt"
     if catalog_size and unit:
         return quantity * catalog_size, unit
+    if weighed and unit in (None, "kg"):
+        return quantity, "kg"
     return None

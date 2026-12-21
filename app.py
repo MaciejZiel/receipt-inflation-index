@@ -20,7 +20,7 @@ from receipt_index.models import LineItem, Receipt
 from receipt_index.normalize import default_catalog
 from receipt_index.synthetic import load_demo
 
-st.set_page_config(page_title="Receipt inflation index", page_icon="🧾", layout="wide")
+st.set_page_config(page_title="Receipt inflation index", page_icon=":material/receipt_long:", layout="wide")
 
 # Validated categorical slots 1-3 (blue, orange, aqua) – distinct for colour-blind readers.
 SERIES = ["#2a78d6", "#eb6834", "#1baf7a"]
@@ -39,6 +39,7 @@ def catalog():
 def plot_layout(fig: go.Figure, y_title: str, height: int = 420) -> go.Figure:
     fig.update_layout(
         height=height, margin=dict(l=10, r=10, t=30, b=10), hovermode="x unified",
+        paper_bgcolor="rgba(0,0,0,0)", plot_bgcolor="rgba(0,0,0,0)",
         legend=dict(orientation="h", yanchor="bottom", y=1.02, x=0),
         yaxis_title=y_title, xaxis_title=None,
     )
@@ -54,22 +55,23 @@ def items_df() -> pd.DataFrame:
 def synthetic_banner(df: pd.DataFrame) -> None:
     if not df.empty and df["is_synthetic"].astype(bool).any():
         share = df["is_synthetic"].astype(bool).mean()
-        st.warning(f"**Synthetic demo data** – {share:.0%} of the line items shown are generated, not real "
-                   "purchases. Their price trends are arbitrary generator parameters. Untick *Include synthetic "
-                   "demo data* in the sidebar to see only your own receipts.", icon="🧪")
+        st.warning(f"**Synthetic demo data.** {share:.0%} of these line items are generated, not real purchases, "
+                   "and their price trends are arbitrary. Untick *Include synthetic demo data* in the sidebar "
+                   "to see only your own receipts.")
 
 
 def sidebar() -> None:
     conn = get_conn()
     n, n_synth = db.count_receipts(conn)
-    st.sidebar.metric("Receipts stored", n, help=f"{n_synth} of them synthetic")
+    st.sidebar.markdown(f"**{n}** receipts stored" + (f", {n_synth} of them synthetic" if n_synth else ""))
     st.sidebar.checkbox("Include synthetic demo data", value=True, key="include_synth")
-    c1, c2 = st.sidebar.columns(2)
-    if c1.button("Load demo", help="Insert ~12 months of SYNTHETIC receipts", use_container_width=True):
+    if st.sidebar.button("Load demo data", help="Replace the demo set with ~12 months of SYNTHETIC receipts",
+                         width="stretch"):
         with st.spinner("Generating synthetic receipts…"):
             k = load_demo(conn)
         st.sidebar.success(f"Loaded {k} synthetic receipts")
-    if c2.button("Remove demo", disabled=n_synth == 0, use_container_width=True):
+    if st.sidebar.button("Remove demo data", disabled=n_synth == 0, width="stretch",
+                         help="Deletes only receipts flagged synthetic; your own receipts stay"):
         st.sidebar.info(f"Removed {db.delete_synthetic(conn)} synthetic receipts")
     st.sidebar.caption("Official data: Eurostat HICP (prc_hicp_minr), Poland, compiled by GUS.")
 
@@ -78,7 +80,7 @@ def sidebar() -> None:
 
 def page_scan() -> None:
     st.title("Scan a receipt")
-    st.caption("Photo → OCR / extraction → review & correct → save. Nothing is saved until you press *Save*.")
+    st.caption("Read a photo, check every line, then save. Nothing is stored until you press *Save receipt*.")
 
     extractors = available_extractors()
     left, right = st.columns([1, 2.6])
@@ -95,7 +97,7 @@ def page_scan() -> None:
                 pick = st.selectbox("Sample (SYNTHETIC)", samples, format_func=lambda p: p.stem)
                 image_bytes, image_name = pick.read_bytes(), pick.name
             else:
-                st.info("No samples – run `uv run python scripts/generate_samples.py`.")
+                st.info("No bundled samples found. Run `uv run python scripts/generate_samples.py` to render them.")
         ext_name = st.radio("Extractor", list(extractors), format_func=extractors.get)
         if "claude" not in extractors:
             st.caption(f"Claude vision extractor ({ANTHROPIC_MODEL}) is disabled: set `ANTHROPIC_API_KEY` "
@@ -103,23 +105,25 @@ def page_scan() -> None:
         go_btn = st.button("Extract", type="primary", disabled=image_bytes is None)
         manual_btn = st.button("Enter manually instead")
         if image_bytes:
-            st.image(image_bytes, caption=image_name, use_container_width=True)
+            st.image(image_bytes, caption=image_name, width="stretch")
 
-    if go_btn and image_bytes:
-        try:
-            with st.spinner("Reading receipt…"):
-                st.session_state["receipt"] = get_extractor(ext_name).extract(image_bytes)
-                st.session_state["receipt_name"] = image_name
-        except ExtractorUnavailable as e:
-            st.error(f"Extractor unavailable: {e}")
-    if manual_btn:
-        st.session_state["receipt"] = Receipt(extractor="manual", items=[LineItem("", 1, 0.0, 0.0)])
-        st.session_state["receipt_name"] = None
-
-    receipt: Receipt | None = st.session_state.get("receipt")
     with right:
+        if go_btn and image_bytes:
+            try:
+                with st.spinner("Reading receipt…"):
+                    st.session_state["receipt"] = get_extractor(ext_name).extract(image_bytes)
+                    st.session_state["receipt_name"] = image_name
+            except ExtractorUnavailable as e:
+                st.error(f"Extractor unavailable: {e}. Pick another extractor or enter the receipt manually.")
+        if manual_btn:
+            st.session_state["receipt"] = Receipt(extractor="manual", items=[LineItem("", 1, 0.0, 0.0)])
+            st.session_state["receipt_name"] = None
+
+        receipt: Receipt | None = st.session_state.get("receipt")
         if receipt is None:
-            st.info("Choose an image and press **Extract**.")
+            st.markdown("#### Nothing to review yet")
+            st.caption("Upload a photo or pick a bundled sample, then press **Extract**. "
+                       "The lines it finds show up here as an editable table.")
             return
         review_receipt(receipt)
 
@@ -129,7 +133,7 @@ def review_receipt(receipt: Receipt) -> None:
     names = {p.id: p.name for p in cat.products}
     options = [UNMATCHED] + list(names.values())
     st.subheader("Review extracted items")
-    st.caption(f"Extractor: `{receipt.extractor}`. Edit any cell, add or delete rows, fix the product mapping.")
+    st.caption(f"Read by `{receipt.extractor}`. Edit any cell, add or delete rows, fix the product mapping.")
     for w in receipt.warnings:
         st.warning(w)
 
@@ -144,9 +148,9 @@ def review_receipt(receipt: Receipt) -> None:
         rows.append({"raw_name": it.raw_name, "product": m.product.name if m.product else UNMATCHED,
                      "match": f"{m.method} {m.score:.0f}" if m.product else "–",
                      "quantity": it.quantity, "unit_price": it.unit_price, "total": it.total,
-                     "discount": it.discount, "ptu": it.ptu or ""})
+                     "discount": it.discount, "ptu": it.ptu or "", "weighed": it.weighed})
     edited = st.data_editor(
-        pd.DataFrame(rows), num_rows="dynamic", use_container_width=True, key=f"editor_{id(receipt)}",
+        pd.DataFrame(rows), num_rows="dynamic", width="stretch", key=f"editor_{id(receipt)}",
         column_config={
             "raw_name": st.column_config.TextColumn("Name on receipt", required=True, width="medium"),
             "product": st.column_config.SelectboxColumn("Canonical product", options=options, required=True),
@@ -157,13 +161,14 @@ def review_receipt(receipt: Receipt) -> None:
             "total": st.column_config.NumberColumn("Line total", min_value=0.0, format="%.2f"),
             "discount": st.column_config.NumberColumn("Discount", min_value=0.0, format="%.2f"),
             "ptu": st.column_config.TextColumn("PTU", max_chars=1),
+            "weighed": st.column_config.CheckboxColumn("By weight", help="Quantity is in kg (loose goods)"),
         },
     )
     edited = edited.dropna(subset=["raw_name"])
     paid = float((edited["total"].fillna(0) - edited["discount"].fillna(0)).sum())
     diff = paid - total
     (st.success if abs(diff) < 0.011 else st.warning)(
-        f"Sum of items after discounts: **{paid:.2f} PLN** vs receipt total **{total:.2f} PLN** (diff {diff:+.2f})"
+        f"Items after discounts: **{paid:.2f} PLN**, receipt total: **{total:.2f} PLN** (difference {diff:+.2f})"
     )
     with st.expander("Raw extractor output"):
         st.code(receipt.raw_text or "(none)", language="text")
@@ -175,7 +180,8 @@ def review_receipt(receipt: Receipt) -> None:
             if not str(r["raw_name"]).strip():
                 continue
             it = LineItem(str(r["raw_name"]).strip(), float(r["quantity"] or 0), float(r["unit_price"] or 0),
-                          float(r["total"] or 0), float(r["discount"] or 0), (r.get("ptu") or None))
+                          float(r["total"] or 0), float(r["discount"] or 0), (r.get("ptu") or None),
+                          weighed=r.get("weighed") in (True, 1))  # new rows hold None or NaN
             items.append(it)
             auto = cat.match(it.raw_name).product
             chosen = name_to_id.get(r["product"])
@@ -198,7 +204,7 @@ def page_prices() -> None:
     st.title("Products & price history")
     df = items_df()
     if df.empty:
-        st.info("No receipts yet. Scan one, or press **Load demo** in the sidebar for synthetic data.")
+        st.info("No receipts yet. Scan one, or press **Load demo data** in the sidebar to try it on synthetic data.")
         return
     synthetic_banner(df)
     cat = catalog()
@@ -208,14 +214,25 @@ def page_prices() -> None:
     rows = []
     for pid, g in tracked.groupby("product_id"):
         p = cat.by_id[pid]
-        monthly = g.groupby("month").apply(lambda x: x["paid"].sum() / x["base_qty"].sum(), include_groups=False)
+        monthly = g.groupby("month")[["paid", "base_qty"]].sum().pipe(lambda m: m["paid"] / m["base_qty"])
         rows.append({"product": p.name, "group": cat.coicop_groups.get(p.coicop, p.coicop),
                      "unit": f"PLN/{p.unit}", "purchases": len(g), "spend_PLN": round(g["paid"].sum(), 2),
                      "first_month_price": round(monthly.iloc[0], 2), "last_month_price": round(monthly.iloc[-1], 2),
                      "change_pct": round((monthly.iloc[-1] / monthly.iloc[0] - 1) * 100, 1), "id": pid})
     summary_df = pd.DataFrame(rows).sort_values("spend_PLN", ascending=False)
-    st.dataframe(summary_df.drop(columns="id"), use_container_width=True, hide_index=True,
-                 column_config={"change_pct": st.column_config.NumberColumn("change %", format="%+.1f")})
+    st.dataframe(summary_df.drop(columns="id"), width="stretch", hide_index=True,
+                 column_config={
+                     "product": st.column_config.TextColumn("Product"),
+                     "group": st.column_config.TextColumn("Food group"),
+                     "unit": st.column_config.TextColumn("Unit"),
+                     "purchases": st.column_config.NumberColumn("Lines"),
+                     "spend_PLN": st.column_config.NumberColumn("Spent (PLN)", format="%.2f"),
+                     "first_month_price": st.column_config.NumberColumn("First month", format="%.2f",
+                                                                        help="Average over all stores"),
+                     "last_month_price": st.column_config.NumberColumn("Last month", format="%.2f",
+                                                                       help="Average over all stores"),
+                     "change_pct": st.column_config.NumberColumn("Change %", format="%+.1f"),
+                 })
 
     pid = st.selectbox("Price history for", summary_df["id"], format_func=lambda i: cat.by_id[i].name)
     p = cat.by_id[pid]
@@ -224,23 +241,25 @@ def page_prices() -> None:
     for k, (store, gs) in enumerate(sorted(g.groupby("store", dropna=False), key=lambda t: str(t[0]))):
         fig.add_scatter(x=gs["purchase_date"], y=gs["price_per_unit"], mode="markers", name=str(store),
                         marker=dict(size=8, color=SERIES[k % 3], line=dict(width=1, color="white")),
-                        customdata=gs[["raw_name"]], hovertemplate="%{customdata[0]}: %{y:.2f}<extra>%{fullData.name}</extra>")
-    m = g.groupby("month").apply(lambda x: x["paid"].sum() / x["base_qty"].sum(), include_groups=False)
-    fig.add_scatter(x=m.index.to_timestamp() + pd.Timedelta(days=14), y=m.values, mode="lines", name="monthly average",
-                    line=dict(width=2, color="#52514e"), hovertemplate="monthly avg: %{y:.2f}<extra></extra>")
-    st.plotly_chart(plot_layout(fig, f"PLN per {p.unit}"), use_container_width=True)
+                        customdata=gs[["raw_name"]],
+                        hovertemplate="%{customdata[0]}: %{y:.2f}<extra>%{fullData.name}</extra>")
+    m = g.groupby("month")[["paid", "base_qty"]].sum().pipe(lambda m: m["paid"] / m["base_qty"])
+    fig.add_scatter(x=m.index.to_timestamp() + pd.Timedelta(days=14), y=m.values, mode="lines",
+                    name="monthly average", line=dict(width=2, color="#52514e"),
+                    hovertemplate="monthly avg: %{y:.2f}<extra></extra>")
+    st.plotly_chart(plot_layout(fig, f"PLN per {p.unit}"), width="stretch")
     st.caption("The grey line pools all stores, so it also moves when you shop at a pricier store. "
                "The inflation index avoids that by comparing each product in each store with itself.")
 
     with st.expander("How raw receipt names were mapped to this product"):
         st.dataframe(g.groupby(["raw_name", "match_method"]).size().rename("lines").reset_index(),
-                     use_container_width=True, hide_index=True)
+                     width="stretch", hide_index=True)
     untracked = df[df["product_id"].isna()]
     if len(untracked):
         with st.expander(f"Untracked lines ({len(untracked)}) – not in the catalog or amount unknown"):
             st.dataframe(untracked[["purchase_date", "store", "raw_name", "paid"]], hide_index=True)
     with st.expander("Receipts"):
-        st.dataframe(db.receipts_frame(get_conn()), use_container_width=True, hide_index=True)
+        st.dataframe(db.receipts_frame(get_conn()), width="stretch", hide_index=True)
 
 
 # ------------------------------------------------------------------ page: index
@@ -267,28 +286,31 @@ def page_index() -> None:
         c1.error("No official CPI data available (no cache and no successful fetch). "
                  "Run `uv run python scripts/fetch_cpi.py` or press *Refresh official data*.")
     else:
+        updated = str(data.meta.get("eurostat_updated", "?"))[:10]
+        fetched = str(data.meta.get("fetched_at", "?"))[:10]
         c1.caption(f"Official series: {data.meta.get('source', cpi.SOURCE_LABEL)}. "
-                   f"Eurostat update {data.meta.get('eurostat_updated', '?')}, fetched {data.meta.get('fetched_at', '?')}.")
+                   f"Eurostat update {updated}, fetched {fetched}.")
 
     if df.empty:
-        st.info("No receipts yet. Scan one, or press **Load demo** in the sidebar for synthetic data.")
+        st.info("No receipts yet. Scan one, or press **Load demo data** in the sidebar to try it on synthetic data.")
         return
     synthetic_banner(df)
     idx = personal_index(df)
     if len(idx) < 2:
-        st.info("Need purchases in at least two different months to compute an index.")
+        st.info(f"The index needs purchases in at least two different months; so far there is only {idx.index[0]}."
+                if len(idx) else "None of the stored lines is a tracked product with a known amount yet.")
         return
     official = data.series("CP011", "I25") if data else None
     s = summary(idx, official)
 
-    m1, m2, m3, m4 = st.columns(4)
-    m1.metric("Personal index change", f"{s['personal_change_pct']:+.1f}%",
-              help=f"{s['start']} → {s['end']}, chain-linked, your spending weights")
+    lines = [f"Your food prices: **{s['personal_change_pct']:+.1f}%** from {s['start']} to {s['end']} "
+             f"({len(idx)} months, {int(df['product_id'].nunique())} tracked products, weighted by your spending)."]
     if "official_change_pct" in s:
-        m2.metric("Official HICP food, same window", f"{s['official_change_pct']:+.1f}%",
-                  help=f"{s['common_start']} → {s['common_end']}")
-        m3.metric("Gap (personal − official)", f"{s['personal_change_common_pct'] - s['official_change_pct']:+.1f} pp")
-    m4.metric("Months / products", f"{len(idx)} / {int(df['product_id'].nunique())}")
+        gap = s["personal_change_common_pct"] - s["official_change_pct"]
+        lines.append(f"Official HICP food for Poland from {s['common_start']} to {s['common_end']}: "
+                     f"**{s['official_change_pct']:+.1f}%**, against **{s['personal_change_common_pct']:+.1f}%** "
+                     f"for you over the same months, a gap of **{gap:+.1f} pp**.")
+    st.markdown("  \n".join(lines))
 
     base = idx.index[0]
     fig = go.Figure()
@@ -305,7 +327,7 @@ def page_index() -> None:
     elif official is not None:
         st.warning(f"Official series does not cover the base month {base}; showing personal index only.")
     fig.add_hline(y=100, line=dict(width=1, color="rgba(128,128,128,0.5)", dash="dot"))
-    st.plotly_chart(plot_layout(fig, f"Index, {base} = 100"), use_container_width=True)
+    st.plotly_chart(plot_layout(fig, f"Index, {base} = 100"), width="stretch")
     if official is not None and len(official) and official.index.max() < idx.index.max():
         st.caption(f"Official data currently ends at {official.index.max()}; later months are not yet published.")
 
@@ -314,26 +336,29 @@ def page_index() -> None:
         if off_rebased is not None:
             t["official_rebased"] = off_rebased
         t.index = t.index.astype(str)
-        st.dataframe(t.round(2), use_container_width=True)
+        st.dataframe(t.round(2), width="stretch")
 
     st.subheader("Where your money goes")
     cat = catalog()
     w = expenditure_weights(df)
     groups = (w.groupby(lambda pid: cat.by_id[pid].coicop).sum() * 100).sort_values()
-    wfig = go.Figure(go.Bar(x=groups.values, y=[cat.coicop_groups.get(c, c) for c in groups.index], orientation="h",
+    wfig = go.Figure(go.Bar(x=groups.values, y=[cat.coicop_groups.get(c, c) for c in groups.index],
+                            orientation="h",
                             marker=dict(color=SERIES[0], cornerradius=4),
                             text=[f"{v:.1f}%" for v in groups.values], textposition="outside",
                             hovertemplate="%{y}: %{x:.1f}% of tracked spend<extra></extra>"))
     wfig.update_layout(hovermode="closest")
     st.plotly_chart(plot_layout(wfig, None, height=380).update_xaxes(title="share of tracked spending, %"),
-                    use_container_width=True)
+                    width="stretch")
 
     st.subheader("By food group")
     sub = category_indices(df, {p.id: p.coicop for p in cat.products})
     if not sub.empty and data is not None:
-        code = st.selectbox("COICOP subgroup", list(sub.columns), format_func=lambda c: f"{c} – {cat.coicop_groups.get(c, c)}")
+        code = st.selectbox("COICOP subgroup", list(sub.columns),
+                            format_func=lambda c: f"{c} – {cat.coicop_groups.get(c, c)}")
         gfig = go.Figure()
-        gfig.add_scatter(x=sub.index.to_timestamp(), y=sub[code], name="Personal", line=dict(width=2, color=SERIES[0]))
+        gfig.add_scatter(x=sub.index.to_timestamp(), y=sub[code], name="Personal",
+                         line=dict(width=2, color=SERIES[0]))
         og = data.series(code, "I25")
         if base in og.index:
             og = rebase(og[og.index >= base], base)
@@ -341,7 +366,7 @@ def page_index() -> None:
                              line=dict(width=2, color=SERIES[1]))
         else:
             st.caption(f"No official series for {code} at {base}.")
-        st.plotly_chart(plot_layout(gfig, f"Index, {base} = 100", height=340), use_container_width=True)
+        st.plotly_chart(plot_layout(gfig, f"Index, {base} = 100", height=340), width="stretch")
 
 
 # ------------------------------------------------------------------ page: about
@@ -369,19 +394,19 @@ monthly series for Polish food prices.
         r = json.loads(res.read_text(encoding="utf-8"))
         st.subheader("Extraction accuracy on SYNTHETIC receipt images")
         summ = {k: v for k, v in r["summary"].items() if not k.endswith("errors")}
-        st.dataframe(pd.Series(summ, name="value").to_frame(), use_container_width=True)
+        st.dataframe(pd.Series(summ, name="value").to_frame(), width="stretch")
         if "stress" in r:
             st.markdown("Stress test (random synthetic receipts per image degradation level):")
-            st.dataframe(pd.DataFrame(r["stress"]).T, use_container_width=True)
+            st.dataframe(pd.DataFrame(r["stress"]).T, width="stretch")
         st.caption("Synthetic images are rendered from known ground truth – real phone photos of thermal "
                    "paper are harder. See README for limitations.")
 
 
 sidebar()
 pg = st.navigation([
-    st.Page(page_scan, title="Scan receipt", icon="📷", url_path="scan", default=True),
-    st.Page(page_prices, title="Products & prices", icon="🛒", url_path="prices"),
-    st.Page(page_index, title="Inflation index", icon="📈", url_path="index"),
-    st.Page(page_about, title="Method & accuracy", icon="ℹ️", url_path="about"),
+    st.Page(page_scan, title="Scan receipt", icon=":material/document_scanner:", default=True),
+    st.Page(page_prices, title="Products & prices", icon=":material/sell:", url_path="prices"),
+    st.Page(page_index, title="Inflation index", icon=":material/show_chart:", url_path="index"),
+    st.Page(page_about, title="Method & accuracy", icon=":material/menu_book:", url_path="about"),
 ])
 pg.run()

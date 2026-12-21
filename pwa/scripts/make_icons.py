@@ -53,7 +53,8 @@ def glyph(n: int, scale: float, mono: bool = False) -> tuple[Image.Image, Image.
     lw = max(2, int(n * 0.024))
     for k, frac in enumerate((0.15, 0.25, 0.35)):
         y = y0 + h * frac
-        d.rounded_rectangle([x0 + w * 0.17, y - lw / 2, x0 + w * (0.83 if k != 1 else 0.58), y + lw / 2], radius=lw / 2, fill=ink)
+        right = x0 + w * (0.83 if k != 1 else 0.58)
+        d.rounded_rectangle([x0 + w * 0.17, y - lw / 2, right, y + lw / 2], radius=lw / 2, fill=ink)
     pts = [(x0 + w * 0.16, y0 + h * 0.78), (x0 + w * 0.40, y0 + h * 0.60), (x0 + w * 0.60, y0 + h * 0.68),
            (x0 + w * 0.84, y0 + h * 0.46)]
     d.line(pts, fill=trend, width=int(lw * 1.9), joint="curve")

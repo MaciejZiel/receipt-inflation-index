@@ -39,6 +39,9 @@ def monthly_prices(items: pd.DataFrame, by_store: bool = True) -> pd.DataFrame:
     df = df.assign(month=df["purchase_date"].dt.to_period("M"))
     g = df.groupby(["month", "key"]).agg(paid=("paid", "sum"), qty=("base_qty", "sum"))
     prices = (g["paid"] / g["qty"]).unstack("key").sort_index()
+    # A month where the item was only got for free is not a price observation; treat it as missing
+    # so it is carried forward instead of turning the price relative into 0.
+    prices = prices.where(prices > 0)
     full = pd.period_range(prices.index.min(), prices.index.max(), freq="M")
     return prices.reindex(full)
 

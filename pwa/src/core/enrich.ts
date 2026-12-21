@@ -35,7 +35,7 @@ export function enrichItem(item: LineItem, catalog: Catalog, productId: string |
     match_method: method, match_score: score, base_qty: null, base_unit: null, price_per_unit: null,
   };
   if (product) {
-    const bq = baseQuantity(item.quantity, parseSize(item.raw_name), product.unit, product.size);
+    const bq = baseQuantity(item.quantity, parseSize(item.raw_name), product.unit, product.size, item.weighed ?? false);
     if (bq && bq[0] > 0) {
       row.base_qty = pyRound(bq[0], 4);
       row.base_unit = bq[1];

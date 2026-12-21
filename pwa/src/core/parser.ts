@@ -20,7 +20,7 @@ const MUL = '[x×X*]';
 const PL = 'A-Za-zĄĆĘŁŃÓŚŹŻąćęłńóśźż';
 
 const ITEM_RE = new RegExp(
-  `^(?<name>.*?\\S)\\s+(?<qty>${QTY})\\s*(?:szt\\.?|kg|op\\.?)?\\s*${MUL}\\s*` +
+  `^(?<name>.*?\\S)\\s+(?<qty>${QTY})\\s*(?<qunit>szt\\.?|kg|op\\.?)?\\s*${MUL}\\s*` +
   `(?<up>${PRICE})\\s+(?<total>${PRICE})\\s*(?<ptu>[A-GZ])?\\s*$`, 'iu');
 // Fallback when the multiplication sign was lost by OCR: NAME QTY UNIT_PRICE TOTAL [PTU]
 const ITEM_LOOSE_RE = new RegExp(
@@ -33,7 +33,7 @@ const ITEM_ROBUST_RE = new RegExp(
 const DISCOUNT_RE = new RegExp(
   `^(?:rabat|upust|opust|obni[zż]ka|promocja|zni[zż]ka)${B}.*?(?<amt>${PRICE})\\s*(?<ptu>[A-GZ])?${NW}*$`, 'iu');
 const TOTAL_RE = new RegExp(
-  `^${NW}*(?:SUMA|RAZEM|DO\\s+ZAP[LŁ]ATY)${NW}*(?:PLN)?${NW}*(?<amt>\\d{1,5}[.,]{1,2}\\s?\\d{2})${B}`, 'iu');
+  `^${NW}*(?:SUMA|RAZEM|DO\\s+ZAP[LŁ]ATY)${NW}*(?:PLN)?${NW}*(?<amt>(?:\\d{1,3}(?: \\d{3})+|\\d{1,5})[.,]{1,2}\\s?\\d{2})${B}`, 'iu');
 const DATE_RES = [
   /(?<y>20\d{2})[-./](?<m>\d{2})[-./](?<d>\d{2})/g,
   /(?<d>\d{2})[-./](?<m>\d{2})[-./](?<y>20\d{2})/g,
@@ -94,6 +94,15 @@ function denoise(line: string): string {
   return strip(line);
 }
 
+/**
+ * A quantity such as '2,000' is a weight only with more evidence: some tills print piece counts the
+ * same way. Accept it when 'kg' follows the quantity or the name marks loose goods ('LUZ').
+ */
+function printedAsWeight(qty: string, unit: string | undefined, name: string): boolean {
+  if (!/[.,]/.test(qty)) return false;
+  return (unit ?? '').toLowerCase() === 'kg' || /(?<![\p{L}\p{N}_])(luz|waga|wag)(?![\p{L}\p{N}_])/iu.test(stripAccents(name));
+}
+
 export function parseItemLine(line: string): LineItem | null {
   const fixed = fixNumbers(denoise(line));
   const m = ITEM_RE.exec(fixed) ?? ITEM_LOOSE_RE.exec(fixed) ?? ITEM_ROBUST_RE.exec(fixed);
@@ -123,7 +132,9 @@ export function parseItemLine(line: string): LineItem | null {
   }
   const name = cleanName(g.name);
   if (!name || !new RegExp(`[${PL}]{2,}`, 'u').test(name)) return null;
-  return lineItem(name, qty, up, total, 0, g.ptu ? g.ptu.toUpperCase() : null);
+  const item = lineItem(name, qty, up, total, 0, g.ptu ? g.ptu.toUpperCase() : null);
+  if (printedAsWeight(g.qty, g.qunit, name)) item.weighed = true;
+  return item;
 }
 
 function validDate(y: number, m: number, d: number): boolean {

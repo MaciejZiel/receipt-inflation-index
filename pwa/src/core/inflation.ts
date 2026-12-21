@@ -90,7 +90,8 @@ export function monthlyPrices(items: IndexItem[], byStore = true): PriceTable {
   const sortedKeys = [...keys].sort();
   const prices = months.map((m) => sortedKeys.map((k) => {
     const g = groups.get(`${m}|${k}`);
-    return g ? g.paid / g.qty : NaN;
+    // a month where the item was only got for free is not a price observation
+    return g && g.paid > 0 ? g.paid / g.qty : NaN;
   }));
   return { months, keys: sortedKeys, prices };
 }
