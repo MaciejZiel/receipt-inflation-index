@@ -77,3 +77,38 @@ def test_store_mix_shift_is_not_inflation():
     assert personal_index(df)["index"].tolist() == pytest.approx([100, 100])
     # pooled across stores the average price rises: that's the bias the default avoids
     assert personal_index(df, by_store=False)["index"].iloc[-1] > 100
+
+
+def test_chain_index_with_literal_numbers():
+    # Spend: a = 2.0 + 2.5 + 2.5 = 7, b = 10 + 9 + 12 = 31, so w_a = 7/38, w_b = 31/38.
+    # Feb link: (7 * 2.5/2.0 + 31 * 9/10) / 38   = 36.65 / 38    -> I = 96.4474
+    # Mar link: (7 * 2.5/2.5 + 31 * 12/9) / 38   = 48.3333 / 38  -> I = 122.6743
+    df = _items([
+        ("2026-01-05", "a", 2.0, 1), ("2026-02-05", "a", 2.5, 1), ("2026-03-05", "a", 2.5, 1),
+        ("2026-01-05", "b", 10.0, 1), ("2026-02-05", "b", 9.0, 1), ("2026-03-05", "b", 12.0, 1),
+    ])
+    idx = personal_index(df)
+    assert idx["index"].tolist() == pytest.approx([100, 96.4474, 122.6743], abs=1e-4)
+    assert idx["mom_pct"].iloc[1:].tolist() == pytest.approx([-3.5526, 27.1930], abs=1e-4)
+
+
+def test_year_on_year_needs_thirteen_months():
+    # One product, +1% every month: after 12 links the index is 100 * 1.01^12 = 112.6825.
+    df = _items([(f"{2025 + (m - 1) // 12}-{(m - 1) % 12 + 1:02d}-10", "a", 1.01 ** (m - 1), 1)
+                 for m in range(1, 14)])
+    idx = personal_index(df)
+    assert idx["index"].iloc[-1] == pytest.approx(112.6825, abs=1e-4)
+    assert idx["yoy_pct"].iloc[-1] == pytest.approx(12.6825, abs=1e-4)
+    assert idx["yoy_pct"].iloc[:-1].isna().all()
+
+
+def test_free_item_month_is_treated_as_missing():
+    # a: 2.0 -> free (fully discounted) -> 2.2; b: 10 every month. Spend: a 4.2, b 30.
+    df = _items([
+        ("2026-01-05", "a", 2.0, 1), ("2026-02-05", "a", 0.0, 1), ("2026-03-05", "a", 2.2, 1),
+        ("2026-01-05", "b", 10.0, 1), ("2026-02-05", "b", 10.0, 1), ("2026-03-05", "b", 10.0, 1),
+    ])
+    idx = personal_index(df)
+    wa, wb = 4.2 / 34.2, 30 / 34.2
+    # Feb: a carried forward at 2.0 (relative 1.0); Mar: 2.2 / 2.0 = 1.1.
+    assert idx["index"].tolist() == pytest.approx([100, 100, 100 * (wa * 1.1 + wb * 1.0)])
