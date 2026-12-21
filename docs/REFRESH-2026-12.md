@@ -40,8 +40,10 @@ Każdy potwierdzony testem, który przed poprawką nie przechodzi.
    miesięczną cenę 0, wskaźnik cenowy 0 i spadek indeksu o cały udział wagi produktu.
    Cena ≤ 0 nie jest obserwacją ceny, więc taki miesiąc trzeba traktować jak brak notowania.
 
-Poprawki 1–4 trzeba przenieść też do portu TypeScript w `pwa/src/core/`, żeby testy parytetu
-nadal mówiły prawdę.
+Poprawki 1–4 są też w porcie TypeScript (`pwa/src/core/`, testy w `pwa/tests/core.test.ts`).
+Fixtury parytetu nie wymagały regeneracji: żaden z ich przypadków nie trafiał w te błędy.
+Przy okazji `parse_jsonstat` sprawdza teraz `size` z odpowiedzi Eurostatu (wcześniej czytane i
+ignorowane), bo niezgodność przesunęłaby po cichu wszystkie wartości.
 
 ## Front (Streamlit)
 
@@ -50,7 +52,21 @@ nadal mówiły prawdę.
 - Brak motywu: domyślny czerwony akcent Streamlit, wykresy w innej palecie niż UI.
 - `use_container_width` jest przestarzałe w Streamlit 1.65 (ostrzeżenia w logu).
 
+## Wynik
+
+- pytest: 78 testów (42 funkcje), Vitest: 74 testy (7 plików), Ruff czysty z konfiguracją w
+  `pyproject.toml`.
+- `scripts/evaluate.py --stress 15` po zmianach daje identyczne `docs/eval_results.json`.
+- Streamlit: motyw (`.streamlit/config.toml`), ikony Material zamiast emoji, zdania z okresem
+  zamiast czterech kafli, błąd ekstraktora przy panelu przeglądu, nowe zrzuty w `docs/screenshots/`.
+- PWA: zbudowana i uruchomiona lokalnie (`npm run preview`), dane demo wczytują się, brak błędów
+  w konsoli i zapytań poza aplikację. Wygląd PWA zostawiony; zmieniona tylko animacja toastu.
+- README: 121 linii zamiast 230, poprawne liczby testów, lokalne demo PWA.
+
 ## Do decyzji Maćka
 
 - Publiczne demo PWA (GitHub Pages) zostało wyłączone świadomie. Nie przywracam go; lokalne demo
   działa i jest opisane w README.
+- Kafle z liczbami na ekranie „Inflacja” w PWA mają okres pod każdą liczbą, więc je zostawiłem.
+  Jeśli mają zniknąć jak w Streamlit, to osobna zmiana z nowymi zrzutami w `pwa/docs/`.
+- `ruff format` przeformatowałby 20 plików; nie robię tego bez zgody.
