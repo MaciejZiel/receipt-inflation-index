@@ -15,7 +15,7 @@ import json
 import urllib.parse
 import urllib.request
 from dataclasses import dataclass
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from itertools import product
 from pathlib import Path
 
@@ -60,6 +60,8 @@ def parse_jsonstat(doc: dict) -> pd.DataFrame:
     for dim in ids:
         index = doc["dimension"][dim]["category"]["index"]
         cats.append(sorted(index, key=index.get))
+    if [len(c) for c in cats] != sizes:
+        raise ValueError(f"JSON-stat sizes {sizes} do not match the category lists")
     values = doc.get("value", {})
     rows = []
     for flat, combo in enumerate(product(*cats)):
@@ -84,7 +86,7 @@ def fetch(since: str = "2018-01", timeout: float = 30.0) -> CpiData:
         "dataset": DATASET,
         "url": url,
         "eurostat_updated": doc.get("updated"),
-        "fetched_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
+        "fetched_at": datetime.now(UTC).isoformat(timespec="seconds"),
         "rows": len(df),
     }
     CPI_CACHE_DIR.mkdir(parents=True, exist_ok=True)

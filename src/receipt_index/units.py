@@ -14,8 +14,8 @@ _SIZE_RE = re.compile(
 )
 _MULTI_RE = re.compile(r"(?P<n>\d+)\s*[x×]\s*(?P<num>\d+(?:[.,]\d+)?)\s*(?P<unit>kg|dag|gr|g|ml|l)\b", re.I)
 
-_TO_BASE = {"kg": ("kg", 1.0), "dag": ("kg", 0.01), "gr": ("kg", 0.001), "g": ("kg", 0.001), "l": ("l", 1.0), "ml": ("l", 0.001),
-            "szt": ("szt", 1.0), "sz": ("szt", 1.0)}
+_TO_BASE = {"kg": ("kg", 1.0), "dag": ("kg", 0.01), "gr": ("kg", 0.001), "g": ("kg", 0.001),
+            "l": ("l", 1.0), "ml": ("l", 0.001), "szt": ("szt", 1.0), "sz": ("szt", 1.0)}
 
 
 @dataclass(frozen=True)

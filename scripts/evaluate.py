@@ -8,11 +8,9 @@ from __future__ import annotations
 
 import argparse
 import json
-from pathlib import Path
 
 from receipt_index.config import PROJECT_ROOT, SAMPLES_DIR
-from receipt_index.evaluation import (aggregate, heldout_normalization, load_truth, normalization_accuracy,
-                                     score_receipt)
+from receipt_index.evaluation import aggregate, heldout_normalization, load_truth, normalization_accuracy, score_receipt
 from receipt_index.extractors import TesseractExtractor
 
 
@@ -22,7 +20,7 @@ def stress(ext: TesseractExtractor, n: int) -> dict:
     import random
     from datetime import date, timedelta
 
-    from receipt_index.synthetic import make_receipt, render_image, render_text, ground_truth
+    from receipt_index.synthetic import ground_truth, make_receipt, render_image, render_text
 
     keys = ["item_recall_pct", "fully_correct_items_pct", "line_total_acc_pct", "quantity_acc_pct",
             "name_char_similarity_pct", "product_mapping_acc_pct", "receipt_total_acc_pct", "date_acc_pct"]
