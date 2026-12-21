@@ -67,13 +67,15 @@ const str = (x: number | null | undefined, digits = 2) =>
 const qtyStr = (q: number) => (Number.isInteger(q) ? String(q) : q.toFixed(3).replace('.', ','));
 const today = () => new Date().toISOString().slice(0, 10);
 
-function newRow(raw = '', qty = 1, up = 0, total = 0, discount = 0, ptu: string | null = null, fromOcr = false): Row {
+function newRow(raw = '', qty = 1, up = 0, total = 0, discount = 0, ptu: string | null = null, fromOcr = false,
+  weighed = false): Row {
   const matcher = currentMatcher();
   const fix = fromOcr ? matcher.fixName(raw) : undefined;
   const name = fix?.corrected ?? raw;
   const auto = matcher.match(name);
   return {
-    raw_name: name, quantity: qtyStr(qty), unit_price: str(up), total: str(total), discount: discount ? str(discount) : '',
+    // a whole-number weight keeps its decimals ('2,000') so the saved line is still read as kg
+    raw_name: name, quantity: weighed ? qty.toFixed(3).replace('.', ',') : qtyStr(qty), unit_price: str(up), total: str(total), discount: discount ? str(discount) : '',
     ptu: ptu ?? '', product: auto.product?.id ?? '', auto, manual: false, ocr_name: fromOcr ? raw : '', nameFixed: !!fix,
   };
 }
@@ -238,7 +240,7 @@ async function recognizeStep(root: HTMLElement, image: HTMLCanvasElement, quad: 
     if (cancelled) return;
     draft = {
       store: parsed.store ?? '', date: parsed.purchase_date ?? today(), total: str(parsed.total),
-      rows: parsed.items.map((i) => newRow(i.raw_name, i.quantity, i.unit_price, i.total, i.discount, i.ptu, true)),
+      rows: parsed.items.map((i) => newRow(i.raw_name, i.quantity, i.unit_price, i.total, i.discount, i.ptu, true, i.weighed)),
       rawText: text, warnings: parsed.warnings, ocrMs, prepMs, skewDeg: pre.skewDeg, cropped, sourceName: name,
       isSynthetic: name.startsWith('synthetic_'), preview: pre.canvas,
     };
@@ -376,7 +378,8 @@ function renderReview(root: HTMLElement, d: Draft): void {
     for (const r of d.rows) {
       if (!r.raw_name.trim()) continue;
       const it = { raw_name: r.raw_name.trim(), quantity: num(r.quantity) || 0, unit_price: num(r.unit_price) || 0,
-        total: num(r.total) || 0, discount: num(r.discount) || 0, ptu: r.ptu.trim().toUpperCase() || null };
+        total: num(r.total) || 0, discount: num(r.discount) || 0, ptu: r.ptu.trim().toUpperCase() || null,
+        weighed: /[.,]/.test(r.quantity) && Number.isInteger(num(r.quantity)) };
       // as in the Streamlit app: keep the automatic mapping (and its method/score) if unchanged
       items.push(enrichReviewed(it, matcher, r.product));
     }

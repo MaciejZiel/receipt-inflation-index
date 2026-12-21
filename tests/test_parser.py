@@ -97,6 +97,12 @@ def test_roundtrip_on_rendered_synthetic_receipts():
 def test_weight_printed_as_whole_kilograms_is_flagged():
     assert parse_item_line("JABLKA LUZ 2,000 x4,99 9,98C").weighed
     assert not parse_item_line("MLEKO UHT 3,2% 1L 2 x3,49 6,98C").weighed
+    assert parse_item_line("SCHAB 2,000 kg x21,99 43,98C").weighed
+
+
+def test_piece_count_printed_with_decimals_is_not_a_weight():
+    # some tills print every count as '1,000'; without 'kg' or 'LUZ' this stays a piece count
+    assert not parse_item_line("FILET Z KURCZAKA 1,000 x18,99 18,99C").weighed
 
 
 def test_total_with_thousands_separator():

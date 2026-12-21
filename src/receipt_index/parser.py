@@ -26,7 +26,7 @@ QTY = r"\d{1,4}(?:[.,]\d{1,3})?"
 MUL = r"[x×X*]"
 
 ITEM_RE = re.compile(
-    rf"^(?P<name>.*?\S)\s+(?P<qty>{QTY})\s*(?:szt\.?|kg|op\.?)?\s*{MUL}\s*"
+    rf"^(?P<name>.*?\S)\s+(?P<qty>{QTY})\s*(?P<qunit>szt\.?|kg|op\.?)?\s*{MUL}\s*"
     rf"(?P<up>{PRICE})\s+(?P<total>{PRICE})\s*(?P<ptu>[A-GZ])?\s*$",
     re.IGNORECASE,
 )
@@ -102,6 +102,18 @@ def _denoise(line: str) -> str:
     return line.strip().lstrip("([{.,:;'-_ ").strip()
 
 
+_LOOSE_RE = re.compile(r"\b(?:luz|waga|wag)\b", re.IGNORECASE)
+
+
+def _printed_as_weight(m: re.Match, name: str) -> bool:
+    """A quantity such as '2,000' is a weight only with more evidence: some tills print piece counts
+    the same way. Accept it when 'kg' follows the quantity or the name marks loose goods ('LUZ')."""
+    if not re.search(r"[.,]", m["qty"]):
+        return False
+    unit = (m.groupdict().get("qunit") or "").lower()
+    return unit == "kg" or bool(_LOOSE_RE.search(strip_accents(name)))
+
+
 def parse_item_line(line: str) -> LineItem | None:
     fixed = _fix_numbers(_denoise(line))
     m = ITEM_RE.match(fixed) or ITEM_LOOSE_RE.match(fixed) or ITEM_ROBUST_RE.match(fixed)
@@ -128,7 +140,7 @@ def parse_item_line(line: str) -> LineItem | None:
     if not name or not re.search(r"[A-Za-zĄĆĘŁŃÓŚŹŻąćęłńóśźż]{2,}", name):
         return None
     return LineItem(raw_name=name, quantity=qty, unit_price=up, total=total,
-                    ptu=(m["ptu"] or None) and m["ptu"].upper(), weighed=bool(re.search(r"[.,]", m["qty"])))
+                    ptu=(m["ptu"] or None) and m["ptu"].upper(), weighed=_printed_as_weight(m, name))
 
 
 def parse_date(text: str) -> date | None:

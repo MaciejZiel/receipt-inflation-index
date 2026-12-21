@@ -50,9 +50,9 @@ def base_quantity(quantity: float, size: Size | None, catalog_unit: str | None,
     """Total amount bought expressed in the catalog's base unit.
 
     Priority: weighed items (qty in kg) > size parsed from the name > catalog default size.
-    ``weighed`` says the receipt printed the quantity as a weight (``2,000``) even though it is a
-    whole number; it is only used when nothing else gives the amount, so a piece count printed with
-    decimals by some tills cannot override a package size.
+    ``weighed`` says the receipt line is a weight even though the number is whole (``2,000 kg``,
+    ``JABLKA LUZ 2,000``); it is only used when nothing else gives the amount, so it never overrides
+    a package size.
     Returns None when the amount cannot be determined in the catalog's unit.
     """
     unit = catalog_unit

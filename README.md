@@ -68,7 +68,7 @@ subgroups), `index.py`, `cpi.py` (Eurostat JSON-stat client) and `db.py` (SQLite
 ## Tests and measured accuracy
 
 ```bash
-uv run pytest                    # 78 tests (42 functions, some parametrized)
+uv run pytest                    # 79 tests (43 functions, some parametrized)
 cd pwa && npm test               # 74 Vitest tests, including parity with the Python code
 uv run python scripts/evaluate.py --stress 15
 ```

@@ -50,7 +50,7 @@ export function isWeighed(quantity: number): boolean {
 /**
  * Total amount bought expressed in the catalog's base unit.
  * Priority: weighed items (qty in kg) > size parsed from the name > catalog default size.
- * `weighed` (quantity printed as a weight, e.g. "2,000") is used only when nothing else gives the amount.
+ * `weighed` (a whole-number weight such as "JABLKA LUZ 2,000") is used only when nothing else gives the amount.
  */
 export function baseQuantity(quantity: number, size: Size | null, catalogUnit: string | null,
   catalogSize: number | null, weighed = false): [number, string] | null {

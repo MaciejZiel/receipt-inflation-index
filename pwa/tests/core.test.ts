@@ -30,6 +30,8 @@ describe('weighed items with whole kilograms', () => {
   it('never overrides a package size', () => {
     expect(baseQuantity(1, parseSize('MASLO 200G'), 'kg', 0.2, true)).toEqual([0.2, 'kg']);
     expect(parseItemLine('MLEKO UHT 3,2% 1L 2 x3,49 6,98C')?.weighed).toBeUndefined();
+    expect(parseItemLine('FILET Z KURCZAKA 1,000 x18,99 18,99C')?.weighed).toBeUndefined();
+    expect(parseItemLine('SCHAB 2,000 kg x21,99 43,98C')?.weighed).toBe(true);
   });
 });
 

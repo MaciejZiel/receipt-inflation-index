@@ -54,7 +54,7 @@ ignorowane), bo niezgodność przesunęłaby po cichu wszystkie wartości.
 
 ## Wynik
 
-- pytest: 78 testów (42 funkcje), Vitest: 74 testy (7 plików), Ruff czysty z konfiguracją w
+- pytest: 79 testów (43 funkcje), Vitest: 74 testy (7 plików), Ruff czysty z konfiguracją w
   `pyproject.toml`.
 - `scripts/evaluate.py --stress 15` po zmianach daje identyczne `docs/eval_results.json`.
 - Streamlit: motyw (`.streamlit/config.toml`), ikony Material zamiast emoji, zdania z okresem
@@ -70,3 +70,14 @@ ignorowane), bo niezgodność przesunęłaby po cichu wszystkie wartości.
 - Kafle z liczbami na ekranie „Inflacja” w PWA mają okres pod każdą liczbą, więc je zostawiłem.
   Jeśli mają zniknąć jak w Streamlit, to osobna zmiana z nowymi zrzutami w `pwa/docs/`.
 - `ruff format` przeformatowałby 20 plików; nie robię tego bez zgody.
+
+## Po przeglądzie kodu (`/code-review high`)
+
+Dwie uwagi, obie trafne i poprawione:
+
+1. „2,000” jako waga wymaga teraz dowodu: `kg` po ilości albo `LUZ`/`WAGA` w nazwie. Niektóre kasy
+   drukują liczbę sztuk jako „1,000”, a tacka filetu bez gramatury dostawałaby cenę za kg równą
+   cenie opakowania.
+2. W PWA flaga ginęła na ekranie przeglądu (ilość „2,000” zamieniała się w „2”). Teraz wiersz
+   pokazuje „2,000” i przy zapisie taka ilość jest czytana jako waga. Sprawdzone typami i testami
+   logiki; samego zapisu z ekranu przeglądu nie klikałem w przeglądarce.
