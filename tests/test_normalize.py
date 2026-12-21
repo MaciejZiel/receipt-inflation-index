@@ -53,3 +53,25 @@ def test_base_quantity():
     assert base_quantity(3, Size(0.05, "kg"), "szt", 1) == (3, "szt")  # rolls priced per piece
     assert base_quantity(1, None, "l", 1.0) == (1.0, "l")  # catalog default size
     assert base_quantity(1, None, "kg", None) is None  # unknown amount
+
+
+@pytest.mark.parametrize("name, expected", [
+    ("CHLEB ZYTNI 500GR", Size(0.5, "kg")),
+    ("SZYNKA WEDZONA 25DAG", Size(0.25, "kg")),
+    ("SER GOUDA 15 dag", Size(0.15, "kg")),
+    ("KAWA 250 gr.", Size(0.25, "kg")),
+])
+def test_grams_as_gr_and_dekagrams(name, expected):
+    assert parse_size(name) == expected
+
+
+def test_gr_prefix_of_a_word_is_not_grams():
+    assert parse_size("BULKA 2 GRAHAMKI") is None
+
+
+def test_whole_kilograms_of_loose_goods():
+    # a weighed line printed as "2,000" kg: no size in the name and no catalog default
+    assert base_quantity(2.0, None, "kg", None) is None
+    assert base_quantity(2.0, None, "kg", None, weighed=True) == (2.0, "kg")
+    # the flag never overrides a package size (some tills print piece counts as "1,000")
+    assert base_quantity(1.0, parse_size("MASLO 200G"), "kg", 0.2, weighed=True) == (0.2, "kg")

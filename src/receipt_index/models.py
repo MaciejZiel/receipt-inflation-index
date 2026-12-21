@@ -14,6 +14,7 @@ class LineItem:
     total: float
     discount: float = 0.0  # positive number, amount taken off `total`
     ptu: str | None = None  # VAT letter (A, B, C, ...)
+    weighed: bool = False  # quantity printed as a weight, e.g. "2,000"
 
     @property
     def paid(self) -> float:

@@ -144,7 +144,7 @@ def review_receipt(receipt: Receipt) -> None:
         rows.append({"raw_name": it.raw_name, "product": m.product.name if m.product else UNMATCHED,
                      "match": f"{m.method} {m.score:.0f}" if m.product else "–",
                      "quantity": it.quantity, "unit_price": it.unit_price, "total": it.total,
-                     "discount": it.discount, "ptu": it.ptu or ""})
+                     "discount": it.discount, "ptu": it.ptu or "", "weighed": it.weighed})
     edited = st.data_editor(
         pd.DataFrame(rows), num_rows="dynamic", use_container_width=True, key=f"editor_{id(receipt)}",
         column_config={
@@ -157,6 +157,7 @@ def review_receipt(receipt: Receipt) -> None:
             "total": st.column_config.NumberColumn("Line total", min_value=0.0, format="%.2f"),
             "discount": st.column_config.NumberColumn("Discount", min_value=0.0, format="%.2f"),
             "ptu": st.column_config.TextColumn("PTU", max_chars=1),
+            "weighed": st.column_config.CheckboxColumn("By weight", help="Quantity is in kg (loose goods)"),
         },
     )
     edited = edited.dropna(subset=["raw_name"])
@@ -175,7 +176,8 @@ def review_receipt(receipt: Receipt) -> None:
             if not str(r["raw_name"]).strip():
                 continue
             it = LineItem(str(r["raw_name"]).strip(), float(r["quantity"] or 0), float(r["unit_price"] or 0),
-                          float(r["total"] or 0), float(r["discount"] or 0), (r.get("ptu") or None))
+                          float(r["total"] or 0), float(r["discount"] or 0), (r.get("ptu") or None),
+                          weighed=r.get("weighed") in (True, 1))  # new rows hold None or NaN
             items.append(it)
             auto = cat.match(it.raw_name).product
             chosen = name_to_id.get(r["product"])

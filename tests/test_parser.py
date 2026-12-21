@@ -92,3 +92,13 @@ def test_roundtrip_on_rendered_synthetic_receipts():
             assert (p.quantity, p.unit_price, p.total, p.discount) == pytest.approx(
                 (t.quantity, t.unit_price, t.total, t.discount))
             assert p.raw_name == t.raw_name[: len(p.raw_name)]
+
+
+def test_weight_printed_as_whole_kilograms_is_flagged():
+    assert parse_item_line("JABLKA LUZ 2,000 x4,99 9,98C").weighed
+    assert not parse_item_line("MLEKO UHT 3,2% 1L 2 x3,49 6,98C").weighed
+
+
+def test_total_with_thousands_separator():
+    text = "LIDL\n2026-03-04\nPARAGON FISKALNY\nKAWA 1KG 1 x89,00 89,00A\nSUMA PLN 1 089,00\n"
+    assert parse_receipt_text(text).total == pytest.approx(1089.0)

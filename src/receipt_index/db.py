@@ -70,7 +70,7 @@ def enrich_item(item: LineItem, catalog: Catalog, product_id: str | None = None)
            "match_method": method, "match_score": score,
            "base_qty": None, "base_unit": None, "price_per_unit": None}
     if product:
-        bq = base_quantity(item.quantity, parse_size(item.raw_name), product.unit, product.size)
+        bq = base_quantity(item.quantity, parse_size(item.raw_name), product.unit, product.size, item.weighed)
         if bq and bq[0] > 0:
             row["base_qty"], row["base_unit"] = round(bq[0], 4), bq[1]
             row["price_per_unit"] = round(item.paid / bq[0], 4)

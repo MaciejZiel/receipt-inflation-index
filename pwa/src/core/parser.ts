@@ -33,7 +33,7 @@ const ITEM_ROBUST_RE = new RegExp(
 const DISCOUNT_RE = new RegExp(
   `^(?:rabat|upust|opust|obni[zż]ka|promocja|zni[zż]ka)${B}.*?(?<amt>${PRICE})\\s*(?<ptu>[A-GZ])?${NW}*$`, 'iu');
 const TOTAL_RE = new RegExp(
-  `^${NW}*(?:SUMA|RAZEM|DO\\s+ZAP[LŁ]ATY)${NW}*(?:PLN)?${NW}*(?<amt>\\d{1,5}[.,]{1,2}\\s?\\d{2})${B}`, 'iu');
+  `^${NW}*(?:SUMA|RAZEM|DO\\s+ZAP[LŁ]ATY)${NW}*(?:PLN)?${NW}*(?<amt>(?:\\d{1,3}(?: \\d{3})+|\\d{1,5})[.,]{1,2}\\s?\\d{2})${B}`, 'iu');
 const DATE_RES = [
   /(?<y>20\d{2})[-./](?<m>\d{2})[-./](?<d>\d{2})/g,
   /(?<d>\d{2})[-./](?<m>\d{2})[-./](?<y>20\d{2})/g,
@@ -123,7 +123,9 @@ export function parseItemLine(line: string): LineItem | null {
   }
   const name = cleanName(g.name);
   if (!name || !new RegExp(`[${PL}]{2,}`, 'u').test(name)) return null;
-  return lineItem(name, qty, up, total, 0, g.ptu ? g.ptu.toUpperCase() : null);
+  const item = lineItem(name, qty, up, total, 0, g.ptu ? g.ptu.toUpperCase() : null);
+  if (/[.,]/.test(g.qty)) item.weighed = true;
+  return item;
 }
 
 function validDate(y: number, m: number, d: number): boolean {

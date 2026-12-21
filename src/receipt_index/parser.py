@@ -44,8 +44,11 @@ DISCOUNT_RE = re.compile(
     rf"^(?:rabat|upust|opust|obni[zż]ka|promocja|zni[zż]ka)\b.*?(?P<amt>{PRICE})\s*(?P<ptu>[A-GZ])?\W*$",
     re.IGNORECASE,
 )
-TOTAL_RE = re.compile(rf"^\W*(?:SUMA|RAZEM|DO\s+ZAP[LŁ]ATY)\W*(?:PLN)?\W*(?P<amt>\d{{1,5}}[.,]{{1,2}}\s?\d{{2}})\b",
-                      re.IGNORECASE)
+TOTAL_RE = re.compile(
+    r"^\W*(?:SUMA|RAZEM|DO\s+ZAP[LŁ]ATY)\W*(?:PLN)?\W*"
+    r"(?P<amt>(?:\d{1,3}(?: \d{3})+|\d{1,5})[.,]{1,2}\s?\d{2})\b",  # "1 089,00" has a thousands space
+    re.IGNORECASE,
+)
 DATE_RES = [
     re.compile(r"(?P<y>20\d{2})[-./](?P<m>\d{2})[-./](?P<d>\d{2})"),
     re.compile(r"(?P<d>\d{2})[-./](?P<m>\d{2})[-./](?P<y>20\d{2})"),
@@ -125,7 +128,7 @@ def parse_item_line(line: str) -> LineItem | None:
     if not name or not re.search(r"[A-Za-zĄĆĘŁŃÓŚŹŻąćęłńóśźż]{2,}", name):
         return None
     return LineItem(raw_name=name, quantity=qty, unit_price=up, total=total,
-                    ptu=(m["ptu"] or None) and m["ptu"].upper())
+                    ptu=(m["ptu"] or None) and m["ptu"].upper(), weighed=bool(re.search(r"[.,]", m["qty"])))
 
 
 def parse_date(text: str) -> date | None:
